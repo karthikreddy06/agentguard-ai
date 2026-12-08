@@ -7,7 +7,8 @@ COPY src/ src/
 COPY tests/dashboard.spec.ts tests/dashboard.spec.ts
 RUN npm run build
 
-FROM nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+FROM nginx:stable-alpine-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
+RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /app/dist/ /srv/dashboard/
 USER 101:101

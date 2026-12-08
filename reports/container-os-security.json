@@ -1,0 +1,2574 @@
+{
+  "method": {
+    "scanner": "Trivy",
+    "version": "0.77.0",
+    "database": "2026-12-07T13:03:22.937858219Z",
+    "input": "Docker archives of the old and newly built runtime images",
+    "scan": "OS vulnerabilities, all severities, including unfixed findings with no ignore rules"
+  },
+  "images": {
+    "api": {
+      "before": {
+        "os": {
+          "Family": "debian",
+          "Name": "13.8"
+        },
+        "image_id": "sha256:34021c8185414429d82f33124d42a045aaf633f24a724dd5098705c0ba63b5c0",
+        "packages": 87,
+        "severity": {
+          "CRITICAL": 0,
+          "HIGH": 54,
+          "MEDIUM": 82,
+          "LOW": 89,
+          "UNKNOWN": 12
+        },
+        "findings": [
+          {
+            "advisory": "CVE-2011-3374",
+            "package": "apt",
+            "severity": "LOW",
+            "installed": "3.0.4",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2011-3374"
+          },
+          {
+            "advisory": "TEMP-0841856-B18BAF",
+            "package": "bash",
+            "severity": "LOW",
+            "installed": "5.2.37-2+b10",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0841856-B18BAF"
+          },
+          {
+            "advisory": "CVE-2026-76642",
+            "package": "bsdutils",
+            "severity": "HIGH",
+            "installed": "1:2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-76642"
+          },
+          {
+            "advisory": "CVE-2026-78408",
+            "package": "bsdutils",
+            "severity": "HIGH",
+            "installed": "1:2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78408"
+          },
+          {
+            "advisory": "CVE-2026-78409",
+            "package": "bsdutils",
+            "severity": "HIGH",
+            "installed": "1:2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78409"
+          },
+          {
+            "advisory": "CVE-2026-78410",
+            "package": "bsdutils",
+            "severity": "HIGH",
+            "installed": "1:2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78410"
+          },
+          {
+            "advisory": "CVE-2026-3184",
+            "package": "bsdutils",
+            "severity": "MEDIUM",
+            "installed": "1:2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-3184"
+          },
+          {
+            "advisory": "CVE-2022-0563",
+            "package": "bsdutils",
+            "severity": "LOW",
+            "installed": "1:2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2022-0563"
+          },
+          {
+            "advisory": "CVE-2017-18018",
+            "package": "coreutils",
+            "severity": "LOW",
+            "installed": "9.7-3",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2017-18018"
+          },
+          {
+            "advisory": "CVE-2025-5278",
+            "package": "coreutils",
+            "severity": "LOW",
+            "installed": "9.7-3",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2025-5278"
+          },
+          {
+            "advisory": "CVE-2026-56391",
+            "package": "coreutils",
+            "severity": "LOW",
+            "installed": "9.7-3",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-56391"
+          },
+          {
+            "advisory": "CVE-2026-56392",
+            "package": "coreutils",
+            "severity": "LOW",
+            "installed": "9.7-3",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-56392"
+          },
+          {
+            "advisory": "CVE-2026-102473",
+            "package": "dash",
+            "severity": "LOW",
+            "installed": "0.5.12-12",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-102473"
+          },
+          {
+            "advisory": "CVE-2026-102474",
+            "package": "dash",
+            "severity": "LOW",
+            "installed": "0.5.12-12",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-102474"
+          },
+          {
+            "advisory": "CVE-2026-53910",
+            "package": "diffutils",
+            "severity": "LOW",
+            "installed": "1:3.10-4",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-53910"
+          },
+          {
+            "advisory": "CVE-2026-91094",
+            "package": "dpkg",
+            "severity": "MEDIUM",
+            "installed": "1.22.22",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-91094"
+          },
+          {
+            "advisory": "CVE-2026-102010",
+            "package": "gcc-14-base",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-102010"
+          },
+          {
+            "advisory": "CVE-2026-114690",
+            "package": "gcc-14-base",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-114690"
+          },
+          {
+            "advisory": "CVE-2026-114691",
+            "package": "gcc-14-base",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-114691"
+          },
+          {
+            "advisory": "CVE-2026-115455",
+            "package": "gcc-14-base",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-115455"
+          },
+          {
+            "advisory": "CVE-2026-125709",
+            "package": "gcc-14-base",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-125709"
+          },
+          {
+            "advisory": "CVE-2026-95619",
+            "package": "gcc-14-base",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95619"
+          },
+          {
+            "advisory": "CVE-2026-115456",
+            "package": "gcc-14-base",
+            "severity": "LOW",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-115456"
+          },
+          {
+            "advisory": "CVE-2026-54369",
+            "package": "libacl1",
+            "severity": "HIGH",
+            "installed": "2.3.2-2+b1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-54369"
+          },
+          {
+            "advisory": "CVE-2026-54370",
+            "package": "libacl1",
+            "severity": "MEDIUM",
+            "installed": "2.3.2-2+b1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-54370"
+          },
+          {
+            "advisory": "CVE-2011-3374",
+            "package": "libapt-pkg7.0",
+            "severity": "LOW",
+            "installed": "3.0.4",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2011-3374"
+          },
+          {
+            "advisory": "CVE-2026-54371",
+            "package": "libattr1",
+            "severity": "MEDIUM",
+            "installed": "1:2.5.2-3",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-54371"
+          },
+          {
+            "advisory": "CVE-2026-76642",
+            "package": "libblkid1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-76642"
+          },
+          {
+            "advisory": "CVE-2026-78408",
+            "package": "libblkid1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78408"
+          },
+          {
+            "advisory": "CVE-2026-78409",
+            "package": "libblkid1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78409"
+          },
+          {
+            "advisory": "CVE-2026-78410",
+            "package": "libblkid1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78410"
+          },
+          {
+            "advisory": "CVE-2026-3184",
+            "package": "libblkid1",
+            "severity": "MEDIUM",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-3184"
+          },
+          {
+            "advisory": "CVE-2022-0563",
+            "package": "libblkid1",
+            "severity": "LOW",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2022-0563"
+          },
+          {
+            "advisory": "CVE-2026-42250",
+            "package": "libbz2-1.0",
+            "severity": "MEDIUM",
+            "installed": "1.0.8-6",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-42250"
+          },
+          {
+            "advisory": "CVE-2026-115819",
+            "package": "libc-bin",
+            "severity": "MEDIUM",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-115819"
+          },
+          {
+            "advisory": "CVE-2026-121757",
+            "package": "libc-bin",
+            "severity": "MEDIUM",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121757"
+          },
+          {
+            "advisory": "CVE-2026-121758",
+            "package": "libc-bin",
+            "severity": "MEDIUM",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121758"
+          },
+          {
+            "advisory": "CVE-2026-124024",
+            "package": "libc-bin",
+            "severity": "MEDIUM",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-124024"
+          },
+          {
+            "advisory": "CVE-2026-84243",
+            "package": "libc-bin",
+            "severity": "MEDIUM",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84243"
+          },
+          {
+            "advisory": "CVE-2010-4756",
+            "package": "libc-bin",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2010-4756"
+          },
+          {
+            "advisory": "CVE-2018-20796",
+            "package": "libc-bin",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2018-20796"
+          },
+          {
+            "advisory": "CVE-2019-1010022",
+            "package": "libc-bin",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2019-1010022"
+          },
+          {
+            "advisory": "CVE-2019-1010023",
+            "package": "libc-bin",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2019-1010023"
+          },
+          {
+            "advisory": "CVE-2019-1010024",
+            "package": "libc-bin",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2019-1010024"
+          },
+          {
+            "advisory": "CVE-2019-1010025",
+            "package": "libc-bin",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2019-1010025"
+          },
+          {
+            "advisory": "CVE-2019-9192",
+            "package": "libc-bin",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2019-9192"
+          },
+          {
+            "advisory": "CVE-2026-100290",
+            "package": "libc-bin",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-100290"
+          },
+          {
+            "advisory": "CVE-2026-126765",
+            "package": "libc-bin",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-126765"
+          },
+          {
+            "advisory": "CVE-2026-115819",
+            "package": "libc6",
+            "severity": "MEDIUM",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-115819"
+          },
+          {
+            "advisory": "CVE-2026-121757",
+            "package": "libc6",
+            "severity": "MEDIUM",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121757"
+          },
+          {
+            "advisory": "CVE-2026-121758",
+            "package": "libc6",
+            "severity": "MEDIUM",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121758"
+          },
+          {
+            "advisory": "CVE-2026-124024",
+            "package": "libc6",
+            "severity": "MEDIUM",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-124024"
+          },
+          {
+            "advisory": "CVE-2026-84243",
+            "package": "libc6",
+            "severity": "MEDIUM",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84243"
+          },
+          {
+            "advisory": "CVE-2010-4756",
+            "package": "libc6",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2010-4756"
+          },
+          {
+            "advisory": "CVE-2018-20796",
+            "package": "libc6",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2018-20796"
+          },
+          {
+            "advisory": "CVE-2019-1010022",
+            "package": "libc6",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2019-1010022"
+          },
+          {
+            "advisory": "CVE-2019-1010023",
+            "package": "libc6",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2019-1010023"
+          },
+          {
+            "advisory": "CVE-2019-1010024",
+            "package": "libc6",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2019-1010024"
+          },
+          {
+            "advisory": "CVE-2019-1010025",
+            "package": "libc6",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2019-1010025"
+          },
+          {
+            "advisory": "CVE-2019-9192",
+            "package": "libc6",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2019-9192"
+          },
+          {
+            "advisory": "CVE-2026-100290",
+            "package": "libc6",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-100290"
+          },
+          {
+            "advisory": "CVE-2026-126765",
+            "package": "libc6",
+            "severity": "LOW",
+            "installed": "2.41-12+deb13u5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-126765"
+          },
+          {
+            "advisory": "CVE-2026-102010",
+            "package": "libgcc-s1",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-102010"
+          },
+          {
+            "advisory": "CVE-2026-114690",
+            "package": "libgcc-s1",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-114690"
+          },
+          {
+            "advisory": "CVE-2026-114691",
+            "package": "libgcc-s1",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-114691"
+          },
+          {
+            "advisory": "CVE-2026-115455",
+            "package": "libgcc-s1",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-115455"
+          },
+          {
+            "advisory": "CVE-2026-125709",
+            "package": "libgcc-s1",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-125709"
+          },
+          {
+            "advisory": "CVE-2026-95619",
+            "package": "libgcc-s1",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95619"
+          },
+          {
+            "advisory": "CVE-2026-115456",
+            "package": "libgcc-s1",
+            "severity": "LOW",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-115456"
+          },
+          {
+            "advisory": "CVE-2026-76642",
+            "package": "liblastlog2-2",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-76642"
+          },
+          {
+            "advisory": "CVE-2026-78408",
+            "package": "liblastlog2-2",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78408"
+          },
+          {
+            "advisory": "CVE-2026-78409",
+            "package": "liblastlog2-2",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78409"
+          },
+          {
+            "advisory": "CVE-2026-78410",
+            "package": "liblastlog2-2",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78410"
+          },
+          {
+            "advisory": "CVE-2026-3184",
+            "package": "liblastlog2-2",
+            "severity": "MEDIUM",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-3184"
+          },
+          {
+            "advisory": "CVE-2022-0563",
+            "package": "liblastlog2-2",
+            "severity": "LOW",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2022-0563"
+          },
+          {
+            "advisory": "TEMP-0000000-071C74",
+            "package": "liblzma5",
+            "severity": "UNKNOWN",
+            "installed": "5.8.1-1+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-071C74"
+          },
+          {
+            "advisory": "TEMP-0000000-6EAC3E",
+            "package": "liblzma5",
+            "severity": "UNKNOWN",
+            "installed": "5.8.1-1+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-6EAC3E"
+          },
+          {
+            "advisory": "TEMP-0000000-BA0480",
+            "package": "liblzma5",
+            "severity": "UNKNOWN",
+            "installed": "5.8.1-1+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-BA0480"
+          },
+          {
+            "advisory": "CVE-2026-76642",
+            "package": "libmount1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-76642"
+          },
+          {
+            "advisory": "CVE-2026-78408",
+            "package": "libmount1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78408"
+          },
+          {
+            "advisory": "CVE-2026-78409",
+            "package": "libmount1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78409"
+          },
+          {
+            "advisory": "CVE-2026-78410",
+            "package": "libmount1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78410"
+          },
+          {
+            "advisory": "CVE-2026-3184",
+            "package": "libmount1",
+            "severity": "MEDIUM",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-3184"
+          },
+          {
+            "advisory": "CVE-2022-0563",
+            "package": "libmount1",
+            "severity": "LOW",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2022-0563"
+          },
+          {
+            "advisory": "CVE-2025-69720",
+            "package": "libncursesw6",
+            "severity": "HIGH",
+            "installed": "6.5+20250216-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2025-69720"
+          },
+          {
+            "advisory": "CVE-2025-6141",
+            "package": "libncursesw6",
+            "severity": "LOW",
+            "installed": "6.5+20250216-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2025-6141"
+          },
+          {
+            "advisory": "CVE-2026-54411",
+            "package": "libpam-modules",
+            "severity": "MEDIUM",
+            "installed": "1.7.0-5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-54411"
+          },
+          {
+            "advisory": "CVE-2026-137898",
+            "package": "libpam-modules",
+            "severity": "LOW",
+            "installed": "1.7.0-5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-137898"
+          },
+          {
+            "advisory": "CVE-2026-54411",
+            "package": "libpam-modules-bin",
+            "severity": "MEDIUM",
+            "installed": "1.7.0-5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-54411"
+          },
+          {
+            "advisory": "CVE-2026-137898",
+            "package": "libpam-modules-bin",
+            "severity": "LOW",
+            "installed": "1.7.0-5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-137898"
+          },
+          {
+            "advisory": "CVE-2026-54411",
+            "package": "libpam-runtime",
+            "severity": "MEDIUM",
+            "installed": "1.7.0-5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-54411"
+          },
+          {
+            "advisory": "CVE-2026-137898",
+            "package": "libpam-runtime",
+            "severity": "LOW",
+            "installed": "1.7.0-5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-137898"
+          },
+          {
+            "advisory": "CVE-2026-54411",
+            "package": "libpam0g",
+            "severity": "MEDIUM",
+            "installed": "1.7.0-5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-54411"
+          },
+          {
+            "advisory": "CVE-2026-137898",
+            "package": "libpam0g",
+            "severity": "LOW",
+            "installed": "1.7.0-5",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-137898"
+          },
+          {
+            "advisory": "TEMP-0000000-402D17",
+            "package": "libseccomp2",
+            "severity": "UNKNOWN",
+            "installed": "2.6.0-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-402D17"
+          },
+          {
+            "advisory": "TEMP-0000000-414660",
+            "package": "libseccomp2",
+            "severity": "UNKNOWN",
+            "installed": "2.6.0-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-414660"
+          },
+          {
+            "advisory": "TEMP-0000000-43231F",
+            "package": "libseccomp2",
+            "severity": "UNKNOWN",
+            "installed": "2.6.0-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-43231F"
+          },
+          {
+            "advisory": "TEMP-0000000-AE2C66",
+            "package": "libseccomp2",
+            "severity": "UNKNOWN",
+            "installed": "2.6.0-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-AE2C66"
+          },
+          {
+            "advisory": "TEMP-0000000-ED49F3",
+            "package": "libseccomp2",
+            "severity": "UNKNOWN",
+            "installed": "2.6.0-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-ED49F3"
+          },
+          {
+            "advisory": "TEMP-0000000-F88C7E",
+            "package": "libseccomp2",
+            "severity": "UNKNOWN",
+            "installed": "2.6.0-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-F88C7E"
+          },
+          {
+            "advisory": "TEMP-0000000-FCA4C0",
+            "package": "libseccomp2",
+            "severity": "UNKNOWN",
+            "installed": "2.6.0-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-FCA4C0"
+          },
+          {
+            "advisory": "CVE-2026-76642",
+            "package": "libsmartcols1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-76642"
+          },
+          {
+            "advisory": "CVE-2026-78408",
+            "package": "libsmartcols1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78408"
+          },
+          {
+            "advisory": "CVE-2026-78409",
+            "package": "libsmartcols1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78409"
+          },
+          {
+            "advisory": "CVE-2026-78410",
+            "package": "libsmartcols1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78410"
+          },
+          {
+            "advisory": "CVE-2026-3184",
+            "package": "libsmartcols1",
+            "severity": "MEDIUM",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-3184"
+          },
+          {
+            "advisory": "CVE-2022-0563",
+            "package": "libsmartcols1",
+            "severity": "LOW",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2022-0563"
+          },
+          {
+            "advisory": "CVE-2026-119373",
+            "package": "libsqlite3-0",
+            "severity": "HIGH",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-119373"
+          },
+          {
+            "advisory": "CVE-2026-119374",
+            "package": "libsqlite3-0",
+            "severity": "HIGH",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-119374"
+          },
+          {
+            "advisory": "CVE-2026-119379",
+            "package": "libsqlite3-0",
+            "severity": "HIGH",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-119379"
+          },
+          {
+            "advisory": "CVE-2026-119371",
+            "package": "libsqlite3-0",
+            "severity": "MEDIUM",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-119371"
+          },
+          {
+            "advisory": "CVE-2026-119372",
+            "package": "libsqlite3-0",
+            "severity": "MEDIUM",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-119372"
+          },
+          {
+            "advisory": "CVE-2026-119375",
+            "package": "libsqlite3-0",
+            "severity": "MEDIUM",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-119375"
+          },
+          {
+            "advisory": "CVE-2026-119376",
+            "package": "libsqlite3-0",
+            "severity": "MEDIUM",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-119376"
+          },
+          {
+            "advisory": "CVE-2026-119378",
+            "package": "libsqlite3-0",
+            "severity": "MEDIUM",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-119378"
+          },
+          {
+            "advisory": "CVE-2026-119591",
+            "package": "libsqlite3-0",
+            "severity": "MEDIUM",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-119591"
+          },
+          {
+            "advisory": "CVE-2026-50812",
+            "package": "libsqlite3-0",
+            "severity": "MEDIUM",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-50812"
+          },
+          {
+            "advisory": "CVE-2026-50813",
+            "package": "libsqlite3-0",
+            "severity": "MEDIUM",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-50813"
+          },
+          {
+            "advisory": "CVE-2021-45346",
+            "package": "libsqlite3-0",
+            "severity": "LOW",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2021-45346"
+          },
+          {
+            "advisory": "CVE-2025-70873",
+            "package": "libsqlite3-0",
+            "severity": "LOW",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2025-70873"
+          },
+          {
+            "advisory": "CVE-2026-119377",
+            "package": "libsqlite3-0",
+            "severity": "LOW",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-119377"
+          },
+          {
+            "advisory": "CVE-2026-145576",
+            "package": "libsqlite3-0",
+            "severity": "UNKNOWN",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-145576"
+          },
+          {
+            "advisory": "CVE-2026-145577",
+            "package": "libsqlite3-0",
+            "severity": "UNKNOWN",
+            "installed": "3.46.1-7+deb13u2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-145577"
+          },
+          {
+            "advisory": "CVE-2026-107494",
+            "package": "libssl3t64",
+            "severity": "HIGH",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107494"
+          },
+          {
+            "advisory": "CVE-2026-124709",
+            "package": "libssl3t64",
+            "severity": "HIGH",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-124709"
+          },
+          {
+            "advisory": "CVE-2026-107496",
+            "package": "libssl3t64",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107496"
+          },
+          {
+            "advisory": "CVE-2026-121482",
+            "package": "libssl3t64",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121482"
+          },
+          {
+            "advisory": "CVE-2026-35190",
+            "package": "libssl3t64",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-35190"
+          },
+          {
+            "advisory": "CVE-2026-84786",
+            "package": "libssl3t64",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84786"
+          },
+          {
+            "advisory": "CVE-2026-95690",
+            "package": "libssl3t64",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": null,
+            "status": "fix_deferred",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95690"
+          },
+          {
+            "advisory": "CVE-2026-95691",
+            "package": "libssl3t64",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95691"
+          },
+          {
+            "advisory": "CVE-2026-95692",
+            "package": "libssl3t64",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95692"
+          },
+          {
+            "advisory": "CVE-2026-107493",
+            "package": "libssl3t64",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107493"
+          },
+          {
+            "advisory": "CVE-2026-120666",
+            "package": "libssl3t64",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-120666"
+          },
+          {
+            "advisory": "CVE-2026-121481",
+            "package": "libssl3t64",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": null,
+            "status": "fix_deferred",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121481"
+          },
+          {
+            "advisory": "CVE-2026-84785",
+            "package": "libssl3t64",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84785"
+          },
+          {
+            "advisory": "CVE-2026-88822",
+            "package": "libssl3t64",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-88822"
+          },
+          {
+            "advisory": "CVE-2026-88823",
+            "package": "libssl3t64",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-88823"
+          },
+          {
+            "advisory": "CVE-2026-102010",
+            "package": "libstdc++6",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-102010"
+          },
+          {
+            "advisory": "CVE-2026-114690",
+            "package": "libstdc++6",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-114690"
+          },
+          {
+            "advisory": "CVE-2026-114691",
+            "package": "libstdc++6",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-114691"
+          },
+          {
+            "advisory": "CVE-2026-115455",
+            "package": "libstdc++6",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-115455"
+          },
+          {
+            "advisory": "CVE-2026-125709",
+            "package": "libstdc++6",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-125709"
+          },
+          {
+            "advisory": "CVE-2026-95619",
+            "package": "libstdc++6",
+            "severity": "MEDIUM",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95619"
+          },
+          {
+            "advisory": "CVE-2026-115456",
+            "package": "libstdc++6",
+            "severity": "LOW",
+            "installed": "14.2.0-19",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-115456"
+          },
+          {
+            "advisory": "CVE-2026-16742",
+            "package": "libsystemd0",
+            "severity": "HIGH",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-16742"
+          },
+          {
+            "advisory": "CVE-2026-15059",
+            "package": "libsystemd0",
+            "severity": "MEDIUM",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-15059"
+          },
+          {
+            "advisory": "CVE-2013-4392",
+            "package": "libsystemd0",
+            "severity": "LOW",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2013-4392"
+          },
+          {
+            "advisory": "CVE-2023-31437",
+            "package": "libsystemd0",
+            "severity": "LOW",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2023-31437"
+          },
+          {
+            "advisory": "CVE-2023-31438",
+            "package": "libsystemd0",
+            "severity": "LOW",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2023-31438"
+          },
+          {
+            "advisory": "CVE-2023-31439",
+            "package": "libsystemd0",
+            "severity": "LOW",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2023-31439"
+          },
+          {
+            "advisory": "CVE-2025-69720",
+            "package": "libtinfo6",
+            "severity": "HIGH",
+            "installed": "6.5+20250216-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2025-69720"
+          },
+          {
+            "advisory": "CVE-2025-6141",
+            "package": "libtinfo6",
+            "severity": "LOW",
+            "installed": "6.5+20250216-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2025-6141"
+          },
+          {
+            "advisory": "CVE-2026-16742",
+            "package": "libudev1",
+            "severity": "HIGH",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-16742"
+          },
+          {
+            "advisory": "CVE-2026-15059",
+            "package": "libudev1",
+            "severity": "MEDIUM",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-15059"
+          },
+          {
+            "advisory": "CVE-2013-4392",
+            "package": "libudev1",
+            "severity": "LOW",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2013-4392"
+          },
+          {
+            "advisory": "CVE-2023-31437",
+            "package": "libudev1",
+            "severity": "LOW",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2023-31437"
+          },
+          {
+            "advisory": "CVE-2023-31438",
+            "package": "libudev1",
+            "severity": "LOW",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2023-31438"
+          },
+          {
+            "advisory": "CVE-2023-31439",
+            "package": "libudev1",
+            "severity": "LOW",
+            "installed": "257.13-1~deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2023-31439"
+          },
+          {
+            "advisory": "CVE-2026-76642",
+            "package": "libuuid1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-76642"
+          },
+          {
+            "advisory": "CVE-2026-78408",
+            "package": "libuuid1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78408"
+          },
+          {
+            "advisory": "CVE-2026-78409",
+            "package": "libuuid1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78409"
+          },
+          {
+            "advisory": "CVE-2026-78410",
+            "package": "libuuid1",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78410"
+          },
+          {
+            "advisory": "CVE-2026-3184",
+            "package": "libuuid1",
+            "severity": "MEDIUM",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-3184"
+          },
+          {
+            "advisory": "CVE-2022-0563",
+            "package": "libuuid1",
+            "severity": "LOW",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2022-0563"
+          },
+          {
+            "advisory": "CVE-2026-124851",
+            "package": "libzstd1",
+            "severity": "HIGH",
+            "installed": "1.5.7+dfsg-1",
+            "fixed": "1.5.7+dfsg-1+deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-124851"
+          },
+          {
+            "advisory": "CVE-2026-76642",
+            "package": "login",
+            "severity": "HIGH",
+            "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-76642"
+          },
+          {
+            "advisory": "CVE-2026-78408",
+            "package": "login",
+            "severity": "HIGH",
+            "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78408"
+          },
+          {
+            "advisory": "CVE-2026-78409",
+            "package": "login",
+            "severity": "HIGH",
+            "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78409"
+          },
+          {
+            "advisory": "CVE-2026-78410",
+            "package": "login",
+            "severity": "HIGH",
+            "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78410"
+          },
+          {
+            "advisory": "CVE-2026-3184",
+            "package": "login",
+            "severity": "MEDIUM",
+            "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-3184"
+          },
+          {
+            "advisory": "CVE-2022-0563",
+            "package": "login",
+            "severity": "LOW",
+            "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2022-0563"
+          },
+          {
+            "advisory": "CVE-2007-5686",
+            "package": "login.defs",
+            "severity": "LOW",
+            "installed": "1:4.17.4-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2007-5686"
+          },
+          {
+            "advisory": "CVE-2024-56433",
+            "package": "login.defs",
+            "severity": "LOW",
+            "installed": "1:4.17.4-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2024-56433"
+          },
+          {
+            "advisory": "CVE-2026-135901",
+            "package": "login.defs",
+            "severity": "LOW",
+            "installed": "1:4.17.4-2",
+            "fixed": "1:4.17.4-2+deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-135901"
+          },
+          {
+            "advisory": "TEMP-0628843-DBAD28",
+            "package": "login.defs",
+            "severity": "LOW",
+            "installed": "1:4.17.4-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0628843-DBAD28"
+          },
+          {
+            "advisory": "CVE-2026-76642",
+            "package": "mount",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-76642"
+          },
+          {
+            "advisory": "CVE-2026-78408",
+            "package": "mount",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78408"
+          },
+          {
+            "advisory": "CVE-2026-78409",
+            "package": "mount",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78409"
+          },
+          {
+            "advisory": "CVE-2026-78410",
+            "package": "mount",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78410"
+          },
+          {
+            "advisory": "CVE-2026-3184",
+            "package": "mount",
+            "severity": "MEDIUM",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-3184"
+          },
+          {
+            "advisory": "CVE-2022-0563",
+            "package": "mount",
+            "severity": "LOW",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2022-0563"
+          },
+          {
+            "advisory": "CVE-2025-69720",
+            "package": "ncurses-base",
+            "severity": "HIGH",
+            "installed": "6.5+20250216-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2025-69720"
+          },
+          {
+            "advisory": "CVE-2025-6141",
+            "package": "ncurses-base",
+            "severity": "LOW",
+            "installed": "6.5+20250216-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2025-6141"
+          },
+          {
+            "advisory": "CVE-2025-69720",
+            "package": "ncurses-bin",
+            "severity": "HIGH",
+            "installed": "6.5+20250216-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2025-69720"
+          },
+          {
+            "advisory": "CVE-2025-6141",
+            "package": "ncurses-bin",
+            "severity": "LOW",
+            "installed": "6.5+20250216-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2025-6141"
+          },
+          {
+            "advisory": "CVE-2026-107494",
+            "package": "openssl",
+            "severity": "HIGH",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107494"
+          },
+          {
+            "advisory": "CVE-2026-124709",
+            "package": "openssl",
+            "severity": "HIGH",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-124709"
+          },
+          {
+            "advisory": "CVE-2026-107496",
+            "package": "openssl",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107496"
+          },
+          {
+            "advisory": "CVE-2026-121482",
+            "package": "openssl",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121482"
+          },
+          {
+            "advisory": "CVE-2026-35190",
+            "package": "openssl",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-35190"
+          },
+          {
+            "advisory": "CVE-2026-84786",
+            "package": "openssl",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84786"
+          },
+          {
+            "advisory": "CVE-2026-95690",
+            "package": "openssl",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": null,
+            "status": "fix_deferred",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95690"
+          },
+          {
+            "advisory": "CVE-2026-95691",
+            "package": "openssl",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95691"
+          },
+          {
+            "advisory": "CVE-2026-95692",
+            "package": "openssl",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95692"
+          },
+          {
+            "advisory": "CVE-2026-107493",
+            "package": "openssl",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107493"
+          },
+          {
+            "advisory": "CVE-2026-120666",
+            "package": "openssl",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-120666"
+          },
+          {
+            "advisory": "CVE-2026-121481",
+            "package": "openssl",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": null,
+            "status": "fix_deferred",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121481"
+          },
+          {
+            "advisory": "CVE-2026-84785",
+            "package": "openssl",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84785"
+          },
+          {
+            "advisory": "CVE-2026-88822",
+            "package": "openssl",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-88822"
+          },
+          {
+            "advisory": "CVE-2026-88823",
+            "package": "openssl",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-88823"
+          },
+          {
+            "advisory": "CVE-2026-107494",
+            "package": "openssl-provider-legacy",
+            "severity": "HIGH",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107494"
+          },
+          {
+            "advisory": "CVE-2026-124709",
+            "package": "openssl-provider-legacy",
+            "severity": "HIGH",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-124709"
+          },
+          {
+            "advisory": "CVE-2026-107496",
+            "package": "openssl-provider-legacy",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107496"
+          },
+          {
+            "advisory": "CVE-2026-121482",
+            "package": "openssl-provider-legacy",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121482"
+          },
+          {
+            "advisory": "CVE-2026-35190",
+            "package": "openssl-provider-legacy",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-35190"
+          },
+          {
+            "advisory": "CVE-2026-84786",
+            "package": "openssl-provider-legacy",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84786"
+          },
+          {
+            "advisory": "CVE-2026-95690",
+            "package": "openssl-provider-legacy",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": null,
+            "status": "fix_deferred",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95690"
+          },
+          {
+            "advisory": "CVE-2026-95691",
+            "package": "openssl-provider-legacy",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95691"
+          },
+          {
+            "advisory": "CVE-2026-95692",
+            "package": "openssl-provider-legacy",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-95692"
+          },
+          {
+            "advisory": "CVE-2026-107493",
+            "package": "openssl-provider-legacy",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107493"
+          },
+          {
+            "advisory": "CVE-2026-120666",
+            "package": "openssl-provider-legacy",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-120666"
+          },
+          {
+            "advisory": "CVE-2026-121481",
+            "package": "openssl-provider-legacy",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": null,
+            "status": "fix_deferred",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121481"
+          },
+          {
+            "advisory": "CVE-2026-84785",
+            "package": "openssl-provider-legacy",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84785"
+          },
+          {
+            "advisory": "CVE-2026-88822",
+            "package": "openssl-provider-legacy",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-88822"
+          },
+          {
+            "advisory": "CVE-2026-88823",
+            "package": "openssl-provider-legacy",
+            "severity": "LOW",
+            "installed": "3.5.9-1~deb13u1",
+            "fixed": "3.5.10-1~deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-88823"
+          },
+          {
+            "advisory": "CVE-2007-5686",
+            "package": "passwd",
+            "severity": "LOW",
+            "installed": "1:4.17.4-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2007-5686"
+          },
+          {
+            "advisory": "CVE-2024-56433",
+            "package": "passwd",
+            "severity": "LOW",
+            "installed": "1:4.17.4-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2024-56433"
+          },
+          {
+            "advisory": "CVE-2026-135901",
+            "package": "passwd",
+            "severity": "LOW",
+            "installed": "1:4.17.4-2",
+            "fixed": "1:4.17.4-2+deb13u1",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-135901"
+          },
+          {
+            "advisory": "TEMP-0628843-DBAD28",
+            "package": "passwd",
+            "severity": "LOW",
+            "installed": "1:4.17.4-2",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0628843-DBAD28"
+          },
+          {
+            "advisory": "CVE-2026-9538",
+            "package": "perl-base",
+            "severity": "HIGH",
+            "installed": "5.40.1-6+deb13u1",
+            "fixed": null,
+            "status": "fix_deferred",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-9538"
+          },
+          {
+            "advisory": "CVE-2026-15534",
+            "package": "perl-base",
+            "severity": "MEDIUM",
+            "installed": "5.40.1-6+deb13u1",
+            "fixed": null,
+            "status": "fix_deferred",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-15534"
+          },
+          {
+            "advisory": "CVE-2026-40558",
+            "package": "perl-base",
+            "severity": "MEDIUM",
+            "installed": "5.40.1-6+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-40558"
+          },
+          {
+            "advisory": "CVE-2026-82560",
+            "package": "perl-base",
+            "severity": "MEDIUM",
+            "installed": "5.40.1-6+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-82560"
+          },
+          {
+            "advisory": "CVE-2011-4116",
+            "package": "perl-base",
+            "severity": "LOW",
+            "installed": "5.40.1-6+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2011-4116"
+          },
+          {
+            "advisory": "TEMP-0517018-A83CE6",
+            "package": "sysvinit-utils",
+            "severity": "LOW",
+            "installed": "3.14-4",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0517018-A83CE6"
+          },
+          {
+            "advisory": "CVE-2026-18477",
+            "package": "tar",
+            "severity": "MEDIUM",
+            "installed": "1.35+dfsg-3.1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-18477"
+          },
+          {
+            "advisory": "CVE-2026-18508",
+            "package": "tar",
+            "severity": "MEDIUM",
+            "installed": "1.35+dfsg-3.1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-18508"
+          },
+          {
+            "advisory": "CVE-2026-5704",
+            "package": "tar",
+            "severity": "MEDIUM",
+            "installed": "1.35+dfsg-3.1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-5704"
+          },
+          {
+            "advisory": "CVE-2005-2541",
+            "package": "tar",
+            "severity": "LOW",
+            "installed": "1.35+dfsg-3.1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2005-2541"
+          },
+          {
+            "advisory": "TEMP-0290435-0B57B5",
+            "package": "tar",
+            "severity": "LOW",
+            "installed": "1.35+dfsg-3.1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://security-tracker.debian.org/tracker/TEMP-0290435-0B57B5"
+          },
+          {
+            "advisory": "CVE-2026-76642",
+            "package": "util-linux",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-76642"
+          },
+          {
+            "advisory": "CVE-2026-78408",
+            "package": "util-linux",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78408"
+          },
+          {
+            "advisory": "CVE-2026-78409",
+            "package": "util-linux",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78409"
+          },
+          {
+            "advisory": "CVE-2026-78410",
+            "package": "util-linux",
+            "severity": "HIGH",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-78410"
+          },
+          {
+            "advisory": "CVE-2026-3184",
+            "package": "util-linux",
+            "severity": "MEDIUM",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-3184"
+          },
+          {
+            "advisory": "CVE-2022-0563",
+            "package": "util-linux",
+            "severity": "LOW",
+            "installed": "2.41.5-0+deb13u1",
+            "fixed": null,
+            "status": "affected",
+            "source": "https://avd.aquasec.com/nvd/cve-2022-0563"
+          }
+        ]
+      },
+      "after": {
+        "os": {
+          "Family": "alpine",
+          "Name": "3.24.4"
+        },
+        "image_id": "sha256:8b9de5eb02af951aef4f8e9fc8b02c856b45fd9fd2acc697e346c028f5e4fa7d",
+        "packages": 38,
+        "severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "MEDIUM": 0,
+          "LOW": 0,
+          "UNKNOWN": 0
+        },
+        "findings": [],
+        "inventory": {
+          ".python-rundeps": "20261105.193119",
+          "alpine-baselayout": "3.7.2-r1",
+          "alpine-baselayout-data": "3.7.2-r1",
+          "alpine-keys": "2.6-r0",
+          "alpine-release": "3.24.4-r0",
+          "apk-tools": "3.0.11-r0",
+          "busybox": "1.37.0-r32",
+          "busybox-binsh": "1.37.0-r32",
+          "ca-certificates": "20261020-r0",
+          "ca-certificates-bundle": "20261020-r0",
+          "gdbm": "1.26-r0",
+          "keyutils-libs": "1.6.3-r4",
+          "krb5-conf": "1.0-r2",
+          "krb5-libs": "1.22.3-r0",
+          "libapk": "3.0.11-r0",
+          "libbz2": "1.0.8-r6",
+          "libcom_err": "1.47.4-r0",
+          "libcrypto3": "3.5.10-r0",
+          "libffi": "3.8.2-r0",
+          "libintl": "1.0-r0",
+          "libncursesw": "6.6_p20260516-r0",
+          "libnsl": "2.0.1-r2",
+          "libpanelw": "6.6_p20260516-r0",
+          "libssl3": "3.5.10-r0",
+          "libtirpc": "1.3.5-r1",
+          "libtirpc-conf": "1.3.5-r1",
+          "libuuid": "2.42.3-r1",
+          "libverto": "0.3.2-r2",
+          "musl": "1.2.6-r3",
+          "musl-utils": "1.2.6-r3",
+          "ncurses-terminfo-base": "6.6_p20260516-r0",
+          "readline": "8.3.3-r1",
+          "scanelf": "1.3.9-r1",
+          "sqlite-libs": "3.54.1-r0",
+          "ssl_client": "1.37.0-r32",
+          "tzdata": "2026f-r0",
+          "xz-libs": "5.8.5-r0",
+          "zlib": "1.4-r0"
+        }
+      }
+    },
+    "dashboard": {
+      "before": {
+        "os": {
+          "Family": "alpine",
+          "Name": "3.24.4"
+        },
+        "image_id": "sha256:b906820dc16b49f0d17e39164e03c68f111b009d66d91d91d1859066520f0c0d",
+        "packages": 71,
+        "severity": {
+          "CRITICAL": 0,
+          "HIGH": 13,
+          "MEDIUM": 11,
+          "LOW": 9,
+          "UNKNOWN": 0
+        },
+        "findings": [
+          {
+            "advisory": "CVE-2026-140044",
+            "package": "busybox",
+            "severity": "HIGH",
+            "installed": "1.37.0-r31",
+            "fixed": "1.37.0-r32",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-140044"
+          },
+          {
+            "advisory": "CVE-2026-140044",
+            "package": "busybox-binsh",
+            "severity": "HIGH",
+            "installed": "1.37.0-r31",
+            "fixed": "1.37.0-r32",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-140044"
+          },
+          {
+            "advisory": "CVE-2026-107494",
+            "package": "libcrypto3",
+            "severity": "HIGH",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.10-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107494"
+          },
+          {
+            "advisory": "CVE-2026-124709",
+            "package": "libcrypto3",
+            "severity": "HIGH",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.9-r2",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-124709"
+          },
+          {
+            "advisory": "CVE-2026-121482",
+            "package": "libcrypto3",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.10-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121482"
+          },
+          {
+            "advisory": "CVE-2026-84786",
+            "package": "libcrypto3",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.10-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84786"
+          },
+          {
+            "advisory": "CVE-2026-107493",
+            "package": "libcrypto3",
+            "severity": "LOW",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.9-r2",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107493"
+          },
+          {
+            "advisory": "CVE-2026-120666",
+            "package": "libcrypto3",
+            "severity": "LOW",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.10-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-120666"
+          },
+          {
+            "advisory": "CVE-2026-84785",
+            "package": "libcrypto3",
+            "severity": "LOW",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.10-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84785"
+          },
+          {
+            "advisory": "CVE-2026-124317",
+            "package": "libexpat",
+            "severity": "MEDIUM",
+            "installed": "2.10.0-r0",
+            "fixed": "2.11.0-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-124317"
+          },
+          {
+            "advisory": "CVE-2026-128241",
+            "package": "libexpat",
+            "severity": "MEDIUM",
+            "installed": "2.10.0-r0",
+            "fixed": "2.11.0-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-128241"
+          },
+          {
+            "advisory": "CVE-2026-134703",
+            "package": "libexpat",
+            "severity": "MEDIUM",
+            "installed": "2.10.0-r0",
+            "fixed": "2.11.0-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-134703"
+          },
+          {
+            "advisory": "CVE-2026-107494",
+            "package": "libssl3",
+            "severity": "HIGH",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.10-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107494"
+          },
+          {
+            "advisory": "CVE-2026-124709",
+            "package": "libssl3",
+            "severity": "HIGH",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.9-r2",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-124709"
+          },
+          {
+            "advisory": "CVE-2026-121482",
+            "package": "libssl3",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.10-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-121482"
+          },
+          {
+            "advisory": "CVE-2026-84786",
+            "package": "libssl3",
+            "severity": "MEDIUM",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.10-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84786"
+          },
+          {
+            "advisory": "CVE-2026-107493",
+            "package": "libssl3",
+            "severity": "LOW",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.9-r2",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-107493"
+          },
+          {
+            "advisory": "CVE-2026-120666",
+            "package": "libssl3",
+            "severity": "LOW",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.10-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-120666"
+          },
+          {
+            "advisory": "CVE-2026-84785",
+            "package": "libssl3",
+            "severity": "LOW",
+            "installed": "3.5.9-r1",
+            "fixed": "3.5.10-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-84785"
+          },
+          {
+            "advisory": "CVE-2026-11979",
+            "package": "libxml2",
+            "severity": "HIGH",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r5",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-11979"
+          },
+          {
+            "advisory": "CVE-2026-86138",
+            "package": "libxml2",
+            "severity": "HIGH",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r4",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-86138"
+          },
+          {
+            "advisory": "CVE-2026-86139",
+            "package": "libxml2",
+            "severity": "HIGH",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r4",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-86139"
+          },
+          {
+            "advisory": "CVE-2026-86140",
+            "package": "libxml2",
+            "severity": "HIGH",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r4",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-86140"
+          },
+          {
+            "advisory": "CVE-2026-86142",
+            "package": "libxml2",
+            "severity": "HIGH",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r4",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-86142"
+          },
+          {
+            "advisory": "CVE-2026-86143",
+            "package": "libxml2",
+            "severity": "HIGH",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r4",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-86143"
+          },
+          {
+            "advisory": "CVE-2026-0990",
+            "package": "libxml2",
+            "severity": "MEDIUM",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r4",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-0990"
+          },
+          {
+            "advisory": "CVE-2026-1757",
+            "package": "libxml2",
+            "severity": "MEDIUM",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r5",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-1757"
+          },
+          {
+            "advisory": "CVE-2026-86137",
+            "package": "libxml2",
+            "severity": "MEDIUM",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r4",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-86137"
+          },
+          {
+            "advisory": "CVE-2026-0989",
+            "package": "libxml2",
+            "severity": "LOW",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r5",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-0989"
+          },
+          {
+            "advisory": "CVE-2026-0992",
+            "package": "libxml2",
+            "severity": "LOW",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r4",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-0992"
+          },
+          {
+            "advisory": "CVE-2026-86141",
+            "package": "libxml2",
+            "severity": "LOW",
+            "installed": "2.13.9-r3",
+            "fixed": "2.13.9-r4",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-86141"
+          },
+          {
+            "advisory": "CVE-2026-140044",
+            "package": "ssl_client",
+            "severity": "HIGH",
+            "installed": "1.37.0-r31",
+            "fixed": "1.37.0-r32",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-140044"
+          },
+          {
+            "advisory": "CVE-2026-4738",
+            "package": "zlib",
+            "severity": "MEDIUM",
+            "installed": "1.3.2-r1",
+            "fixed": "1.4-r0",
+            "status": "fixed",
+            "source": "https://avd.aquasec.com/nvd/cve-2026-4738"
+          }
+        ]
+      },
+      "after": {
+        "os": {
+          "Family": "alpine",
+          "Name": "3.24.4"
+        },
+        "image_id": "sha256:87f8ea1b7d98d9c42037f13d66be28f5affdaf79854d89a30bf886b2fe10d9fc",
+        "packages": 21,
+        "severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "MEDIUM": 0,
+          "LOW": 0,
+          "UNKNOWN": 0
+        },
+        "findings": [],
+        "inventory": {
+          "alpine-baselayout": "3.7.2-r1",
+          "alpine-baselayout-data": "3.7.2-r1",
+          "alpine-keys": "2.6-r0",
+          "alpine-release": "3.24.4-r0",
+          "apk-tools": "3.0.11-r0",
+          "busybox": "1.37.0-r32",
+          "busybox-binsh": "1.37.0-r32",
+          "ca-certificates-bundle": "20261020-r0",
+          "gettext-envsubst": "1.0-r0",
+          "libapk": "3.0.11-r0",
+          "libcrypto3": "3.5.10-r0",
+          "libintl": "1.0-r0",
+          "libssl3": "3.5.10-r0",
+          "musl": "1.2.6-r3",
+          "musl-utils": "1.2.6-r3",
+          "nginx": "1.30.8-r1",
+          "pcre2": "10.49-r0",
+          "scanelf": "1.3.9-r1",
+          "ssl_client": "1.37.0-r32",
+          "tzdata": "2026f-r0",
+          "zlib": "1.4-r0"
+        }
+      }
+    }
+  }
+}

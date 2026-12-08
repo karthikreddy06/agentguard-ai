@@ -2,7 +2,7 @@
 
 ## Start and inspect
 
-Use Docker Engine and Compose on Linux. A running host Ollama instance with `llama3.2:1b` supports live local inference. The Compose stack never pulls an Ollama container or a model. The included app images use pinned Python, Node builder, and nginx bases.
+Use Docker Engine and Compose on Linux. A running host Ollama instance with `llama3.2:1b` supports live local inference. The Compose stack never pulls an Ollama container or a model. The included app images use pinned Python, Node builder, and nginx bases. The runtime images apply OS updates from the signed Alpine 3.24 repository at build time. [Verified package inventory and scan](SECURITY.md)
 
 ```bash
 install -d -m 700 .agentguard/docker-data
