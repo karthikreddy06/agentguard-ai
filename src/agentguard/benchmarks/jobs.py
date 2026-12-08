@@ -3,6 +3,7 @@
 import asyncio
 from collections import Counter
 from datetime import datetime, timezone
+from decimal import Decimal
 import time
 from typing import Literal
 from uuid import UUID, uuid4
@@ -13,8 +14,13 @@ from ..domain import Contract, InferenceRequest, ProviderName
 from ..engine import Engine
 from ..evaluation.failures import Category
 from ..evaluation.faults import FaultPlan
-from ..evaluation.runtime import RuntimeTask, build_request, estimate_reservation, execute
+from ..evaluation.runtime import RuntimeTask, build_request, eligible, estimate_reservation, execute
+from ..evaluation.simulator import Simulator
 from ..registry import POOL
+from ..routing.api import History
+from ..routing.contracts import Action, Limits, Policy
+from ..routing.executor import RequestStep, Router, wire_request
+from ..routing.policies import ALWAYS
 from ..storage import SQLiteStore
 from .dataset import BENCHMARK_ID, Benchmark, Case, Selection
 from .scoring import CaseResult, failure_statistics, score, summarize
@@ -30,11 +36,21 @@ class RunConfig(Contract):
     seed: int = Field(default=7, ge=0, le=2**31 - 1)
     fault: FaultPlan | None = None
     max_quota_wait_seconds: float = Field(default=0.0, ge=0, le=65)
+    policy: Policy | None = Field(default=None, strict=False)
+    allow_cloud: bool = False
 
     @model_validator(mode="after")
     def registered_models(self) -> "RunConfig":
         if len(self.models) != len(set(self.models)) or any(model not in POOL for model in self.models):
             raise ValueError("Choose distinct registered models.")
+        if self.policy is not None:
+            if len(self.models) != 1 or self.selection not in {"pilot", "held_out_pilot"}:
+                raise ValueError("Routed evaluations are single-model pilots.")
+            pinned = ALWAYS.get(self.policy)
+            if pinned is not None and self.models != [pinned]:
+                raise ValueError("The model must match the pinned policy.")
+            if self.policy != Policy.LOCAL and not self.allow_cloud:
+                raise ValueError("Confirm possible cloud quota use for routed evaluations.")
         return self
 
 
@@ -71,9 +87,21 @@ def planned_budget(config: RunConfig, cases: tuple[Case, ...], engine: Engine) -
         for case in cases:
             for index, step in enumerate(case.steps):
                 feedback = "X" * 512 if index else None
-                totals[provider] += 1
-                reservations[provider] += estimate_reservation(build_request(model, step, config.seed, feedback))
-    return Budget(cases=len(cases) * len(config.models), attempts_upper_bound=totals.total(),
+                request = build_request(model, step, config.seed, feedback)
+                if config.policy is None or config.policy in ALWAYS:
+                    totals[provider] += 1
+                    reservations[provider] += estimate_reservation(request)
+                else:
+                    public = RequestStep(request, step.policy)
+                    for target in ProviderName:
+                        totals[target] += 2
+                        reservations[target] += 2 * max(
+                            estimate_reservation(wire_request(public, candidate, Action.REPAIR))
+                            for candidate, spec in POOL.items() if spec.model.provider == target
+                        )
+    attempts = sum(len(case.steps) for case in cases) * (2 if config.policy and config.policy not in ALWAYS
+                                                         else len(config.models))
+    return Budget(cases=len(cases) * len(config.models), attempts_upper_bound=attempts,
                   cloud_attempts_upper_bound=totals[ProviderName.GROQ],
                   cloud_reserved_tokens_upper_bound=reservations[ProviderName.GROQ],
                   local_attempts_upper_bound=totals[ProviderName.OLLAMA],
@@ -149,6 +177,38 @@ class Evaluations:
         self.active_id: UUID | None = None
         self.admission = asyncio.Lock()
 
+    async def routed_case(self, config: RunConfig, model: str, case: Case, task: RuntimeTask) -> CaseResult:
+        assert config.policy is not None
+        public = [RequestStep(build_request(model, step, config.seed), step.policy) for step in task.steps]
+        fault = config.fault.kind if config.fault and config.fault.selects(case.id) else None
+        if fault is not None and not eligible(fault, task, task.steps[0]):
+            fault = None
+        simulator = Simulator(task.simulator, task.initial_state or {}) if task.simulator else None
+        runner = Router(self.engine)
+        execution = await runner.run(public, config.policy, Limits(), simulator=simulator,
+                                     explicit_local_tool_baseline=True, initial_fault=fault,
+                                     initial_model=None if config.policy == Policy.ADAPTIVE else model)
+        await History(self.engine.store).save(execution.result)
+        row = score(case, self.benchmark.reference(case.id), execution.observation, model)
+        attempts = execution.result.attempts
+        dispatched = [attempt for attempt in attempts if attempt.provider_called]
+        inputs = [a.usage.input_tokens for a in dispatched if a.usage and a.usage.input_tokens is not None]
+        outputs = [a.usage.output_tokens for a in dispatched if a.usage and a.usage.output_tokens is not None]
+        estimates = [a.estimated_equivalent_usd for a in dispatched if a.estimated_equivalent_usd is not None]
+        quota = next((a.quota for a in reversed(attempts) if a.quota), None)
+        intermediate = [a.failure for a in attempts if a.failure and a.failure not in row.failures]
+        return row.model_copy(update={
+            "failures": intermediate + row.failures, "provider_attempts": len(dispatched),
+            "input_tokens": sum(inputs) if inputs else None, "output_tokens": sum(outputs) if outputs else None,
+            "usage_missing": sum(not a.usage or a.usage.input_tokens is None or a.usage.output_tokens is None
+                                 for a in dispatched),
+            "estimated_equivalent_usd": sum(estimates, Decimal(0)) if estimates else None,
+            "actual_spend_inr": sum((a.actual_spend_inr for a in attempts), Decimal(0)),
+            "trace_ids": [a.trace_id for a in attempts if a.trace_id and a.provider_called is not False],
+            "remaining_requests": quota.remaining_requests if quota else None,
+            "remaining_tokens": quota.remaining_tokens if quota else None,
+        })
+
     async def launch(self, config: RunConfig) -> Run:
         async with self.admission:
             if self.active is not None and not self.active.done():
@@ -204,7 +264,8 @@ class Evaluations:
                 spec = POOL[model].model
                 for case in cases:
                     reason = None
-                    if spec.provider == ProviderName.GROQ and cloud_stopped:
+                    may_use_cloud = spec.provider == ProviderName.GROQ or config.policy not in {None, Policy.LOCAL}
+                    if may_use_cloud and cloud_stopped:
                         reason = "cloud_run_stopped"
                     elif spec.provider not in self.engine.providers:
                         reason = "provider_disabled"
@@ -217,9 +278,12 @@ class Evaluations:
                         skipped = True
                     else:
                         task = RuntimeTask(id=case.id, steps=case.steps, simulator=case.simulator, initial_state=case.initial_state)
-                        outcome = await execute(self.engine, model, task, config.seed, config.fault, pace)
-                        row = score(case, self.benchmark.reference(case.id), outcome, model)
-                        if spec.provider == ProviderName.GROQ and any(
+                        if config.policy is None:
+                            outcome = await execute(self.engine, model, task, config.seed, config.fault, pace)
+                            row = score(case, self.benchmark.reference(case.id), outcome, model)
+                        else:
+                            row = await self.routed_case(config, model, case, task)
+                        if may_use_cloud and any(
                             failure.origin == "natural" and (failure.category in {Category.RATE_LIMIT, Category.AUTHENTICATION}
                                                              or failure.upstream_status == 402
                                                              or failure.recoverability == "blocked" and failure.source == "provider")

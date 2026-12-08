@@ -173,11 +173,18 @@ class Analytics:
                               " ORDER BY created_at DESC,id LIMIT ? OFFSET ?", (*filters,page.limit,page.offset)).fetchall()
         return {"total":count,"limit":page.limit,"offset":page.offset,"items":[json.loads(raw) for (raw,) in rows]}
 
-    def experiment(self, run_id: UUID, split: str | None, policy: Policy | None, scenario: str | None, page: Page) -> dict | None:
+    def experiment(self, run_id: UUID, split: str | None, policy: Policy | None, scenario: str | None, page: Page,
+                   injected: bool | None = None, case_query: str | None = None) -> dict | None:
         conditions = {"run_id":str(run_id),"split":split,"policy":policy.value if policy else None,"scenario":scenario}
         filters = {key:value for key,value in conditions.items() if value is not None}
         where = " AND ".join(f"{key}=?" for key in filters)
         params = tuple(filters.values())
+        if injected is not None:
+            where += " AND scenario<>?" if injected else " AND scenario=?"
+            params += ("clean",)
+        if case_query is not None:
+            where += " AND instr(lower(json_extract(payload,'$.case_id')),lower(?))>0"
+            params += (case_query,)
         with self.store.connection() as db:
             run = db.execute("SELECT metadata,summary FROM research_runs WHERE id=?", (str(run_id),)).fetchone()
             if run is None:
@@ -279,9 +286,11 @@ async def list_experiments(request: Request, page: Annotated[Page, Query()],
 @router.get("/experiments/{run_id}")
 async def get_experiment(run_id: UUID, request: Request, split: Literal["development", "held_out"] | None = None,
                          policy: Policy | None = None, scenario: str | None = None,
+                         injected: bool | None = None, q: Annotated[str | None, Query(max_length=80)] = None,
                          limit: Annotated[int, Query(ge=1, le=200)] = 50,
                          offset: Annotated[int, Query(ge=0)] = 0) -> dict:
-    result = await asyncio.to_thread(layer(request).experiment,run_id,split,policy,scenario,Page(limit=limit,offset=offset))
+    result = await asyncio.to_thread(layer(request).experiment,run_id,split,policy,scenario,
+                                     Page(limit=limit,offset=offset),injected,q)
     if result is None:
         raise HTTPException(status_code=404,detail="Research run was not found.")
     return result

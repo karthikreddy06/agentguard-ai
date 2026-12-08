@@ -9,6 +9,7 @@ import asyncio
 import httpx
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from .analytics import Analytics, router as analytics_router
@@ -16,6 +17,7 @@ from .benchmarks.api import router as evaluation_router
 from .benchmarks.dataset import Benchmark
 from .benchmarks.jobs import Evaluations
 from .config import Settings, load_settings
+from .dashboard import router as dashboard_router
 from .domain import Contract, ErrorKind, Failure, InferenceRequest, InferenceResult
 from .engine import Engine, open_engine
 from .registry import ModelStatus
@@ -67,9 +69,15 @@ def create_app(settings: Settings | None = None, *, groq_transport: httpx.AsyncB
                 await evaluations.close()
 
     app = FastAPI(title="AgentGuard AI", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[f"http://{host}:{port}" for host in ("localhost", "127.0.0.1") for port in (5173, 4173)],
+        allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
+    )
     app.include_router(evaluation_router)
     app.include_router(routing_router)
     app.include_router(analytics_router)
+    app.include_router(dashboard_router)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_: Request, __: RequestValidationError) -> JSONResponse:

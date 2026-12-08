@@ -139,6 +139,28 @@ AGENTGUARD_GROQ_FREE_PLAN_CONFIRMED=true ./.venv/bin/python -m pytest -m live -s
 
 The default suite uses mocked provider responses and temporary databases. The separate live suite sends one synthetic inference request to each provider through FastAPI and verifies the trace. Its Groq case requires the explicit Free-plan flag and a configured key. The live cases use read-only discovery and tool-call proposals.
 
+## Dashboard
+
+The Phase 5 React dashboard uses the existing API and SQLite measurements. Use the evidence database from Phases 2–4 to see the recorded benchmark coverage, policy comparisons, and trace history. Both services bind to loopback.
+
+```bash
+AGENTGUARD_DB_PATH=.agentguard/phase2.sqlite3 ./.venv/bin/uvicorn agentguard.api:app \
+  --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+npm --prefix frontend ci
+npm --prefix frontend run dev
+```
+
+Open [the dashboard](http://127.0.0.1:5173/). For a production build, use `npm --prefix frontend run build` and `npm --prefix frontend run preview`. Vite proxies API operations to the local backend. Keep provider credentials in backend configuration. Groq inference still requires confirmed Free-plan access and the dashboard requires a separate confirmation before cloud execution. The playground's simulated workflows run with isolated mock transports and temporary state.
+
+Browser tests use installed Google Chrome and live local services. They include one Ollama request and a synthetic evaluation in the configured database. Use a database copy if those test records should remain separate.
+
+```bash
+npm --prefix frontend test
+cd frontend && node tests/capture.mjs
+```
+
+[Phase 5 report and screenshots](reports/PHASE_5_REPORT.md)
+
 ## Layout
 
 ```text
