@@ -5,7 +5,9 @@ import { performance } from 'node:perf_hooks'
 
 const baseURL = process.env.AGENTGUARD_BROWSER_URL || 'http://127.0.0.1:5173'
 const output = resolve(process.env.AGENTGUARD_SCREENSHOTS || '../reports/phase5-screenshots')
-const metricsPath = resolve(output, '../phase5-browser-profile.json')
+const metricsPath = process.env.AGENTGUARD_BROWSER_PROFILE
+  ? resolve(process.env.AGENTGUARD_BROWSER_PROFILE)
+  : resolve(output, '../phase5-browser-profile.json')
 const browser = await chromium.launch({ channel: 'chrome' })
 const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 })
 const page = await context.newPage()

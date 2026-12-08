@@ -1,0 +1,189 @@
+{
+  "browser": "158.0.8127.107",
+  "captured_at": "2026-12-08T09:39:33.192Z",
+  "pages": [
+    {
+      "path": "/",
+      "screenshot": "01-overview.png",
+      "ready_ms": 370,
+      "heap_used_bytes": 10625796,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 66.5,
+      "transferred_bytes": 829473,
+      "full_width": 1440
+    },
+    {
+      "path": "/models",
+      "screenshot": "02-models.png",
+      "ready_ms": 144,
+      "heap_used_bytes": 11407340,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 25.599999997764826,
+      "transferred_bytes": 11468,
+      "full_width": 1440
+    },
+    {
+      "path": "/routing",
+      "screenshot": "03-routing.png",
+      "ready_ms": 95.1,
+      "heap_used_bytes": 12980460,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 17.5,
+      "transferred_bytes": 94889,
+      "full_width": 1440
+    },
+    {
+      "path": "/evaluations",
+      "screenshot": "04-evaluations.png",
+      "ready_ms": 95.8,
+      "heap_used_bytes": 17392108,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 18.300000000745058,
+      "transferred_bytes": 82980,
+      "full_width": 1440
+    },
+    {
+      "path": "/failures",
+      "screenshot": "05-failures.png",
+      "ready_ms": 144.7,
+      "heap_used_bytes": 19355096,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 18.100000001490116,
+      "transferred_bytes": 61176,
+      "full_width": 1440
+    },
+    {
+      "path": "/policies",
+      "screenshot": "06-policy-comparison.png",
+      "ready_ms": 117,
+      "heap_used_bytes": 23425152,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 22,
+      "transferred_bytes": 246667,
+      "full_width": 1440
+    },
+    {
+      "path": "/traces",
+      "screenshot": "07-traces.png",
+      "ready_ms": 108.9,
+      "heap_used_bytes": 8508460,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 17.600000001490116,
+      "transferred_bytes": 16416,
+      "full_width": 1440
+    },
+    {
+      "path": "/playground",
+      "screenshot": "08-playground.png",
+      "ready_ms": 103.1,
+      "heap_used_bytes": 12631600,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 25.300000000745058,
+      "transferred_bytes": 13476,
+      "full_width": 1440
+    },
+    {
+      "path": "/cost",
+      "screenshot": "09-cost-and-quota.png",
+      "ready_ms": 183.5,
+      "heap_used_bytes": 15792548,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 24.700000002980232,
+      "transferred_bytes": 56421,
+      "full_width": 1440
+    },
+    {
+      "path": "/routing/cb54c468-3ded-47bb-9bbe-1b5b58711eaa",
+      "screenshot": "10-routing-flow.png",
+      "ready_ms": 77.9,
+      "heap_used_bytes": 18577612,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 16.400000002235174,
+      "transferred_bytes": 3061,
+      "full_width": 1440
+    },
+    {
+      "path": "/traces/c89b00f7-7942-4742-8139-4e3db103216c",
+      "screenshot": "11-trace-timeline.png",
+      "ready_ms": 94,
+      "heap_used_bytes": 21268896,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 16.299999997019768,
+      "transferred_bytes": 2147,
+      "full_width": 1440
+    },
+    {
+      "path": "/models",
+      "screenshot": "12-tablet-models.png",
+      "ready_ms": 118.5,
+      "heap_used_bytes": 24570188,
+      "viewport": [
+        820,
+        1000
+      ],
+      "nav_ms": 16.899999998509884,
+      "transferred_bytes": 7730,
+      "full_width": 820
+    },
+    {
+      "path": "/",
+      "screenshot": "13-mobile-overview.png",
+      "ready_ms": 218.5,
+      "heap_used_bytes": 26536056,
+      "viewport": [
+        390,
+        844
+      ],
+      "nav_ms": 14.600000001490116,
+      "transferred_bytes": 19658,
+      "full_width": 390
+    },
+    {
+      "path": "/",
+      "screenshot": "14-light-overview.png",
+      "ready_ms": 309.5,
+      "heap_used_bytes": 32597048,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "nav_ms": 27,
+      "transferred_bytes": 19658,
+      "full_width": 1440
+    }
+  ],
+  "errors": []
+}

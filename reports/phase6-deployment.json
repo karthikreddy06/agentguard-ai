@@ -1,0 +1,109 @@
+{
+  "proxy_http": {
+    "/health": {
+      "n": 30,
+      "median_ms": 3.832,
+      "p95_ms": 4.613,
+      "max_ms": 5.052
+    },
+    "/v1/analytics/overview": {
+      "n": 30,
+      "median_ms": 9.058,
+      "p95_ms": 20.595,
+      "max_ms": 48.325
+    },
+    "/v1/analytics/benchmarks": {
+      "n": 30,
+      "median_ms": 5.673,
+      "p95_ms": 7.545,
+      "max_ms": 7.627
+    },
+    "/v1/dashboard/trend": {
+      "n": 30,
+      "median_ms": 21.15,
+      "p95_ms": 43.23,
+      "max_ms": 43.369
+    },
+    "/v1/dashboard/traces?limit=15": {
+      "n": 30,
+      "median_ms": 9.927,
+      "p95_ms": 18.222,
+      "max_ms": 35.184
+    }
+  },
+  "local_probe": {
+    "status": "success",
+    "model": "llama3.2:1b",
+    "trace_id": "814ecdd8-e5b9-4a75-af65-67b06a351c45",
+    "usage": {
+      "input_tokens": 29,
+      "output_tokens": 3,
+      "reasoning_tokens": null,
+      "total_tokens": 32
+    },
+    "timings": {
+      "client_ms": 399.086,
+      "provider_ms": 395.608,
+      "queue_ms": null,
+      "load_ms": 0.842,
+      "prompt_ms": 234.792,
+      "generation_ms": 157.426
+    },
+    "cost": {
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null
+    }
+  },
+  "sandbox_decision_overhead": {
+    "n": 30,
+    "median_ms": 0.768,
+    "p95_ms": 2.604,
+    "max_ms": 3.207
+  },
+  "docker_stats": [
+    {
+      "BlockIO": "16.4kB / 32.8kB",
+      "CPUPerc": "0.13%",
+      "Container": "agentguard-api-1",
+      "ID": "be2e25535313",
+      "MemPerc": "11.93%",
+      "MemUsage": "45.82MiB / 384MiB",
+      "Name": "agentguard-api-1",
+      "NetIO": "0B / 0B",
+      "PIDs": "7"
+    },
+    {
+      "BlockIO": "3.34MB / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "agentguard-dashboard-1",
+      "ID": "aefb3fffb840",
+      "MemPerc": "5.93%",
+      "MemUsage": "5.695MiB / 96MiB",
+      "Name": "agentguard-dashboard-1",
+      "NetIO": "0B / 0B",
+      "PIDs": "2"
+    }
+  ],
+  "baseline_counts": {
+    "openai/gpt-oss-20b": {
+      "recorded": 28,
+      "planned": 60,
+      "pending": 32
+    },
+    "openai/gpt-oss-120b": {
+      "recorded": 27,
+      "planned": 60,
+      "pending": 33
+    },
+    "qwen/qwen3.8-27b": {
+      "recorded": 26,
+      "planned": 60,
+      "pending": 34
+    },
+    "llama3.2:1b": {
+      "recorded": 60,
+      "planned": 60,
+      "pending": 0
+    }
+  }
+}

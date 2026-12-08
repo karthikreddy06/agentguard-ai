@@ -1,0 +1,36 @@
+name: Verification
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      AGENTGUARD_GROQ_FREE_PLAN_CONFIRMED: "false"
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: "3.12.3"
+          cache: pip
+          cache-dependency-path: requirements/dev.txt
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: "24.23.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Python, frontend, and evidence
+        run: |
+          python -m pip install -r requirements/dev.txt
+          python -m pip install --no-deps --no-build-isolation -e .
+          python -m pip check
+          python -m pytest -q
+          npm --prefix frontend ci --no-fund
+          npm --prefix frontend run build
+          python tools/verify_release.py --working-tree
+      - name: Browser tests against the mocked provider
+        run: bash tools/ci_browser.sh

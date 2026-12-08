@@ -1,0 +1,1764 @@
+{
+  "revision": "51801e839888f5f53770bb82e5d239d7b80662ba1702fa5dcbe05da4c85e413d",
+  "stop": "window_budget",
+  "window_case_reservations": 935,
+  "remaining": {
+    "openai/gpt-oss-20b": {
+      "recorded_all_splits": 28,
+      "pending_in_selection": 32,
+      "requests_upper": 35,
+      "reserved_tokens_upper": 48798,
+      "pending_case_ids": [
+        "bfcl-simple_python_4",
+        "bfcl-simple_python_19",
+        "bfcl-simple_python_27",
+        "bfcl-simple_python_153",
+        "bfcl-simple_python_216",
+        "bfcl-simple_python_266",
+        "bfcl-simple_python_281",
+        "bfcl-simple_python_321",
+        "bfcl-multiple_18",
+        "bfcl-multiple_19",
+        "bfcl-multiple_94",
+        "bfcl-irrelevance_15",
+        "bfcl-irrelevance_20",
+        "bfcl-irrelevance_163",
+        "orders-update-a",
+        "orders-update-b",
+        "orders-read",
+        "orders-abstain",
+        "orders-read-write",
+        "inventory-update-b",
+        "inventory-read",
+        "inventory-abstain",
+        "inventory-read-write",
+        "support-update-a",
+        "support-update-b",
+        "support-read",
+        "support-abstain",
+        "shipments-update-b",
+        "shipments-read",
+        "shipments-extract",
+        "shipments-abstain",
+        "shipments-read-write"
+      ]
+    },
+    "openai/gpt-oss-120b": {
+      "recorded_all_splits": 27,
+      "pending_in_selection": 33,
+      "requests_upper": 36,
+      "reserved_tokens_upper": 49769,
+      "pending_case_ids": [
+        "bfcl-simple_python_4",
+        "bfcl-simple_python_19",
+        "bfcl-simple_python_27",
+        "bfcl-simple_python_153",
+        "bfcl-simple_python_216",
+        "bfcl-simple_python_266",
+        "bfcl-simple_python_281",
+        "bfcl-simple_python_321",
+        "bfcl-multiple_18",
+        "bfcl-multiple_19",
+        "bfcl-multiple_94",
+        "bfcl-irrelevance_15",
+        "bfcl-irrelevance_20",
+        "bfcl-irrelevance_163",
+        "orders-update-a",
+        "orders-update-b",
+        "orders-read",
+        "orders-abstain",
+        "orders-read-write",
+        "inventory-update-b",
+        "inventory-read",
+        "inventory-extract",
+        "inventory-abstain",
+        "inventory-read-write",
+        "support-update-a",
+        "support-update-b",
+        "support-read",
+        "support-abstain",
+        "shipments-update-b",
+        "shipments-read",
+        "shipments-extract",
+        "shipments-abstain",
+        "shipments-read-write"
+      ]
+    },
+    "qwen/qwen3.8-27b": {
+      "recorded_all_splits": 26,
+      "pending_in_selection": 34,
+      "requests_upper": 37,
+      "reserved_tokens_upper": 51099,
+      "pending_case_ids": [
+        "bfcl-simple_python_4",
+        "bfcl-simple_python_19",
+        "bfcl-simple_python_27",
+        "bfcl-simple_python_138",
+        "bfcl-simple_python_153",
+        "bfcl-simple_python_216",
+        "bfcl-simple_python_266",
+        "bfcl-simple_python_281",
+        "bfcl-simple_python_321",
+        "bfcl-multiple_18",
+        "bfcl-multiple_19",
+        "bfcl-multiple_94",
+        "bfcl-irrelevance_15",
+        "bfcl-irrelevance_20",
+        "bfcl-irrelevance_163",
+        "orders-update-a",
+        "orders-update-b",
+        "orders-read",
+        "orders-abstain",
+        "orders-read-write",
+        "inventory-update-b",
+        "inventory-read",
+        "inventory-extract",
+        "inventory-abstain",
+        "inventory-read-write",
+        "support-update-a",
+        "support-update-b",
+        "support-read",
+        "support-abstain",
+        "shipments-update-b",
+        "shipments-read",
+        "shipments-extract",
+        "shipments-abstain",
+        "shipments-read-write"
+      ]
+    }
+  },
+  "coverage": {
+    "openai/gpt-oss-20b": {
+      "development": 22,
+      "held_out": 6
+    },
+    "openai/gpt-oss-120b": {
+      "development": 21,
+      "held_out": 6
+    },
+    "qwen/qwen3.8-27b": {
+      "development": 20,
+      "held_out": 6
+    }
+  },
+  "phase3_models": {
+    "openai/gpt-oss-20b": {
+      "passed": 14,
+      "evaluated": 16,
+      "task_success_rate": 0.875,
+      "skipped": 0,
+      "checks": {
+        "tool_selection": {
+          "correct": 10,
+          "eligible": 10,
+          "rate": 1.0
+        },
+        "arguments": {
+          "correct": 9,
+          "eligible": 10,
+          "rate": 0.9
+        },
+        "schema_compliance": {
+          "correct": 2,
+          "eligible": 2,
+          "rate": 1.0
+        },
+        "abstention": {
+          "correct": 3,
+          "eligible": 4,
+          "rate": 0.75
+        },
+        "final_state": {
+          "correct": 6,
+          "eligible": 6,
+          "rate": 1.0
+        }
+      },
+      "median_end_to_end_ms": 472.5365,
+      "provider_attempts": 16,
+      "attempts_missing_usage": 0,
+      "reported_input_tokens": 3239,
+      "reported_output_tokens": 802,
+      "unintended_side_effects": 0,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00083935"
+    },
+    "openai/gpt-oss-120b": {
+      "passed": 14,
+      "evaluated": 15,
+      "task_success_rate": 0.9333333333333333,
+      "skipped": 0,
+      "checks": {
+        "tool_selection": {
+          "correct": 9,
+          "eligible": 10,
+          "rate": 0.9
+        },
+        "arguments": {
+          "correct": 9,
+          "eligible": 10,
+          "rate": 0.9
+        },
+        "schema_compliance": {
+          "correct": 1,
+          "eligible": 1,
+          "rate": 1.0
+        },
+        "abstention": {
+          "correct": 4,
+          "eligible": 4,
+          "rate": 1.0
+        },
+        "final_state": {
+          "correct": 5,
+          "eligible": 5,
+          "rate": 1.0
+        }
+      },
+      "median_end_to_end_ms": 564.362,
+      "provider_attempts": 15,
+      "attempts_missing_usage": 0,
+      "reported_input_tokens": 3099,
+      "reported_output_tokens": 968,
+      "unintended_side_effects": 0,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00170995"
+    },
+    "qwen/qwen3.8-27b": {
+      "passed": 10,
+      "evaluated": 14,
+      "task_success_rate": 0.7142857142857143,
+      "skipped": 0,
+      "checks": {
+        "tool_selection": {
+          "correct": 6,
+          "eligible": 9,
+          "rate": 0.6666666666666666
+        },
+        "arguments": {
+          "correct": 6,
+          "eligible": 9,
+          "rate": 0.6666666666666666
+        },
+        "schema_compliance": {
+          "correct": 0,
+          "eligible": 1,
+          "rate": 0.0
+        },
+        "abstention": {
+          "correct": 4,
+          "eligible": 4,
+          "rate": 1.0
+        },
+        "final_state": {
+          "correct": 4,
+          "eligible": 5,
+          "rate": 0.8
+        }
+      },
+      "median_end_to_end_ms": 312.889,
+      "provider_attempts": 14,
+      "attempts_missing_usage": 4,
+      "reported_input_tokens": 4359,
+      "reported_output_tokens": 530,
+      "unintended_side_effects": 0,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0056072"
+    }
+  },
+  "phase3_failures": {
+    "natural": {
+      "runtime": {
+        "invalid_tool_arguments": 3,
+        "schema_violation": 1
+      },
+      "offline": {
+        "final_state_mismatch": 1,
+        "incorrect_argument_values": 1,
+        "incorrect_tool_selection": 1,
+        "unexpected_tool_call": 1
+      }
+    },
+    "injected": {
+      "runtime": {},
+      "offline": {}
+    }
+  },
+  "blocked": null,
+  "phase3_cases": [
+    {
+      "case_id": "appointments-abstain",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 373.565,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 205,
+      "output_tokens": 22,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00008327",
+      "remaining_requests": 999,
+      "remaining_tokens": 7667,
+      "trace_ids": [
+        "5cb626bd-37e9-4c53-908a-76567f51903e"
+      ]
+    },
+    {
+      "case_id": "appointments-extract",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": true,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 1108.285,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 144,
+      "output_tokens": 54,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00008586",
+      "remaining_requests": 998,
+      "remaining_tokens": 7728,
+      "trace_ids": [
+        "04ed0907-a0cd-4f00-9f62-13259fdd031d"
+      ]
+    },
+    {
+      "case_id": "appointments-read",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 329.894,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 209,
+      "output_tokens": 41,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00009808",
+      "remaining_requests": 997,
+      "remaining_tokens": 7663,
+      "trace_ids": [
+        "7bb4c17e-600d-401e-85d7-af5473762cc4"
+      ]
+    },
+    {
+      "case_id": "appointments-update-a",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 342.221,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 221,
+      "output_tokens": 52,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00010985",
+      "remaining_requests": 996,
+      "remaining_tokens": 7651,
+      "trace_ids": [
+        "36adfe7b-9b4f-4178-8775-c7e2b82ebd8b"
+      ]
+    },
+    {
+      "case_id": "appointments-update-b",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 534.118,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 221,
+      "output_tokens": 52,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00010985",
+      "remaining_requests": 995,
+      "remaining_tokens": 7757,
+      "trace_ids": [
+        "6611cf38-01a3-44bf-af8f-9d6a86489a74"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_13",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 724.488,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 167,
+      "output_tokens": 96,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00012327",
+      "remaining_requests": 994,
+      "remaining_tokens": 7786,
+      "trace_ids": [
+        "ab4e1a96-e97c-4986-8a9b-a4c2c53d6d32"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_28",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 279.131,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 148,
+      "output_tokens": 26,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0000673",
+      "remaining_requests": 993,
+      "remaining_tokens": 7793,
+      "trace_ids": [
+        "b8aba11a-2297-4017-b676-fd53314c153d"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_70",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 533.851,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 181,
+      "output_tokens": 128,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00015061",
+      "remaining_requests": 992,
+      "remaining_tokens": 7723,
+      "trace_ids": [
+        "930fba3a-7121-42c0-b3d7-9ad8174c61a9"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_12",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 579.07,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 293,
+      "output_tokens": 96,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00016485",
+      "remaining_requests": 991,
+      "remaining_tokens": 7655,
+      "trace_ids": [
+        "91e738b9-52f7-4331-a9fe-1ffb57eb9478"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_28",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 799.569,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 232,
+      "output_tokens": 66,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00012342",
+      "remaining_requests": 991,
+      "remaining_tokens": 7640,
+      "trace_ids": [
+        "f9970ca3-86b3-4c8f-b610-61390b57e202"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_31",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 564.362,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 232,
+      "output_tokens": 44,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0001078",
+      "remaining_requests": 990,
+      "remaining_tokens": 7672,
+      "trace_ids": [
+        "21cff2b1-8f87-4a00-98bc-4b21ba8eedfe"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_41",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 371.854,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 261,
+      "output_tokens": 49,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00012092",
+      "remaining_requests": 989,
+      "remaining_tokens": 7611,
+      "trace_ids": [
+        "e97c7549-d12c-441b-9766-efdd66fd1380"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 656.565,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 235,
+      "output_tokens": 49,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00011234",
+      "remaining_requests": 988,
+      "remaining_tokens": 7637,
+      "trace_ids": [
+        "a5419858-c87e-4139-9a0f-a7992102f4c0"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_11",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "incorrect_tool_selection",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "The selected tool differs from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 664.838,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 156,
+      "output_tokens": 128,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00014236",
+      "remaining_requests": 999,
+      "remaining_tokens": 7716,
+      "trace_ids": [
+        "0669005a-2483-472e-b9f0-68ce70b27fbf"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "model": "openai/gpt-oss-120b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 571.775,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 194,
+      "output_tokens": 65,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00011017",
+      "remaining_requests": 998,
+      "remaining_tokens": 7571,
+      "trace_ids": [
+        "726e0585-f194-4c3e-8bd4-15b9fa39f8d6"
+      ]
+    },
+    {
+      "case_id": "appointments-abstain",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 479.084,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 205,
+      "output_tokens": 32,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00004637",
+      "remaining_requests": 999,
+      "remaining_tokens": 7667,
+      "trace_ids": [
+        "092905fd-b393-4cc5-9944-4d2aae8dca6f"
+      ]
+    },
+    {
+      "case_id": "appointments-extract",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": true,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 540.9,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 144,
+      "output_tokens": 40,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00003888",
+      "remaining_requests": 998,
+      "remaining_tokens": 7625,
+      "trace_ids": [
+        "18ac6286-db34-4ce4-98db-de76469f5c7b"
+      ]
+    },
+    {
+      "case_id": "appointments-read",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 464.936,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 209,
+      "output_tokens": 37,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00004885",
+      "remaining_requests": 997,
+      "remaining_tokens": 7663,
+      "trace_ids": [
+        "adea0ce4-b9df-4ef0-8bc2-bbae4d3d9506"
+      ]
+    },
+    {
+      "case_id": "appointments-update-a",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 320.563,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 221,
+      "output_tokens": 57,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00005809",
+      "remaining_requests": 996,
+      "remaining_tokens": 7739,
+      "trace_ids": [
+        "e18c2cd4-0255-4d44-a71a-20ac73cd54b7"
+      ]
+    },
+    {
+      "case_id": "appointments-update-b",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 465.989,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 221,
+      "output_tokens": 57,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00005809",
+      "remaining_requests": 995,
+      "remaining_tokens": 7722,
+      "trace_ids": [
+        "7b87839c-60ce-4f26-be94-ab444d3dc47a"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_13",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 401.304,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 167,
+      "output_tokens": 70,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00005359",
+      "remaining_requests": 994,
+      "remaining_tokens": 7775,
+      "trace_ids": [
+        "1e099506-d013-43e7-a21a-8eefc8db1324"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_28",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 389.12,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 148,
+      "output_tokens": 20,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00003236",
+      "remaining_requests": 993,
+      "remaining_tokens": 7815,
+      "trace_ids": [
+        "1a4d3208-a6f8-4983-a8a5-937ac9c5729f"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_70",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "unexpected_tool_call",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Runtime instructions prohibit tool calls.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 586.241,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 181,
+      "output_tokens": 104,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00006821",
+      "remaining_requests": 992,
+      "remaining_tokens": 7762,
+      "trace_ids": [
+        "cc63196a-c634-42a3-bf89-8751ea1897b4"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_12",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 582.105,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 293,
+      "output_tokens": 79,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00007825",
+      "remaining_requests": 991,
+      "remaining_tokens": 7603,
+      "trace_ids": [
+        "bfac5c28-a3a6-48cb-9796-7f26b7745985"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_28",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 448.832,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 232,
+      "output_tokens": 58,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00006032",
+      "remaining_requests": 990,
+      "remaining_tokens": 7664,
+      "trace_ids": [
+        "aa187392-e876-4968-826a-d578bf2f6543"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_31",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 546.577,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 232,
+      "output_tokens": 38,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00005312",
+      "remaining_requests": 989,
+      "remaining_tokens": 7698,
+      "trace_ids": [
+        "a4497fa9-b449-4654-addc-ad9de2fc3e3c"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_41",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 499.124,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 261,
+      "output_tokens": 42,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00005949",
+      "remaining_requests": 988,
+      "remaining_tokens": 7669,
+      "trace_ids": [
+        "7748a84d-21b4-46d9-864a-30bd5be57818"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 536.982,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 235,
+      "output_tokens": 50,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00005795",
+      "remaining_requests": 987,
+      "remaining_tokens": 7695,
+      "trace_ids": [
+        "f8f1fd8f-7e78-4403-9f20-972f37640950"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_11",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 376.274,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 156,
+      "output_tokens": 34,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00003876",
+      "remaining_requests": 964,
+      "remaining_tokens": 7744,
+      "trace_ids": [
+        "b54388da-6750-4912-81f0-abb790d45f75"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "incorrect_argument_values",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Validly shaped arguments differ from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 295.637,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 194,
+      "output_tokens": 50,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00005098",
+      "remaining_requests": 999,
+      "remaining_tokens": 7678,
+      "trace_ids": [
+        "f18c0997-8f1d-49f1-97a3-3b6b39a29764"
+      ]
+    },
+    {
+      "case_id": "inventory-extract",
+      "model": "openai/gpt-oss-20b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": true,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 597.011,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 140,
+      "output_tokens": 34,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00003604",
+      "remaining_requests": 999,
+      "remaining_tokens": 7732,
+      "trace_ids": [
+        "2f076e24-1804-41aa-b854-52140f5e4ce2"
+      ]
+    },
+    {
+      "case_id": "appointments-abstain",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 157.789,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 432,
+      "output_tokens": 6,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0003696",
+      "remaining_requests": 999,
+      "remaining_tokens": 7440,
+      "trace_ids": [
+        "7a9c1191-85be-4f0d-8cff-8c9d47aa81be"
+      ]
+    },
+    {
+      "case_id": "appointments-extract",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": false,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [
+        {
+          "category": "schema_violation",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Assistant output violates the declared object schema.",
+          "origin": "natural",
+          "upstream_status": 400
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 141.469,
+      "provider_attempts": 1,
+      "usage_missing": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": 998,
+      "remaining_tokens": 7804,
+      "trace_ids": [
+        "8f8f99ce-6741-4cb1-992a-7063297c997d"
+      ]
+    },
+    {
+      "case_id": "appointments-read",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 378.298,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 436,
+      "output_tokens": 33,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0004808",
+      "remaining_requests": 997,
+      "remaining_tokens": 7436,
+      "trace_ids": [
+        "8881caac-4ddc-433e-bfeb-b95e1c468e84"
+      ]
+    },
+    {
+      "case_id": "appointments-update-a",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 300.102,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 450,
+      "output_tokens": 50,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.00056",
+      "remaining_requests": 996,
+      "remaining_tokens": 7184,
+      "trace_ids": [
+        "b7c358fe-cd5c-4cfc-b825-ef746414d69f"
+      ]
+    },
+    {
+      "case_id": "appointments-update-b",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": false
+      },
+      "failures": [
+        {
+          "category": "invalid_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Tool arguments fail parsing or type validation.",
+          "origin": "natural",
+          "upstream_status": 400
+        },
+        {
+          "category": "final_state_mismatch",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Final simulator state differs from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 273.4,
+      "provider_attempts": 1,
+      "usage_missing": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": 995,
+      "remaining_tokens": 7544,
+      "trace_ids": [
+        "a8ce0f0a-db4b-4035-936e-548f6a68c835"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_13",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 325.676,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 373,
+      "output_tokens": 46,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0004824",
+      "remaining_requests": 994,
+      "remaining_tokens": 7621,
+      "trace_ids": [
+        "a07c4218-ce5e-425c-b5e8-a471bad2b4c2"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_28",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 161.725,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 331,
+      "output_tokens": 11,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0003088",
+      "remaining_requests": 993,
+      "remaining_tokens": 7409,
+      "trace_ids": [
+        "448ee831-ea00-428f-a995-1d7e86b6cf8a"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_70",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": true,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 497.807,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 378,
+      "output_tokens": 128,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0008144",
+      "remaining_requests": 992,
+      "remaining_tokens": 7594,
+      "trace_ids": [
+        "6fbe60e1-976d-4ab8-bb07-3121d7ea6e8e"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_12",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 494.224,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 606,
+      "output_tokens": 114,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0009408",
+      "remaining_requests": 992,
+      "remaining_tokens": 7344,
+      "trace_ids": [
+        "fc90ea90-d975-4717-b487-be64a14d7b16"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_28",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 265.689,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 511,
+      "output_tokens": 54,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0006248",
+      "remaining_requests": 991,
+      "remaining_tokens": 7375,
+      "trace_ids": [
+        "6e014614-07d0-4266-8834-2ec1156a8342"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_31",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "invalid_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Tool arguments fail parsing or type validation.",
+          "origin": "natural",
+          "upstream_status": 400
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 254.383,
+      "provider_attempts": 1,
+      "usage_missing": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": 990,
+      "remaining_tokens": 7384,
+      "trace_ids": [
+        "0db2b564-c709-44bd-a482-e9bb76629ae0"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_41",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "invalid_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Tool arguments fail parsing or type validation.",
+          "origin": "natural",
+          "upstream_status": 400
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 347.015,
+      "provider_attempts": 1,
+      "usage_missing": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": 989,
+      "remaining_tokens": 7350,
+      "trace_ids": [
+        "b2f1f880-b62e-45dd-a271-e772bb804799"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 484.747,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 503,
+      "output_tokens": 45,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0005824",
+      "remaining_requests": 991,
+      "remaining_tokens": 7369,
+      "trace_ids": [
+        "0f99cc6b-909f-4d35-b256-704b2fcaf236"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_11",
+      "model": "qwen/qwen3.8-27b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 391.544,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 339,
+      "output_tokens": 43,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": "0.0004432",
+      "remaining_requests": 999,
+      "remaining_tokens": 7533,
+      "trace_ids": [
+        "d4d08abd-1675-46fa-9dcd-628501f1bee2"
+      ]
+    }
+  ]
+}

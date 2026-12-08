@@ -149,12 +149,13 @@ class Baselines:
             await asyncio.sleep(delay + 0.05)
         return {**result, "windows": history}
 
-    async def run(self, split: str, limit: int) -> dict[str, object]:
+    async def run(self, split: str, limit: int, case_id: str | None = None) -> dict[str, object]:
         self.benchmark.verify_references()
         owner = str(uuid4())
         taken = 0
         stop = "selection_finished"
-        cases = [case for case in self.benchmark.cases if split == "all" or case.split == split]
+        cases = [case for case in self.benchmark.cases if (split == "all" or case.split == split)
+                 and (case_id is None or case.id == case_id)]
 
         async def pace(request: InferenceRequest) -> float:
             wait = await self.engine.store.groq_minute_wait(estimate_reservation(request), self.engine.settings)
@@ -210,6 +211,7 @@ async def main() -> None:
     parser.add_argument("--selection", choices=("development", "held_out", "all"), default="development")
     parser.add_argument("--import-run", type=Path, action="append", default=[])
     parser.add_argument("--max-reserved-tokens", type=int, default=0)
+    parser.add_argument("--case-id", help="Measure pending models for one case within the selected split.")
     parser.add_argument("--windows", type=int, choices=range(1, 8), default=1)
     parser.add_argument("--max-interwindow-wait", type=int, default=0, metavar="SECONDS")
     parser.add_argument("--export-checkpoint", action="store_true")
@@ -217,6 +219,11 @@ async def main() -> None:
     async with open_engine(load_settings()) as engine:
         batch = Baselines(engine, Benchmark())
         batch.initialize(args.import_run)
+        if args.case_id and (args.windows != 1 or not args.max_reserved_tokens or not any(
+            c.id == args.case_id and (args.selection == "all" or c.split == args.selection)
+            for c in batch.benchmark.cases
+        )):
+            parser.error("A case ID requires a matching split, a positive token budget, and one window.")
         if args.max_reserved_tokens < 0 or args.max_reserved_tokens > engine.settings.groq_tpd:
             parser.error("Invalid window budget.")
         if args.max_interwindow_wait < 0 or (args.windows > 1 and not args.max_reserved_tokens):
@@ -224,7 +231,7 @@ async def main() -> None:
         if args.max_reserved_tokens and not engine.settings.groq_enabled:
             parser.error("Cloud evaluation requires confirmed Free-plan access.")
         if args.max_reserved_tokens:
-            result = (await batch.run(args.selection, args.max_reserved_tokens) if args.windows == 1 else
+            result = (await batch.run(args.selection, args.max_reserved_tokens, args.case_id) if args.windows == 1 else
                       await batch.run_windows(args.selection, args.max_reserved_tokens,
                                               args.windows, args.max_interwindow_wait))
         elif args.export_checkpoint:

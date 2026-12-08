@@ -18,3 +18,7 @@ dist/
 *.sqlite3-*
 *.egg-info/
 .agentguard/
+
+# Local review bundles and extracted copies.
+/reports/AgentGuard_Phase5_Review*
+/reports/AgentGuard_Phase6_Review.zip

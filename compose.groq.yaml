@@ -1,0 +1,10 @@
+# Opt-in only after verifying the Groq organization is on the Free plan.
+services:
+  api:
+    environment:
+      AGENTGUARD_GROQ_FREE_PLAN_CONFIRMED: "true"
+      AGENTGUARD_GROQ_KEY_FILE: /run/secrets/groq_key
+    secrets: [groq_key]
+secrets:
+  groq_key:
+    file: "${AGENTGUARD_GROQ_SECRET_PATH:?Set the path to a local owner-readable Groq key file}"

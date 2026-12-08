@@ -1,0 +1,5411 @@
+{
+  "api_version": "1.0.0",
+  "base_url": "http://127.0.0.1:18000",
+  "source": "Verified local Docker requests. Array excerpts show at most their first two items.",
+  "operations": [
+    {
+      "operation": "GET /v1/benchmarks",
+      "request": {
+        "method": "GET",
+        "path": "/v1/benchmarks"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "benchmarks": [
+            {
+              "id": "agentguard-foundation-v1",
+              "cases": 60,
+              "splits": {
+                "development": 36,
+                "held_out": 24,
+                "pilot": 6,
+                "held_out_pilot": 6
+              },
+              "bfcl_revision": "58f57e9124ea981403792dd51e00a6577e621fae",
+              "scoring": "BFCL V4 adapted native-call scalar subset; original exact typed arguments and full simulator state"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operation": "POST /v1/evaluations/plan",
+      "request": {
+        "method": "POST",
+        "path": "/v1/evaluations/plan",
+        "json": {
+          "selection": "pilot",
+          "models": [
+            "llama3.2:1b"
+          ],
+          "seed": 7,
+          "fault": {
+            "kind": "provider_timeout",
+            "seed": 7
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "cases": 6,
+          "attempts_upper_bound": 7,
+          "cloud_attempts_upper_bound": 0,
+          "cloud_reserved_tokens_upper_bound": 0,
+          "local_attempts_upper_bound": 7,
+          "local_reserved_tokens_upper_bound": 9555,
+          "cloud_selection_tpm": 6000,
+          "cloud_selection_tpd": 160000
+        }
+      }
+    },
+    {
+      "operation": "POST /v1/evaluations",
+      "request": {
+        "method": "POST",
+        "path": "/v1/evaluations",
+        "json": {
+          "selection": "pilot",
+          "models": [
+            "llama3.2:1b"
+          ],
+          "seed": 7,
+          "fault": {
+            "kind": "provider_timeout",
+            "seed": 7
+          }
+        }
+      },
+      "response": {
+        "status": 202,
+        "json": {
+          "id": "a07dbffd-702d-484f-9472-d58e619c4583",
+          "created_at": "2026-12-08T09:39:28.044653Z",
+          "state": "queued",
+          "config": {
+            "benchmark": "agentguard-foundation-v1",
+            "selection": "pilot",
+            "models": [
+              "llama3.2:1b"
+            ],
+            "seed": 7,
+            "fault": {
+              "kind": "provider_timeout",
+              "seed": 7,
+              "percent": 100
+            },
+            "max_quota_wait_seconds": 0.0,
+            "policy": null,
+            "allow_cloud": false
+          },
+          "budget": {
+            "cases": 6,
+            "attempts_upper_bound": 7,
+            "cloud_attempts_upper_bound": 0,
+            "cloud_reserved_tokens_upper_bound": 0,
+            "local_attempts_upper_bound": 7,
+            "local_reserved_tokens_upper_bound": 9555,
+            "cloud_selection_tpm": 6000,
+            "cloud_selection_tpd": 160000
+          },
+          "recorded_cases": 0,
+          "note": null
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/evaluations/{run_id}",
+      "request": {
+        "method": "GET",
+        "path": "/v1/evaluations/a07dbffd-702d-484f-9472-d58e619c4583"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "id": "a07dbffd-702d-484f-9472-d58e619c4583",
+          "created_at": "2026-12-08T09:39:28.044653Z",
+          "state": "completed",
+          "config": {
+            "benchmark": "agentguard-foundation-v1",
+            "selection": "pilot",
+            "models": [
+              "llama3.2:1b"
+            ],
+            "seed": 7,
+            "fault": {
+              "kind": "provider_timeout",
+              "seed": 7,
+              "percent": 100
+            },
+            "max_quota_wait_seconds": 0.0,
+            "policy": null,
+            "allow_cloud": false
+          },
+          "budget": {
+            "cases": 6,
+            "attempts_upper_bound": 7,
+            "cloud_attempts_upper_bound": 0,
+            "cloud_reserved_tokens_upper_bound": 0,
+            "local_attempts_upper_bound": 7,
+            "local_reserved_tokens_upper_bound": 9555,
+            "cloud_selection_tpm": 6000,
+            "cloud_selection_tpd": 160000
+          },
+          "recorded_cases": 6,
+          "note": null
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/evaluations/{run_id}/results",
+      "request": {
+        "method": "GET",
+        "path": "/v1/evaluations/a07dbffd-702d-484f-9472-d58e619c4583/results"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "models": {
+            "llama3.2:1b": {
+              "natural": {
+                "passed": 0,
+                "evaluated": 0,
+                "task_success_rate": null,
+                "skipped": 0,
+                "checks": {
+                  "tool_selection": {
+                    "correct": 0,
+                    "eligible": 0,
+                    "rate": null
+                  },
+                  "arguments": {
+                    "correct": 0,
+                    "eligible": 0,
+                    "rate": null
+                  },
+                  "schema_compliance": {
+                    "correct": 0,
+                    "eligible": 0,
+                    "rate": null
+                  },
+                  "abstention": {
+                    "correct": 0,
+                    "eligible": 0,
+                    "rate": null
+                  },
+                  "final_state": {
+                    "correct": 0,
+                    "eligible": 0,
+                    "rate": null
+                  }
+                },
+                "median_end_to_end_ms": null,
+                "provider_attempts": 0,
+                "attempts_missing_usage": 0,
+                "reported_input_tokens": null,
+                "reported_output_tokens": null,
+                "unintended_side_effects": 0,
+                "actual_spend_inr": "0",
+                "estimated_equivalent_usd": null
+              },
+              "injected": {
+                "passed": 0,
+                "evaluated": 6,
+                "task_success_rate": 0.0,
+                "skipped": 0,
+                "checks": {
+                  "tool_selection": {
+                    "correct": 0,
+                    "eligible": 4,
+                    "rate": 0.0
+                  },
+                  "arguments": {
+                    "correct": 0,
+                    "eligible": 4,
+                    "rate": 0.0
+                  },
+                  "schema_compliance": {
+                    "correct": 0,
+                    "eligible": 1,
+                    "rate": 0.0
+                  },
+                  "abstention": {
+                    "correct": 0,
+                    "eligible": 1,
+                    "rate": 0.0
+                  },
+                  "final_state": {
+                    "correct": 1,
+                    "eligible": 3,
+                    "rate": 0.3333333333333333
+                  }
+                },
+                "median_end_to_end_ms": 0.14100000000000001,
+                "provider_attempts": 0,
+                "attempts_missing_usage": 0,
+                "reported_input_tokens": null,
+                "reported_output_tokens": null,
+                "unintended_side_effects": 0,
+                "actual_spend_inr": "0",
+                "estimated_equivalent_usd": null
+              }
+            }
+          },
+          "failure_statistics": {
+            "natural": {
+              "runtime": {},
+              "offline": {}
+            },
+            "injected": {
+              "runtime": {
+                "provider_timeout": 6
+              },
+              "offline": {
+                "final_state_mismatch": 2
+              }
+            }
+          },
+          "cases": [
+            {
+              "case_id": "bfcl-simple_python_1",
+              "model": "llama3.2:1b",
+              "split": "development",
+              "origin": "bfcl",
+              "status": "fail",
+              "skip_reason": null,
+              "injected": true,
+              "fault": "provider_timeout",
+              "checks": {
+                "tool_selection": false,
+                "arguments": false,
+                "schema_compliance": null,
+                "abstention": null,
+                "final_state": null
+              },
+              "failures": [
+                {
+                  "category": "provider_timeout",
+                  "severity": "error",
+                  "source": "provider",
+                  "recoverability": "possible",
+                  "diagnostic": "A provider operation exceeded its deadline.",
+                  "origin": "injected",
+                  "upstream_status": null
+                }
+              ],
+              "unintended_side_effects": 0,
+              "latency_ms": 0.04,
+              "provider_attempts": 0,
+              "usage_missing": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "actual_spend_inr": "0",
+              "estimated_equivalent_usd": null,
+              "remaining_requests": null,
+              "remaining_tokens": null,
+              "trace_ids": []
+            },
+            {
+              "case_id": "bfcl-multiple_1",
+              "model": "llama3.2:1b",
+              "split": "development",
+              "origin": "bfcl",
+              "status": "fail",
+              "skip_reason": null,
+              "injected": true,
+              "fault": "provider_timeout",
+              "checks": {
+                "tool_selection": false,
+                "arguments": false,
+                "schema_compliance": null,
+                "abstention": null,
+                "final_state": null
+              },
+              "failures": [
+                {
+                  "category": "provider_timeout",
+                  "severity": "error",
+                  "source": "provider",
+                  "recoverability": "possible",
+                  "diagnostic": "A provider operation exceeded its deadline.",
+                  "origin": "injected",
+                  "upstream_status": null
+                }
+              ],
+              "unintended_side_effects": 0,
+              "latency_ms": 0.031,
+              "provider_attempts": 0,
+              "usage_missing": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "actual_spend_inr": "0",
+              "estimated_equivalent_usd": null,
+              "remaining_requests": null,
+              "remaining_tokens": null,
+              "trace_ids": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/evaluations/{run_id}/failures",
+      "request": {
+        "method": "GET",
+        "path": "/v1/evaluations/a07dbffd-702d-484f-9472-d58e619c4583/failures"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "natural": {
+            "runtime": {},
+            "offline": {}
+          },
+          "injected": {
+            "runtime": {
+              "provider_timeout": 6
+            },
+            "offline": {
+              "final_state_mismatch": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/routing/policies",
+      "request": {
+        "method": "GET",
+        "path": "/v1/routing/policies"
+      },
+      "response": {
+        "status": 200,
+        "json": [
+          "always-local",
+          "always-gpt-oss-20b"
+        ]
+      }
+    },
+    {
+      "operation": "GET /v1/routing/models",
+      "request": {
+        "method": "GET",
+        "path": "/v1/routing/models"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "development_source": "phase2-pilot.json",
+          "models": [
+            {
+              "declared": {
+                "id": "openai/gpt-oss-20b",
+                "provider": "groq",
+                "role": "primary",
+                "supports_tools": true,
+                "supports_json_schema": true,
+                "tool_reliability": "candidate",
+                "context_tokens": 131072
+              },
+              "supported_modes": [
+                "text",
+                "native_tools"
+              ],
+              "availability": "disabled",
+              "development_observations": {
+                "attempts_missing_usage": 0,
+                "estimated_equivalent_usd": "0.00035899",
+                "evaluated": 6,
+                "median_end_to_end_ms": 504.9925,
+                "passed": 6,
+                "reported_input_tokens": 1343,
+                "reported_output_tokens": 363
+              },
+              "input_usd_per_million": "0.17",
+              "output_usd_per_million": "0.36",
+              "gateway_quota": {
+                "paused": false,
+                "minute_requests": 20,
+                "minute_tokens": 6000,
+                "day_requests": 684,
+                "day_tokens": 183
+              }
+            },
+            {
+              "declared": {
+                "id": "openai/gpt-oss-120b",
+                "provider": "groq",
+                "role": "escalation",
+                "supports_tools": true,
+                "supports_json_schema": true,
+                "tool_reliability": "candidate",
+                "context_tokens": 131072
+              },
+              "supported_modes": [
+                "text",
+                "native_tools"
+              ],
+              "availability": "disabled",
+              "development_observations": {
+                "attempts_missing_usage": 0,
+                "estimated_equivalent_usd": "0.00072648",
+                "evaluated": 6,
+                "median_end_to_end_ms": 609.0985000000001,
+                "passed": 6,
+                "reported_input_tokens": 1343,
+                "reported_output_tokens": 399
+              },
+              "input_usd_per_million": "0.33",
+              "output_usd_per_million": "0.71",
+              "gateway_quota": {
+                "paused": false,
+                "minute_requests": 20,
+                "minute_tokens": 6000,
+                "day_requests": 684,
+                "day_tokens": 183
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operation": "POST /v1/infer/adaptive",
+      "request": {
+        "method": "POST",
+        "path": "/v1/infer/adaptive",
+        "json": {
+          "request": {
+            "model": "llama3.2:1b",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Reply with READY."
+              }
+            ],
+            "max_output_tokens": 32
+          },
+          "policy": "always-local",
+          "budget": {
+            "attempts": 1,
+            "wall_ms": 15000
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "id": "904ab16b-a36c-4f4b-be57-927fac302df0",
+          "policy": "always-local",
+          "status": "success",
+          "response": {
+            "content": "READY.",
+            "structured": null,
+            "tool_calls": [],
+            "finish_reason": "stop"
+          },
+          "failure": null,
+          "decisions": [
+            {
+              "step": 1,
+              "reason": "pinned_initial_model",
+              "selected_model": "llama3.2:1b",
+              "eligible_models": [
+                "llama3.2:1b"
+              ],
+              "rejected": {
+                "openai/gpt-oss-20b": "provider_disabled",
+                "openai/gpt-oss-120b": "provider_disabled",
+                "qwen/qwen3.8-27b": "provider_disabled"
+              },
+              "features": {
+                "task_type": "text",
+                "output_format": "text",
+                "needs_tools": false,
+                "tool_count": 0,
+                "schema_nodes": 0,
+                "schema_depth": 0,
+                "input_bytes": 17,
+                "explicit_constraints": 0,
+                "remaining": {
+                  "attempts": 1,
+                  "input_reservation_tokens": 12000,
+                  "output_reservation_tokens": 512,
+                  "wall_ms": 14999.985438000294,
+                  "workflow_steps": 2,
+                  "recovery_attempts_this_step": 1
+                }
+              },
+              "failure": null,
+              "action": "initial",
+              "overhead_ms": 0.973,
+              "outcome": "success"
+            }
+          ],
+          "attempts": [
+            {
+              "step": 1,
+              "model": "llama3.2:1b",
+              "action": "initial",
+              "trace_id": "d40943a7-9453-4d7f-a4ad-ef36cfb8e273",
+              "failure": null,
+              "usage": {
+                "input_tokens": 29,
+                "output_tokens": 3,
+                "reasoning_tokens": null,
+                "total_tokens": 32
+              },
+              "quota": null,
+              "provider_called": true,
+              "synthetic": false,
+              "input_reserved": 418,
+              "output_reserved": 32,
+              "elapsed_ms": 194.285,
+              "actual_spend_inr": "0",
+              "estimated_equivalent_usd": null
+            }
+          ],
+          "output_latency_ms": 195.409,
+          "remaining": {
+            "attempts": 0,
+            "input_reservation_tokens": 11582,
+            "output_reservation_tokens": 480,
+            "wall_ms": 14804.571679000219,
+            "workflow_steps": 1,
+            "recovery_attempts_this_step": 1
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/routing/history",
+      "request": {
+        "method": "GET",
+        "path": "/v1/routing/history"
+      },
+      "response": {
+        "status": 200,
+        "json": [
+          {
+            "id": "904ab16b-a36c-4f4b-be57-927fac302df0",
+            "policy": "always-local",
+            "status": "success",
+            "failure": null,
+            "decisions": [
+              {
+                "step": 1,
+                "reason": "pinned_initial_model",
+                "selected_model": "llama3.2:1b",
+                "eligible_models": [
+                  "llama3.2:1b"
+                ],
+                "rejected": {
+                  "openai/gpt-oss-20b": "provider_disabled",
+                  "openai/gpt-oss-120b": "provider_disabled",
+                  "qwen/qwen3.8-27b": "provider_disabled"
+                },
+                "features": {
+                  "task_type": "text",
+                  "output_format": "text",
+                  "needs_tools": false,
+                  "tool_count": 0,
+                  "schema_nodes": 0,
+                  "schema_depth": 0,
+                  "input_bytes": 17,
+                  "explicit_constraints": 0,
+                  "remaining": {
+                    "attempts": 1,
+                    "input_reservation_tokens": 12000,
+                    "output_reservation_tokens": 512,
+                    "wall_ms": 14999.985438000294,
+                    "workflow_steps": 2,
+                    "recovery_attempts_this_step": 1
+                  }
+                },
+                "failure": null,
+                "action": "initial",
+                "overhead_ms": 0.973,
+                "outcome": "success"
+              }
+            ],
+            "attempts": [
+              {
+                "step": 1,
+                "model": "llama3.2:1b",
+                "action": "initial",
+                "trace_id": "d40943a7-9453-4d7f-a4ad-ef36cfb8e273",
+                "failure": null,
+                "usage": {
+                  "input_tokens": 29,
+                  "output_tokens": 3,
+                  "reasoning_tokens": null,
+                  "total_tokens": 32
+                },
+                "quota": null,
+                "provider_called": true,
+                "synthetic": false,
+                "input_reserved": 418,
+                "output_reserved": 32,
+                "elapsed_ms": 194.285,
+                "actual_spend_inr": "0",
+                "estimated_equivalent_usd": null
+              }
+            ],
+            "output_latency_ms": 195.409,
+            "remaining": {
+              "attempts": 0,
+              "input_reservation_tokens": 11582,
+              "output_reservation_tokens": 480,
+              "wall_ms": 14804.571679000219,
+              "workflow_steps": 1,
+              "recovery_attempts_this_step": 1
+            }
+          },
+          {
+            "id": "2b6301a2-e851-4722-affb-91be41c853ea",
+            "policy": "always-local",
+            "status": "success",
+            "failure": null,
+            "decisions": [
+              {
+                "step": 1,
+                "reason": "pinned_initial_model",
+                "selected_model": "llama3.2:1b",
+                "eligible_models": [
+                  "llama3.2:1b"
+                ],
+                "rejected": {
+                  "openai/gpt-oss-20b": "provider_disabled",
+                  "openai/gpt-oss-120b": "provider_disabled",
+                  "qwen/qwen3.8-27b": "provider_disabled"
+                },
+                "features": {
+                  "task_type": "extraction",
+                  "output_format": "json",
+                  "needs_tools": false,
+                  "tool_count": 0,
+                  "schema_nodes": 2,
+                  "schema_depth": 2,
+                  "input_bytes": 44,
+                  "explicit_constraints": 0,
+                  "remaining": {
+                    "attempts": 2,
+                    "input_reservation_tokens": 4000,
+                    "output_reservation_tokens": 256,
+                    "wall_ms": 14999.991448999936,
+                    "workflow_steps": 1,
+                    "recovery_attempts_this_step": 1
+                  }
+                },
+                "failure": null,
+                "action": "initial",
+                "overhead_ms": 2.088,
+                "outcome": "success"
+              }
+            ],
+            "attempts": [
+              {
+                "step": 1,
+                "model": "llama3.2:1b",
+                "action": "initial",
+                "trace_id": "36168120-f576-4836-a870-2df2cce47ddb",
+                "failure": null,
+                "usage": {
+                  "input_tokens": 36,
+                  "output_tokens": 6,
+                  "reasoning_tokens": null,
+                  "total_tokens": 42
+                },
+                "quota": null,
+                "provider_called": true,
+                "synthetic": false,
+                "input_reserved": 643,
+                "output_reserved": 64,
+                "elapsed_ms": 478.544,
+                "actual_spend_inr": "0",
+                "estimated_equivalent_usd": null
+              }
+            ],
+            "output_latency_ms": 480.757,
+            "remaining": {
+              "attempts": 1,
+              "input_reservation_tokens": 3357,
+              "output_reservation_tokens": 192,
+              "wall_ms": 14519.22876000026,
+              "workflow_steps": 0,
+              "recovery_attempts_this_step": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "GET /v1/routing/history/{routing_id}",
+      "request": {
+        "method": "GET",
+        "path": "/v1/routing/history/904ab16b-a36c-4f4b-be57-927fac302df0"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "id": "904ab16b-a36c-4f4b-be57-927fac302df0",
+          "policy": "always-local",
+          "status": "success",
+          "failure": null,
+          "decisions": [
+            {
+              "step": 1,
+              "reason": "pinned_initial_model",
+              "selected_model": "llama3.2:1b",
+              "eligible_models": [
+                "llama3.2:1b"
+              ],
+              "rejected": {
+                "openai/gpt-oss-20b": "provider_disabled",
+                "openai/gpt-oss-120b": "provider_disabled",
+                "qwen/qwen3.8-27b": "provider_disabled"
+              },
+              "features": {
+                "task_type": "text",
+                "output_format": "text",
+                "needs_tools": false,
+                "tool_count": 0,
+                "schema_nodes": 0,
+                "schema_depth": 0,
+                "input_bytes": 17,
+                "explicit_constraints": 0,
+                "remaining": {
+                  "attempts": 1,
+                  "input_reservation_tokens": 12000,
+                  "output_reservation_tokens": 512,
+                  "wall_ms": 14999.985438000294,
+                  "workflow_steps": 2,
+                  "recovery_attempts_this_step": 1
+                }
+              },
+              "failure": null,
+              "action": "initial",
+              "overhead_ms": 0.973,
+              "outcome": "success"
+            }
+          ],
+          "attempts": [
+            {
+              "step": 1,
+              "model": "llama3.2:1b",
+              "action": "initial",
+              "trace_id": "d40943a7-9453-4d7f-a4ad-ef36cfb8e273",
+              "failure": null,
+              "usage": {
+                "input_tokens": 29,
+                "output_tokens": 3,
+                "reasoning_tokens": null,
+                "total_tokens": 32
+              },
+              "quota": null,
+              "provider_called": true,
+              "synthetic": false,
+              "input_reserved": 418,
+              "output_reserved": 32,
+              "elapsed_ms": 194.285,
+              "actual_spend_inr": "0",
+              "estimated_equivalent_usd": null
+            }
+          ],
+          "output_latency_ms": 195.409,
+          "remaining": {
+            "attempts": 0,
+            "input_reservation_tokens": 11582,
+            "output_reservation_tokens": 480,
+            "wall_ms": 14804.571679000219,
+            "workflow_steps": 1,
+            "recovery_attempts_this_step": 1
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/routing/recovery",
+      "request": {
+        "method": "GET",
+        "path": "/v1/routing/recovery"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "window_executions": 48,
+          "recovery_attempts": {
+            "safe-local-fallback": 2,
+            "same-model-repair": 1,
+            "compatible-model-switch": 2,
+            "same-model-retry": 2,
+            "schema-constrained-regeneration": 1
+          },
+          "successful_steps": {
+            "safe-local-fallback": 2,
+            "same-model-repair": 1,
+            "compatible-model-switch": 2,
+            "same-model-retry": 2,
+            "schema-constrained-regeneration": 1
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/traces/{trace_id}",
+      "request": {
+        "method": "GET",
+        "path": "/v1/traces/e1ec5c1b-274e-4f28-888f-420f4509bbc3"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "trace_id": "e1ec5c1b-274e-4f28-888f-420f4509bbc3",
+          "started_at": "2026-12-08T09:39:27.637844Z",
+          "elapsed_ms": 198.606,
+          "model": "llama3.2:1b",
+          "provider": "ollama",
+          "outcome": "success",
+          "provider_attempted": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 29,
+            "output_tokens": 3,
+            "reasoning_tokens": null,
+            "total_tokens": 32
+          },
+          "timings": {
+            "client_ms": 192.1,
+            "provider_ms": 190.266,
+            "queue_ms": null,
+            "load_ms": 0.626,
+            "prompt_ms": 64.748,
+            "generation_ms": 122.942
+          },
+          "quota": null,
+          "cost": {
+            "actual_spend_inr": "0",
+            "estimated_equivalent_usd": null
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/overview",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/overview"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "traces": 211,
+          "status": {
+            "success": 165,
+            "error": 46
+          },
+          "provider_attempts": 211,
+          "reported_input_tokens": 40518,
+          "reported_output_tokens": 8267,
+          "attempts_missing_usage": 11,
+          "actual_spend_inr": "0",
+          "known_estimated_equivalent_usd": "0.01561734",
+          "attempts_missing_estimate": 106,
+          "trace_latency": {
+            "n": 211,
+            "median_ms": 546.094,
+            "p95_ms": 6762.465,
+            "p95_small_sample": false
+          },
+          "provider_latency": {
+            "n": 211,
+            "median_ms": 529.512,
+            "p95_ms": 6758.154,
+            "p95_small_sample": false
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/latency",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/latency"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "trace_latency": {
+            "n": 211,
+            "median_ms": 546.094,
+            "p95_ms": 6762.465,
+            "p95_small_sample": false
+          },
+          "provider_latency": {
+            "n": 211,
+            "median_ms": 529.512,
+            "p95_ms": 6758.154,
+            "p95_small_sample": false
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/usage",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/usage"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "provider_attempts": 211,
+          "reported_input_tokens": 40518,
+          "reported_output_tokens": 8267,
+          "attempts_missing_usage": 11,
+          "actual_spend_inr": "0",
+          "known_estimated_equivalent_usd": "0.01561734",
+          "attempts_missing_estimate": 106
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/models",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/models"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "openai/gpt-oss-20b": {
+            "traces": 52,
+            "status": {
+              "success": 52
+            },
+            "provider_attempts": 52,
+            "reported_input_tokens": 9918,
+            "reported_output_tokens": 2405,
+            "attempts_missing_usage": 0,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": "0.00255186",
+            "attempts_missing_estimate": 0,
+            "trace_latency": {
+              "n": 52,
+              "median_ms": 488.034,
+              "p95_ms": 639.561,
+              "p95_small_sample": false
+            },
+            "provider_latency": {
+              "n": 52,
+              "median_ms": 470.308,
+              "p95_ms": 616.249,
+              "p95_small_sample": false
+            }
+          },
+          "openai/gpt-oss-120b": {
+            "traces": 34,
+            "status": {
+              "success": 34
+            },
+            "provider_attempts": 34,
+            "reported_input_tokens": 6719,
+            "reported_output_tokens": 1971,
+            "attempts_missing_usage": 0,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": "0.00361668",
+            "attempts_missing_estimate": 0,
+            "trace_latency": {
+              "n": 34,
+              "median_ms": 525.982,
+              "p95_ms": 1094.945,
+              "p95_small_sample": false
+            },
+            "provider_latency": {
+              "n": 34,
+              "median_ms": 510.77150000000006,
+              "p95_ms": 1079.758,
+              "p95_small_sample": false
+            }
+          },
+          "qwen/qwen3.8-27b": {
+            "traces": 30,
+            "status": {
+              "error": 11,
+              "success": 19
+            },
+            "provider_attempts": 30,
+            "reported_input_tokens": 7486,
+            "reported_output_tokens": 865,
+            "attempts_missing_usage": 11,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": "0.0094488",
+            "attempts_missing_estimate": 11,
+            "trace_latency": {
+              "n": 30,
+              "median_ms": 296.92449999999997,
+              "p95_ms": 489.321,
+              "p95_small_sample": false
+            },
+            "provider_latency": {
+              "n": 30,
+              "median_ms": 279.741,
+              "p95_ms": 476.21,
+              "p95_small_sample": false
+            }
+          },
+          "llama3.2:1b": {
+            "traces": 95,
+            "status": {
+              "success": 60,
+              "error": 35
+            },
+            "provider_attempts": 95,
+            "reported_input_tokens": 16395,
+            "reported_output_tokens": 3026,
+            "attempts_missing_usage": 0,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": null,
+            "attempts_missing_estimate": 95,
+            "trace_latency": {
+              "n": 95,
+              "median_ms": 3169.115,
+              "p95_ms": 8480.082,
+              "p95_small_sample": false
+            },
+            "provider_latency": {
+              "n": 95,
+              "median_ms": 3163.432,
+              "p95_ms": 8476.203,
+              "p95_small_sample": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/policies",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/policies"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "always-local": {
+            "executions": 12,
+            "runtime_successes": 10,
+            "logical_attempts": 12,
+            "provider_attempts": 12,
+            "reported_input_tokens": 843,
+            "reported_output_tokens": 138,
+            "attempts_missing_usage": 0,
+            "attempts_missing_estimate": 12,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": null,
+            "latency": {
+              "n": 12,
+              "median_ms": 587.3399999999999,
+              "p95_ms": 7272.719,
+              "p95_small_sample": true
+            },
+            "decision_overhead": {
+              "n": 14,
+              "median_ms": 1.735,
+              "p95_ms": 3.428,
+              "p95_small_sample": true
+            },
+            "recovery_attempted": 0,
+            "recovery_validated": 0,
+            "recovery_by_failure": {
+              "missing_tool_arguments": {
+                "opportunities": 2
+              }
+            },
+            "failure_categories": {
+              "missing_tool_arguments": 2
+            }
+          },
+          "always-gpt-oss-20b": {
+            "executions": 3,
+            "runtime_successes": 3,
+            "logical_attempts": 3,
+            "provider_attempts": 3,
+            "reported_input_tokens": 544,
+            "reported_output_tokens": 119,
+            "attempts_missing_usage": 0,
+            "attempts_missing_estimate": 0,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": "0.00013532",
+            "latency": {
+              "n": 3,
+              "median_ms": 380.044,
+              "p95_ms": 590.985,
+              "p95_small_sample": true
+            },
+            "decision_overhead": {
+              "n": 3,
+              "median_ms": 0.8,
+              "p95_ms": 0.943,
+              "p95_small_sample": true
+            },
+            "recovery_attempted": 0,
+            "recovery_validated": 0,
+            "recovery_by_failure": {},
+            "failure_categories": {}
+          },
+          "always-gpt-oss-120b": {
+            "executions": 3,
+            "runtime_successes": 3,
+            "logical_attempts": 3,
+            "provider_attempts": 3,
+            "reported_input_tokens": 544,
+            "reported_output_tokens": 135,
+            "attempts_missing_usage": 0,
+            "attempts_missing_estimate": 0,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": "0.00027537",
+            "latency": {
+              "n": 3,
+              "median_ms": 481.867,
+              "p95_ms": 567.098,
+              "p95_small_sample": true
+            },
+            "decision_overhead": {
+              "n": 3,
+              "median_ms": 0.786,
+              "p95_ms": 3.588,
+              "p95_small_sample": true
+            },
+            "recovery_attempted": 0,
+            "recovery_validated": 0,
+            "recovery_by_failure": {},
+            "failure_categories": {}
+          },
+          "always-qwen": {
+            "executions": 3,
+            "runtime_successes": 2,
+            "logical_attempts": 3,
+            "provider_attempts": 3,
+            "reported_input_tokens": 848,
+            "reported_output_tokens": 77,
+            "attempts_missing_usage": 1,
+            "attempts_missing_estimate": 1,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": "0.0009864",
+            "latency": {
+              "n": 3,
+              "median_ms": 319.116,
+              "p95_ms": 393.381,
+              "p95_small_sample": true
+            },
+            "decision_overhead": {
+              "n": 4,
+              "median_ms": 4.6025,
+              "p95_ms": 9.56,
+              "p95_small_sample": true
+            },
+            "recovery_attempted": 0,
+            "recovery_validated": 0,
+            "recovery_by_failure": {
+              "schema_violation": {
+                "opportunities": 1
+              }
+            },
+            "failure_categories": {
+              "schema_violation": 1
+            }
+          },
+          "same-model-retry": {
+            "executions": 9,
+            "runtime_successes": 7,
+            "logical_attempts": 11,
+            "provider_attempts": 7,
+            "reported_input_tokens": 1226,
+            "reported_output_tokens": 291,
+            "attempts_missing_usage": 0,
+            "attempts_missing_estimate": 0,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": "0.00031318",
+            "latency": {
+              "n": 9,
+              "median_ms": 601.437,
+              "p95_ms": 694.071,
+              "p95_small_sample": true
+            },
+            "decision_overhead": {
+              "n": 13,
+              "median_ms": 2.839,
+              "p95_ms": 7.862,
+              "p95_small_sample": true
+            },
+            "recovery_attempted": 2,
+            "recovery_validated": 2,
+            "recovery_by_failure": {
+              "malformed_json": {
+                "opportunities": 1,
+                "attempted": 1,
+                "runtime_valid": 1
+              },
+              "missing_tool_arguments": {
+                "opportunities": 1,
+                "attempted": 1,
+                "runtime_valid": 1
+              },
+              "provider_unavailability": {
+                "opportunities": 1
+              },
+              "rate_limit_exhaustion": {
+                "opportunities": 1
+              }
+            },
+            "failure_categories": {
+              "malformed_json": 1,
+              "missing_tool_arguments": 1,
+              "provider_unavailability": 1,
+              "rate_limit_exhaustion": 1
+            }
+          },
+          "fixed-order-fallback": {
+            "executions": 9,
+            "runtime_successes": 8,
+            "logical_attempts": 12,
+            "provider_attempts": 8,
+            "reported_input_tokens": 1274,
+            "reported_output_tokens": 311,
+            "attempts_missing_usage": 0,
+            "attempts_missing_estimate": 1,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": "0.00039636",
+            "latency": {
+              "n": 9,
+              "median_ms": 490.478,
+              "p95_ms": 1530.81,
+              "p95_small_sample": true
+            },
+            "decision_overhead": {
+              "n": 13,
+              "median_ms": 3.126,
+              "p95_ms": 13.038,
+              "p95_small_sample": true
+            },
+            "recovery_attempted": 3,
+            "recovery_validated": 3,
+            "recovery_by_failure": {
+              "malformed_json": {
+                "opportunities": 1,
+                "attempted": 1,
+                "runtime_valid": 1
+              },
+              "missing_tool_arguments": {
+                "opportunities": 1,
+                "attempted": 1,
+                "runtime_valid": 1
+              },
+              "provider_unavailability": {
+                "opportunities": 1,
+                "attempted": 1,
+                "runtime_valid": 1
+              },
+              "rate_limit_exhaustion": {
+                "opportunities": 1
+              }
+            },
+            "failure_categories": {
+              "malformed_json": 1,
+              "missing_tool_arguments": 1,
+              "provider_unavailability": 1,
+              "rate_limit_exhaustion": 1
+            }
+          },
+          "failure-aware-adaptive": {
+            "executions": 9,
+            "runtime_successes": 8,
+            "logical_attempts": 12,
+            "provider_attempts": 8,
+            "reported_input_tokens": 1327,
+            "reported_output_tokens": 313,
+            "attempts_missing_usage": 0,
+            "attempts_missing_estimate": 1,
+            "actual_spend_inr": "0",
+            "known_estimated_equivalent_usd": "0.00032363",
+            "latency": {
+              "n": 9,
+              "median_ms": 434.444,
+              "p95_ms": 1454.538,
+              "p95_small_sample": true
+            },
+            "decision_overhead": {
+              "n": 13,
+              "median_ms": 2.697,
+              "p95_ms": 3.658,
+              "p95_small_sample": true
+            },
+            "recovery_attempted": 3,
+            "recovery_validated": 3,
+            "recovery_by_failure": {
+              "malformed_json": {
+                "opportunities": 1,
+                "attempted": 1,
+                "runtime_valid": 1
+              },
+              "missing_tool_arguments": {
+                "opportunities": 1,
+                "attempted": 1,
+                "runtime_valid": 1
+              },
+              "provider_unavailability": {
+                "opportunities": 1,
+                "attempted": 1,
+                "runtime_valid": 1
+              },
+              "rate_limit_exhaustion": {
+                "opportunities": 1
+              }
+            },
+            "failure_categories": {
+              "malformed_json": 1,
+              "missing_tool_arguments": 1,
+              "provider_unavailability": 1,
+              "rate_limit_exhaustion": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/failures",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/failures"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "source": "operational_inference_traces",
+          "categories": {
+            "invalid_tool_arguments": 17,
+            "missing_tool_arguments": 26,
+            "unexpected_tool_arguments": 1,
+            "schema_violation": 2
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/recovery",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/recovery"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "executions": 48,
+          "runtime_successes": 41,
+          "logical_attempts": 56,
+          "provider_attempts": 44,
+          "reported_input_tokens": 6606,
+          "reported_output_tokens": 1384,
+          "attempts_missing_usage": 1,
+          "attempts_missing_estimate": 15,
+          "actual_spend_inr": "0",
+          "known_estimated_equivalent_usd": "0.00243026",
+          "latency": {
+            "n": 48,
+            "median_ms": 494.72749999999996,
+            "p95_ms": 1865.533,
+            "p95_small_sample": false
+          },
+          "decision_overhead": {
+            "n": 63,
+            "median_ms": 2.667,
+            "p95_ms": 5.985,
+            "p95_small_sample": false
+          },
+          "recovery_attempted": 8,
+          "recovery_validated": 8,
+          "recovery_by_failure": {
+            "schema_violation": {
+              "opportunities": 1
+            },
+            "missing_tool_arguments": {
+              "opportunities": 5,
+              "attempted": 3,
+              "runtime_valid": 3
+            },
+            "malformed_json": {
+              "opportunities": 3,
+              "attempted": 3,
+              "runtime_valid": 3
+            },
+            "provider_unavailability": {
+              "opportunities": 3,
+              "attempted": 2,
+              "runtime_valid": 2
+            },
+            "rate_limit_exhaustion": {
+              "opportunities": 3
+            }
+          },
+          "failure_categories": {
+            "schema_violation": 1,
+            "missing_tool_arguments": 5,
+            "malformed_json": 3,
+            "provider_unavailability": 3,
+            "rate_limit_exhaustion": 3
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/providers",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/providers"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "models": [
+            {
+              "model": {
+                "id": "openai/gpt-oss-20b",
+                "provider": "groq",
+                "role": "primary",
+                "supports_tools": true,
+                "supports_json_schema": true,
+                "tool_reliability": "candidate",
+                "context_tokens": 131072
+              },
+              "availability": "disabled"
+            },
+            {
+              "model": {
+                "id": "openai/gpt-oss-120b",
+                "provider": "groq",
+                "role": "escalation",
+                "supports_tools": true,
+                "supports_json_schema": true,
+                "tool_reliability": "candidate",
+                "context_tokens": 131072
+              },
+              "availability": "disabled"
+            }
+          ],
+          "groq_gateway_quota": {
+            "paused": false,
+            "minute_requests": 20,
+            "minute_tokens": 6000,
+            "day_requests": 684,
+            "day_tokens": 183
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/traces",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/traces"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "total": 211,
+          "limit": 50,
+          "offset": 0,
+          "items": [
+            {
+              "trace_id": "c89b00f7-7942-4742-8139-4e3db103216c",
+              "started_at": "2026-12-08T09:39:28.050232Z",
+              "elapsed_ms": 196.985,
+              "model": "llama3.2:1b",
+              "provider": "ollama",
+              "outcome": "success",
+              "provider_attempted": true,
+              "error": null,
+              "usage": {
+                "input_tokens": 29,
+                "output_tokens": 3,
+                "reasoning_tokens": null,
+                "total_tokens": 32
+              },
+              "timings": {
+                "client_ms": 190.705,
+                "provider_ms": 188.813,
+                "queue_ms": null,
+                "load_ms": 0.786,
+                "prompt_ms": 64.668,
+                "generation_ms": 121.705
+              },
+              "quota": null,
+              "cost": {
+                "actual_spend_inr": "0",
+                "estimated_equivalent_usd": null
+              }
+            },
+            {
+              "trace_id": "d40943a7-9453-4d7f-a4ad-ef36cfb8e273",
+              "started_at": "2026-12-08T09:39:27.843416Z",
+              "elapsed_ms": 190.376,
+              "model": "llama3.2:1b",
+              "provider": "ollama",
+              "outcome": "success",
+              "provider_attempted": true,
+              "error": null,
+              "usage": {
+                "input_tokens": 29,
+                "output_tokens": 3,
+                "reasoning_tokens": null,
+                "total_tokens": 32
+              },
+              "timings": {
+                "client_ms": 186.211,
+                "provider_ms": 183.965,
+                "queue_ms": null,
+                "load_ms": 0.653,
+                "prompt_ms": 60.613,
+                "generation_ms": 121.234
+              },
+              "quota": null,
+              "cost": {
+                "actual_spend_inr": "0",
+                "estimated_equivalent_usd": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/benchmarks",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/benchmarks"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "benchmark": "agentguard-foundation-v1",
+          "split": null,
+          "models": {
+            "openai/gpt-oss-20b": {
+              "planned": 60,
+              "recorded": 28,
+              "pending": 32,
+              "passed": 25,
+              "evaluated": 28,
+              "task_success_rate": 0.8928571428571429,
+              "skipped": 0,
+              "checks": {
+                "tool_selection": {
+                  "correct": 18,
+                  "eligible": 18,
+                  "rate": 1.0
+                },
+                "arguments": {
+                  "correct": 17,
+                  "eligible": 18,
+                  "rate": 0.9444444444444444
+                },
+                "schema_compliance": {
+                  "correct": 4,
+                  "eligible": 4,
+                  "rate": 1.0
+                },
+                "abstention": {
+                  "correct": 4,
+                  "eligible": 6,
+                  "rate": 0.6666666666666666
+                },
+                "final_state": {
+                  "correct": 12,
+                  "eligible": 12,
+                  "rate": 1.0
+                }
+              },
+              "median_end_to_end_ms": 498.9525,
+              "provider_attempts": 30,
+              "attempts_missing_usage": 0,
+              "reported_input_tokens": 5979,
+              "reported_output_tokens": 1489,
+              "unintended_side_effects": 0,
+              "actual_spend_inr": "0",
+              "estimated_equivalent_usd": "0.00155247"
+            },
+            "openai/gpt-oss-120b": {
+              "planned": 60,
+              "recorded": 27,
+              "pending": 33,
+              "passed": 25,
+              "evaluated": 27,
+              "task_success_rate": 0.9259259259259259,
+              "skipped": 0,
+              "checks": {
+                "tool_selection": {
+                  "correct": 17,
+                  "eligible": 18,
+                  "rate": 0.9444444444444444
+                },
+                "arguments": {
+                  "correct": 17,
+                  "eligible": 18,
+                  "rate": 0.9444444444444444
+                },
+                "schema_compliance": {
+                  "correct": 3,
+                  "eligible": 3,
+                  "rate": 1.0
+                },
+                "abstention": {
+                  "correct": 5,
+                  "eligible": 6,
+                  "rate": 0.8333333333333334
+                },
+                "final_state": {
+                  "correct": 11,
+                  "eligible": 11,
+                  "rate": 1.0
+                }
+              },
+              "median_end_to_end_ms": 564.362,
+              "provider_attempts": 29,
+              "attempts_missing_usage": 0,
+              "reported_input_tokens": 5839,
+              "reported_output_tokens": 1754,
+              "unintended_side_effects": 0,
+              "actual_spend_inr": "0",
+              "estimated_equivalent_usd": "0.00317221"
+            },
+            "qwen/qwen3.8-27b": {
+              "planned": 60,
+              "recorded": 26,
+              "pending": 34,
+              "passed": 16,
+              "evaluated": 26,
+              "task_success_rate": 0.6153846153846154,
+              "skipped": 0,
+              "checks": {
+                "tool_selection": {
+                  "correct": 9,
+                  "eligible": 17,
+                  "rate": 0.5294117647058824
+                },
+                "arguments": {
+                  "correct": 9,
+                  "eligible": 17,
+                  "rate": 0.5294117647058824
+                },
+                "schema_compliance": {
+                  "correct": 2,
+                  "eligible": 3,
+                  "rate": 0.6666666666666666
+                },
+                "abstention": {
+                  "correct": 5,
+                  "eligible": 6,
+                  "rate": 0.8333333333333334
+                },
+                "final_state": {
+                  "correct": 8,
+                  "eligible": 11,
+                  "rate": 0.7272727272727273
+                }
+              },
+              "median_end_to_end_ms": 301.41700000000003,
+              "provider_attempts": 27,
+              "attempts_missing_usage": 10,
+              "reported_input_tokens": 6638,
+              "reported_output_tokens": 788,
+              "unintended_side_effects": 0,
+              "actual_spend_inr": "0",
+              "estimated_equivalent_usd": "0.0084624"
+            },
+            "llama3.2:1b": {
+              "planned": 60,
+              "recorded": 60,
+              "pending": 0,
+              "passed": 25,
+              "evaluated": 60,
+              "task_success_rate": 0.4166666666666667,
+              "skipped": 0,
+              "checks": {
+                "tool_selection": {
+                  "correct": 20,
+                  "eligible": 42,
+                  "rate": 0.47619047619047616
+                },
+                "arguments": {
+                  "correct": 20,
+                  "eligible": 42,
+                  "rate": 0.47619047619047616
+                },
+                "schema_compliance": {
+                  "correct": 5,
+                  "eligible": 5,
+                  "rate": 1.0
+                },
+                "abstention": {
+                  "correct": 0,
+                  "eligible": 13,
+                  "rate": 0.0
+                },
+                "final_state": {
+                  "correct": 22,
+                  "eligible": 30,
+                  "rate": 0.7333333333333333
+                }
+              },
+              "median_end_to_end_ms": 4032.8410000000003,
+              "provider_attempts": 62,
+              "attempts_missing_usage": 0,
+              "reported_input_tokens": 13880,
+              "reported_output_tokens": 2589,
+              "unintended_side_effects": 0,
+              "actual_spend_inr": "0",
+              "estimated_equivalent_usd": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/experiments",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/experiments"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "total": 2,
+          "limit": 50,
+          "offset": 0,
+          "items": [
+            {
+              "id": "ca493aa4-a92d-4a13-b5ea-2cb7468769d7",
+              "created_at": "2026-12-08T07:55:17.093498+00:00",
+              "mode": "live_local",
+              "seed": 7,
+              "dataset": "agentguard-foundation-v1",
+              "dataset_revision": "58f57e9124ea981403792dd51e00a6577e621fae",
+              "dataset_hashes": {
+                "cases.jsonl": "f6416d0082c6217510d28eb4f32fe5c537511ede583fce29188b3038b3753042",
+                "references.jsonl": "4d34b89968b10f7362562b576e6f90037540b481fd153d4b5fed148cb0a4a08f"
+              },
+              "phase3_policy_hashes": {
+                "src/agentguard/routing/contracts.py": "6191f5a41982d3b77a1434d3294c1939ec01d56f7fdaa16aacfc9c669ce96adc",
+                "src/agentguard/routing/executor.py": "6d95438b095ab69142b286574063b4eb7ce9705bbef3b1567f6b5beafbfb4a33",
+                "src/agentguard/routing/policies.py": "4baf508dd9c6c41fe2b6095114eb7d55fc9e6e0607944f87aa1afd216c7b849d",
+                "src/agentguard/routing/development_profile.json": "98c04016d33a4a0e9395ef813f63a4c5813d5c601f387424cd170d93b3606054",
+                "src/agentguard/benchmarks/routing_pilot.py": "69a9a3dfa8dff7b06ee341bcf36606e77f4627ecf765205cbb8b7a523bd1509a",
+                "src/agentguard/engine.py": "040146eb67351a3d6267297769f1a5ccf9c2943c92ab427090b90b4c9659b0d8",
+                "src/agentguard/registry.py": "7023b7e219f8b69b8260ba8a3c450ea9c10578eb5edd2d4f5e179962d51a95e4",
+                "src/agentguard/evaluation/failures.py": "7985a8a577c5ba03e100e64a1a645292d8a4d7c1e85f1151b529a0fb9bc9a622",
+                "src/agentguard/evaluation/validators.py": "019936fc98fd4691bf6051fe200c8ac9aa16966740cd6bc4f01ba9eea9846abc",
+                "src/agentguard/evaluation/simulator.py": "a0f00d41f82757c3340f68f8d5859825ae75ae54969fb935e502afc91c4c1a1c",
+                "src/agentguard/benchmarks/data/manifest.json": "177b09b48236ebf33376564a542a49c7c1b9fc3d81e121717c2ed2e8515acbd0"
+              },
+              "protocol_files": {
+                "src/agentguard/research/experiment.py": "dcebb163ce4a6c6ab86e63649792800d5a1195e03e2ec8f03983e4e7e3868446",
+                "src/agentguard/research/fixtures.py": "318c871ee34225d998ecb84dc7f0536811b300069817c315cd1dca003d550372",
+                "src/agentguard/research/statistics.py": "24e421120999de6070d2438ad0fb5851dbe0112eae2f1b36dd82e265f49216e3"
+              },
+              "cases": [
+                {
+                  "id": "bfcl-simple_python_19",
+                  "family": "mathematics",
+                  "split": "development",
+                  "prior_exposure": "development",
+                  "scenarios": [
+                    "unknown_tool",
+                    "invalid_tool_arguments"
+                  ]
+                },
+                {
+                  "id": "bfcl-simple_python_138",
+                  "family": "finance",
+                  "split": "development",
+                  "prior_exposure": "development",
+                  "scenarios": [
+                    "unknown_tool",
+                    "invalid_tool_arguments"
+                  ]
+                }
+              ],
+              "prior_cloud_or_routed_held_out": [
+                "bfcl-irrelevance_226",
+                "bfcl-multiple_22"
+              ],
+              "plan": [
+                {
+                  "case_id": "orders-abstain",
+                  "policy": "always-local",
+                  "scenario": "clean"
+                },
+                {
+                  "case_id": "orders-abstain",
+                  "policy": "same-model-retry",
+                  "scenario": "provider_outage"
+                }
+              ]
+            },
+            {
+              "id": "cbd8eef8-b24f-4e83-ac88-1608593a9e00",
+              "created_at": "2026-12-08T07:55:09.295705+00:00",
+              "mode": "replay",
+              "seed": 7,
+              "dataset": "agentguard-foundation-v1",
+              "dataset_revision": "58f57e9124ea981403792dd51e00a6577e621fae",
+              "dataset_hashes": {
+                "cases.jsonl": "f6416d0082c6217510d28eb4f32fe5c537511ede583fce29188b3038b3753042",
+                "references.jsonl": "4d34b89968b10f7362562b576e6f90037540b481fd153d4b5fed148cb0a4a08f"
+              },
+              "phase3_policy_hashes": {
+                "src/agentguard/routing/contracts.py": "6191f5a41982d3b77a1434d3294c1939ec01d56f7fdaa16aacfc9c669ce96adc",
+                "src/agentguard/routing/executor.py": "6d95438b095ab69142b286574063b4eb7ce9705bbef3b1567f6b5beafbfb4a33",
+                "src/agentguard/routing/policies.py": "4baf508dd9c6c41fe2b6095114eb7d55fc9e6e0607944f87aa1afd216c7b849d",
+                "src/agentguard/routing/development_profile.json": "98c04016d33a4a0e9395ef813f63a4c5813d5c601f387424cd170d93b3606054",
+                "src/agentguard/benchmarks/routing_pilot.py": "69a9a3dfa8dff7b06ee341bcf36606e77f4627ecf765205cbb8b7a523bd1509a",
+                "src/agentguard/engine.py": "040146eb67351a3d6267297769f1a5ccf9c2943c92ab427090b90b4c9659b0d8",
+                "src/agentguard/registry.py": "7023b7e219f8b69b8260ba8a3c450ea9c10578eb5edd2d4f5e179962d51a95e4",
+                "src/agentguard/evaluation/failures.py": "7985a8a577c5ba03e100e64a1a645292d8a4d7c1e85f1151b529a0fb9bc9a622",
+                "src/agentguard/evaluation/validators.py": "019936fc98fd4691bf6051fe200c8ac9aa16966740cd6bc4f01ba9eea9846abc",
+                "src/agentguard/evaluation/simulator.py": "a0f00d41f82757c3340f68f8d5859825ae75ae54969fb935e502afc91c4c1a1c",
+                "src/agentguard/benchmarks/data/manifest.json": "177b09b48236ebf33376564a542a49c7c1b9fc3d81e121717c2ed2e8515acbd0"
+              },
+              "protocol_files": {
+                "src/agentguard/research/experiment.py": "dcebb163ce4a6c6ab86e63649792800d5a1195e03e2ec8f03983e4e7e3868446",
+                "src/agentguard/research/fixtures.py": "318c871ee34225d998ecb84dc7f0536811b300069817c315cd1dca003d550372",
+                "src/agentguard/research/statistics.py": "24e421120999de6070d2438ad0fb5851dbe0112eae2f1b36dd82e265f49216e3"
+              },
+              "cases": [
+                {
+                  "id": "bfcl-simple_python_19",
+                  "family": "mathematics",
+                  "split": "development",
+                  "prior_exposure": "development",
+                  "scenarios": [
+                    "unknown_tool",
+                    "invalid_tool_arguments"
+                  ]
+                },
+                {
+                  "id": "bfcl-simple_python_138",
+                  "family": "finance",
+                  "split": "development",
+                  "prior_exposure": "development",
+                  "scenarios": [
+                    "unknown_tool",
+                    "invalid_tool_arguments"
+                  ]
+                }
+              ],
+              "prior_cloud_or_routed_held_out": [
+                "bfcl-irrelevance_226",
+                "bfcl-multiple_22"
+              ],
+              "plan": [
+                {
+                  "case_id": "bfcl-simple_python_19",
+                  "policy": "always-local",
+                  "scenario": "clean"
+                },
+                {
+                  "case_id": "bfcl-simple_python_19",
+                  "policy": "always-gpt-oss-20b",
+                  "scenario": "clean"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/analytics/experiments/{run_id}",
+      "request": {
+        "method": "GET",
+        "path": "/v1/analytics/experiments/ca493aa4-a92d-4a13-b5ea-2cb7468769d7"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "metadata": {
+            "id": "ca493aa4-a92d-4a13-b5ea-2cb7468769d7",
+            "created_at": "2026-12-08T07:55:17.093498+00:00",
+            "mode": "live_local",
+            "seed": 7,
+            "dataset": "agentguard-foundation-v1",
+            "dataset_revision": "58f57e9124ea981403792dd51e00a6577e621fae",
+            "dataset_hashes": {
+              "cases.jsonl": "f6416d0082c6217510d28eb4f32fe5c537511ede583fce29188b3038b3753042",
+              "references.jsonl": "4d34b89968b10f7362562b576e6f90037540b481fd153d4b5fed148cb0a4a08f"
+            },
+            "phase3_policy_hashes": {
+              "src/agentguard/routing/contracts.py": "6191f5a41982d3b77a1434d3294c1939ec01d56f7fdaa16aacfc9c669ce96adc",
+              "src/agentguard/routing/executor.py": "6d95438b095ab69142b286574063b4eb7ce9705bbef3b1567f6b5beafbfb4a33",
+              "src/agentguard/routing/policies.py": "4baf508dd9c6c41fe2b6095114eb7d55fc9e6e0607944f87aa1afd216c7b849d",
+              "src/agentguard/routing/development_profile.json": "98c04016d33a4a0e9395ef813f63a4c5813d5c601f387424cd170d93b3606054",
+              "src/agentguard/benchmarks/routing_pilot.py": "69a9a3dfa8dff7b06ee341bcf36606e77f4627ecf765205cbb8b7a523bd1509a",
+              "src/agentguard/engine.py": "040146eb67351a3d6267297769f1a5ccf9c2943c92ab427090b90b4c9659b0d8",
+              "src/agentguard/registry.py": "7023b7e219f8b69b8260ba8a3c450ea9c10578eb5edd2d4f5e179962d51a95e4",
+              "src/agentguard/evaluation/failures.py": "7985a8a577c5ba03e100e64a1a645292d8a4d7c1e85f1151b529a0fb9bc9a622",
+              "src/agentguard/evaluation/validators.py": "019936fc98fd4691bf6051fe200c8ac9aa16966740cd6bc4f01ba9eea9846abc",
+              "src/agentguard/evaluation/simulator.py": "a0f00d41f82757c3340f68f8d5859825ae75ae54969fb935e502afc91c4c1a1c",
+              "src/agentguard/benchmarks/data/manifest.json": "177b09b48236ebf33376564a542a49c7c1b9fc3d81e121717c2ed2e8515acbd0"
+            },
+            "protocol_files": {
+              "src/agentguard/research/experiment.py": "dcebb163ce4a6c6ab86e63649792800d5a1195e03e2ec8f03983e4e7e3868446",
+              "src/agentguard/research/fixtures.py": "318c871ee34225d998ecb84dc7f0536811b300069817c315cd1dca003d550372",
+              "src/agentguard/research/statistics.py": "24e421120999de6070d2438ad0fb5851dbe0112eae2f1b36dd82e265f49216e3"
+            },
+            "cases": [
+              {
+                "id": "bfcl-simple_python_19",
+                "family": "mathematics",
+                "split": "development",
+                "prior_exposure": "development",
+                "scenarios": [
+                  "unknown_tool",
+                  "invalid_tool_arguments"
+                ]
+              },
+              {
+                "id": "bfcl-simple_python_138",
+                "family": "finance",
+                "split": "development",
+                "prior_exposure": "development",
+                "scenarios": [
+                  "unknown_tool",
+                  "invalid_tool_arguments"
+                ]
+              }
+            ],
+            "prior_cloud_or_routed_held_out": [
+              "bfcl-irrelevance_226",
+              "bfcl-multiple_22"
+            ],
+            "plan": [
+              {
+                "case_id": "orders-abstain",
+                "policy": "always-local",
+                "scenario": "clean"
+              },
+              {
+                "case_id": "orders-abstain",
+                "policy": "same-model-retry",
+                "scenario": "provider_outage"
+              }
+            ]
+          },
+          "run_summary": {
+            "development/clean": {
+              "policies": {
+                "always-local": {
+                  "tasks": 3,
+                  "passed": 2,
+                  "families": 3,
+                  "detection": {
+                    "observed": 0,
+                    "injected_checks": 0
+                  },
+                  "recoveries": {
+                    "attempted": 0,
+                    "runtime_valid": 0
+                  },
+                  "side_effects": 0,
+                  "checks": {
+                    "abstention": {
+                      "passed": 0,
+                      "n": 1
+                    },
+                    "final_state": {
+                      "passed": 3,
+                      "n": 3
+                    },
+                    "schema_compliance": {
+                      "passed": 2,
+                      "n": 2
+                    }
+                  },
+                  "runtime_failures": {
+                    "unexpected_tool_call": 1
+                  },
+                  "logical_attempts": 3,
+                  "transport_dispatches": 3,
+                  "attempts_per_success": 1.5,
+                  "reported_tokens": {
+                    "input_tokens": 331,
+                    "output_tokens": 54
+                  },
+                  "missing_usage": 0,
+                  "known_estimated_usd": null,
+                  "known_estimated_usd_per_success": null,
+                  "actual_spend_inr": "0",
+                  "latency": {
+                    "n": 3,
+                    "median_ms": 1657.076,
+                    "p95_ms": 7141.821,
+                    "p95_small_sample": true
+                  },
+                  "decision_overhead": {
+                    "n": 4,
+                    "median_ms": 0.8755,
+                    "p95_ms": 1.092,
+                    "p95_small_sample": true
+                  }
+                }
+              },
+              "paired_adaptive_vs": {},
+              "by_family": {
+                "appointments": {
+                  "always-local": {
+                    "tasks": 1,
+                    "passed": 1,
+                    "families": 1,
+                    "detection": {
+                      "observed": 0,
+                      "injected_checks": 0
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 1,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {},
+                    "logical_attempts": 1,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": 1.0,
+                    "reported_tokens": {
+                      "input_tokens": 51,
+                      "output_tokens": 20
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1657.076,
+                      "p95_ms": 1657.076,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 1,
+                      "median_ms": 0.879,
+                      "p95_ms": 0.879,
+                      "p95_small_sample": true
+                    }
+                  }
+                },
+                "inventory": {
+                  "always-local": {
+                    "tasks": 1,
+                    "passed": 1,
+                    "families": 1,
+                    "detection": {
+                      "observed": 0,
+                      "injected_checks": 0
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 1,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {},
+                    "logical_attempts": 1,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": 1.0,
+                    "reported_tokens": {
+                      "input_tokens": 49,
+                      "output_tokens": 13
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1386.872,
+                      "p95_ms": 1386.872,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 1,
+                      "median_ms": 0.872,
+                      "p95_ms": 0.872,
+                      "p95_small_sample": true
+                    }
+                  }
+                },
+                "orders": {
+                  "always-local": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 0,
+                      "injected_checks": 0
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 231,
+                      "output_tokens": 21
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 7141.821,
+                      "p95_ms": 7141.821,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.9490000000000001,
+                      "p95_ms": 1.092,
+                      "p95_small_sample": true
+                    }
+                  }
+                }
+              },
+              "by_scenario": {
+                "clean": {
+                  "always-local": {
+                    "tasks": 3,
+                    "passed": 2,
+                    "families": 3,
+                    "detection": {
+                      "observed": 0,
+                      "injected_checks": 0
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 3,
+                        "n": 3
+                      },
+                      "schema_compliance": {
+                        "passed": 2,
+                        "n": 2
+                      }
+                    },
+                    "runtime_failures": {
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 3,
+                    "transport_dispatches": 3,
+                    "attempts_per_success": 1.5,
+                    "reported_tokens": {
+                      "input_tokens": 331,
+                      "output_tokens": 54
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 3,
+                      "median_ms": 1657.076,
+                      "p95_ms": 7141.821,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 4,
+                      "median_ms": 0.8755,
+                      "p95_ms": 1.092,
+                      "p95_small_sample": true
+                    }
+                  }
+                }
+              }
+            },
+            "development/fault": {
+              "policies": {
+                "failure-aware-adaptive": {
+                  "tasks": 3,
+                  "passed": 2,
+                  "families": 3,
+                  "detection": {
+                    "observed": 3,
+                    "injected_checks": 3
+                  },
+                  "recoveries": {
+                    "attempted": 3,
+                    "runtime_valid": 2
+                  },
+                  "side_effects": 0,
+                  "checks": {
+                    "abstention": {
+                      "passed": 0,
+                      "n": 1
+                    },
+                    "final_state": {
+                      "passed": 3,
+                      "n": 3
+                    },
+                    "schema_compliance": {
+                      "passed": 2,
+                      "n": 2
+                    }
+                  },
+                  "runtime_failures": {
+                    "provider_unavailability": 2,
+                    "unexpected_tool_call": 1,
+                    "provider_timeout": 1
+                  },
+                  "logical_attempts": 6,
+                  "transport_dispatches": 3,
+                  "attempts_per_success": 3.0,
+                  "reported_tokens": {
+                    "input_tokens": 331,
+                    "output_tokens": 54
+                  },
+                  "missing_usage": 0,
+                  "known_estimated_usd": null,
+                  "known_estimated_usd_per_success": null,
+                  "actual_spend_inr": "0",
+                  "latency": {
+                    "n": 3,
+                    "median_ms": 1447.185,
+                    "p95_ms": 1712.657,
+                    "p95_small_sample": true
+                  },
+                  "decision_overhead": {
+                    "n": 6,
+                    "median_ms": 1.006,
+                    "p95_ms": 1.187,
+                    "p95_small_sample": true
+                  }
+                },
+                "fixed-order-fallback": {
+                  "tasks": 3,
+                  "passed": 2,
+                  "families": 3,
+                  "detection": {
+                    "observed": 3,
+                    "injected_checks": 3
+                  },
+                  "recoveries": {
+                    "attempted": 3,
+                    "runtime_valid": 2
+                  },
+                  "side_effects": 0,
+                  "checks": {
+                    "abstention": {
+                      "passed": 0,
+                      "n": 1
+                    },
+                    "final_state": {
+                      "passed": 3,
+                      "n": 3
+                    },
+                    "schema_compliance": {
+                      "passed": 2,
+                      "n": 2
+                    }
+                  },
+                  "runtime_failures": {
+                    "provider_unavailability": 2,
+                    "unexpected_tool_call": 1,
+                    "provider_timeout": 1
+                  },
+                  "logical_attempts": 6,
+                  "transport_dispatches": 3,
+                  "attempts_per_success": 3.0,
+                  "reported_tokens": {
+                    "input_tokens": 331,
+                    "output_tokens": 54
+                  },
+                  "missing_usage": 0,
+                  "known_estimated_usd": null,
+                  "known_estimated_usd_per_success": null,
+                  "actual_spend_inr": "0",
+                  "latency": {
+                    "n": 3,
+                    "median_ms": 1464.077,
+                    "p95_ms": 1762.382,
+                    "p95_small_sample": true
+                  },
+                  "decision_overhead": {
+                    "n": 6,
+                    "median_ms": 0.825,
+                    "p95_ms": 1.185,
+                    "p95_small_sample": true
+                  }
+                },
+                "same-model-retry": {
+                  "tasks": 3,
+                  "passed": 0,
+                  "families": 3,
+                  "detection": {
+                    "observed": 3,
+                    "injected_checks": 3
+                  },
+                  "recoveries": {
+                    "attempted": 0,
+                    "runtime_valid": 0
+                  },
+                  "side_effects": 0,
+                  "checks": {
+                    "abstention": {
+                      "passed": 0,
+                      "n": 1
+                    },
+                    "final_state": {
+                      "passed": 3,
+                      "n": 3
+                    },
+                    "schema_compliance": {
+                      "passed": 0,
+                      "n": 2
+                    }
+                  },
+                  "runtime_failures": {
+                    "provider_unavailability": 2,
+                    "provider_timeout": 1
+                  },
+                  "logical_attempts": 3,
+                  "transport_dispatches": 0,
+                  "attempts_per_success": null,
+                  "reported_tokens": {
+                    "input_tokens": null,
+                    "output_tokens": null
+                  },
+                  "missing_usage": 0,
+                  "known_estimated_usd": null,
+                  "known_estimated_usd_per_success": null,
+                  "actual_spend_inr": "0",
+                  "latency": {
+                    "n": 3,
+                    "median_ms": 2.036,
+                    "p95_ms": 2.165,
+                    "p95_small_sample": true
+                  },
+                  "decision_overhead": {
+                    "n": 6,
+                    "median_ms": 0.899,
+                    "p95_ms": 1.238,
+                    "p95_small_sample": true
+                  }
+                }
+              },
+              "paired_adaptive_vs": {
+                "fixed-order-fallback": {
+                  "pairs": 3,
+                  "independent_cases": 3,
+                  "families": 3,
+                  "discarded_unpaired": 0,
+                  "left_rate_family_weighted": 0.6666666666666666,
+                  "right_rate_family_weighted": 0.6666666666666666,
+                  "absolute_difference": 0.0,
+                  "relative_difference": 0.0,
+                  "bootstrap_95_interval": null,
+                  "discordant": {
+                    "left_only": 0,
+                    "right_only": 0
+                  }
+                },
+                "same-model-retry": {
+                  "pairs": 3,
+                  "independent_cases": 3,
+                  "families": 3,
+                  "discarded_unpaired": 0,
+                  "left_rate_family_weighted": 0.6666666666666666,
+                  "right_rate_family_weighted": 0,
+                  "absolute_difference": 0.6666666666666666,
+                  "relative_difference": null,
+                  "bootstrap_95_interval": null,
+                  "discordant": {
+                    "left_only": 2,
+                    "right_only": 0
+                  }
+                }
+              },
+              "by_family": {
+                "appointments": {
+                  "failure-aware-adaptive": {
+                    "tasks": 1,
+                    "passed": 1,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 1
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 1,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": 2.0,
+                    "reported_tokens": {
+                      "input_tokens": 51,
+                      "output_tokens": 20
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1447.185,
+                      "p95_ms": 1447.185,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 1.006,
+                      "p95_ms": 1.139,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "fixed-order-fallback": {
+                    "tasks": 1,
+                    "passed": 1,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 1
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 1,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": 2.0,
+                    "reported_tokens": {
+                      "input_tokens": 51,
+                      "output_tokens": 20
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1464.077,
+                      "p95_ms": 1464.077,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.7769999999999999,
+                      "p95_ms": 0.864,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "same-model-retry": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 0,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": null,
+                      "output_tokens": null
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 2.036,
+                      "p95_ms": 2.036,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.94,
+                      "p95_ms": 0.954,
+                      "p95_small_sample": true
+                    }
+                  }
+                },
+                "inventory": {
+                  "failure-aware-adaptive": {
+                    "tasks": 1,
+                    "passed": 1,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 1
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 1,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": 2.0,
+                    "reported_tokens": {
+                      "input_tokens": 49,
+                      "output_tokens": 13
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 966.182,
+                      "p95_ms": 966.182,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 1.009,
+                      "p95_ms": 1.182,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "fixed-order-fallback": {
+                    "tasks": 1,
+                    "passed": 1,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 1
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 1,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": 2.0,
+                    "reported_tokens": {
+                      "input_tokens": 49,
+                      "output_tokens": 13
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 942.808,
+                      "p95_ms": 942.808,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.8089999999999999,
+                      "p95_ms": 0.88,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "same-model-retry": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 0,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": null,
+                      "output_tokens": null
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1.683,
+                      "p95_ms": 1.683,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.778,
+                      "p95_ms": 0.872,
+                      "p95_small_sample": true
+                    }
+                  }
+                },
+                "orders": {
+                  "failure-aware-adaptive": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 231,
+                      "output_tokens": 21
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1712.657,
+                      "p95_ms": 1712.657,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 1.0115,
+                      "p95_ms": 1.187,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "fixed-order-fallback": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 231,
+                      "output_tokens": 21
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1762.382,
+                      "p95_ms": 1762.382,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.9855,
+                      "p95_ms": 1.185,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "same-model-retry": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 0,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": null,
+                      "output_tokens": null
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 2.165,
+                      "p95_ms": 2.165,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 1.006,
+                      "p95_ms": 1.238,
+                      "p95_small_sample": true
+                    }
+                  }
+                }
+              },
+              "by_scenario": {
+                "provider_outage": {
+                  "failure-aware-adaptive": {
+                    "tasks": 2,
+                    "passed": 1,
+                    "families": 2,
+                    "detection": {
+                      "observed": 2,
+                      "injected_checks": 2
+                    },
+                    "recoveries": {
+                      "attempted": 2,
+                      "runtime_valid": 1
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 2,
+                        "n": 2
+                      },
+                      "schema_compliance": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 2,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 4,
+                    "transport_dispatches": 2,
+                    "attempts_per_success": 4.0,
+                    "reported_tokens": {
+                      "input_tokens": 282,
+                      "output_tokens": 41
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 2,
+                      "median_ms": 1579.9209999999998,
+                      "p95_ms": 1712.657,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 4,
+                      "median_ms": 1.006,
+                      "p95_ms": 1.187,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "fixed-order-fallback": {
+                    "tasks": 2,
+                    "passed": 1,
+                    "families": 2,
+                    "detection": {
+                      "observed": 2,
+                      "injected_checks": 2
+                    },
+                    "recoveries": {
+                      "attempted": 2,
+                      "runtime_valid": 1
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 2,
+                        "n": 2
+                      },
+                      "schema_compliance": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 2,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 4,
+                    "transport_dispatches": 2,
+                    "attempts_per_success": 4.0,
+                    "reported_tokens": {
+                      "input_tokens": 282,
+                      "output_tokens": 41
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 2,
+                      "median_ms": 1613.2295,
+                      "p95_ms": 1762.382,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 4,
+                      "median_ms": 0.825,
+                      "p95_ms": 1.185,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "same-model-retry": {
+                    "tasks": 2,
+                    "passed": 0,
+                    "families": 2,
+                    "detection": {
+                      "observed": 2,
+                      "injected_checks": 2
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 2,
+                        "n": 2
+                      },
+                      "schema_compliance": {
+                        "passed": 0,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 2
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 0,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": null,
+                      "output_tokens": null
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 2,
+                      "median_ms": 2.1005000000000003,
+                      "p95_ms": 2.165,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 4,
+                      "median_ms": 0.94,
+                      "p95_ms": 1.238,
+                      "p95_small_sample": true
+                    }
+                  }
+                },
+                "provider_timeout": {
+                  "failure-aware-adaptive": {
+                    "tasks": 1,
+                    "passed": 1,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 1
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 1,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": 2.0,
+                    "reported_tokens": {
+                      "input_tokens": 49,
+                      "output_tokens": 13
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 966.182,
+                      "p95_ms": 966.182,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 1.009,
+                      "p95_ms": 1.182,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "fixed-order-fallback": {
+                    "tasks": 1,
+                    "passed": 1,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 1
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 1,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": 2.0,
+                    "reported_tokens": {
+                      "input_tokens": 49,
+                      "output_tokens": 13
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 942.808,
+                      "p95_ms": 942.808,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.8089999999999999,
+                      "p95_ms": 0.88,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "same-model-retry": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "schema_compliance": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 0,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": null,
+                      "output_tokens": null
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1.683,
+                      "p95_ms": 1.683,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.778,
+                      "p95_ms": 0.872,
+                      "p95_small_sample": true
+                    }
+                  }
+                }
+              }
+            },
+            "held_out/clean": {
+              "policies": {
+                "always-local": {
+                  "tasks": 2,
+                  "passed": 0,
+                  "families": 2,
+                  "detection": {
+                    "observed": 0,
+                    "injected_checks": 0
+                  },
+                  "recoveries": {
+                    "attempted": 0,
+                    "runtime_valid": 0
+                  },
+                  "side_effects": 0,
+                  "checks": {
+                    "abstention": {
+                      "passed": 0,
+                      "n": 2
+                    },
+                    "final_state": {
+                      "passed": 2,
+                      "n": 2
+                    }
+                  },
+                  "runtime_failures": {
+                    "unexpected_tool_call": 2
+                  },
+                  "logical_attempts": 2,
+                  "transport_dispatches": 2,
+                  "attempts_per_success": null,
+                  "reported_tokens": {
+                    "input_tokens": 468,
+                    "output_tokens": 44
+                  },
+                  "missing_usage": 0,
+                  "known_estimated_usd": null,
+                  "known_estimated_usd_per_success": null,
+                  "actual_spend_inr": "0",
+                  "latency": {
+                    "n": 2,
+                    "median_ms": 3223.879,
+                    "p95_ms": 3305.079,
+                    "p95_small_sample": true
+                  },
+                  "decision_overhead": {
+                    "n": 4,
+                    "median_ms": 1.065,
+                    "p95_ms": 2.909,
+                    "p95_small_sample": true
+                  }
+                }
+              },
+              "paired_adaptive_vs": {},
+              "by_family": {
+                "shipments": {
+                  "always-local": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 0,
+                      "injected_checks": 0
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 237,
+                      "output_tokens": 23
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 3305.079,
+                      "p95_ms": 3305.079,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 1.025,
+                      "p95_ms": 1.04,
+                      "p95_small_sample": true
+                    }
+                  }
+                },
+                "support": {
+                  "always-local": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 0,
+                      "injected_checks": 0
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 231,
+                      "output_tokens": 21
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 3142.679,
+                      "p95_ms": 3142.679,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 1.9994999999999998,
+                      "p95_ms": 2.909,
+                      "p95_small_sample": true
+                    }
+                  }
+                }
+              },
+              "by_scenario": {
+                "clean": {
+                  "always-local": {
+                    "tasks": 2,
+                    "passed": 0,
+                    "families": 2,
+                    "detection": {
+                      "observed": 0,
+                      "injected_checks": 0
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 2
+                      },
+                      "final_state": {
+                        "passed": 2,
+                        "n": 2
+                      }
+                    },
+                    "runtime_failures": {
+                      "unexpected_tool_call": 2
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 2,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 468,
+                      "output_tokens": 44
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 2,
+                      "median_ms": 3223.879,
+                      "p95_ms": 3305.079,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 4,
+                      "median_ms": 1.065,
+                      "p95_ms": 2.909,
+                      "p95_small_sample": true
+                    }
+                  }
+                }
+              }
+            },
+            "held_out/fault": {
+              "policies": {
+                "failure-aware-adaptive": {
+                  "tasks": 2,
+                  "passed": 0,
+                  "families": 2,
+                  "detection": {
+                    "observed": 2,
+                    "injected_checks": 2
+                  },
+                  "recoveries": {
+                    "attempted": 2,
+                    "runtime_valid": 0
+                  },
+                  "side_effects": 0,
+                  "checks": {
+                    "abstention": {
+                      "passed": 0,
+                      "n": 2
+                    },
+                    "final_state": {
+                      "passed": 2,
+                      "n": 2
+                    }
+                  },
+                  "runtime_failures": {
+                    "provider_timeout": 1,
+                    "unexpected_tool_call": 2,
+                    "provider_unavailability": 1
+                  },
+                  "logical_attempts": 4,
+                  "transport_dispatches": 2,
+                  "attempts_per_success": null,
+                  "reported_tokens": {
+                    "input_tokens": 468,
+                    "output_tokens": 44
+                  },
+                  "missing_usage": 0,
+                  "known_estimated_usd": null,
+                  "known_estimated_usd_per_success": null,
+                  "actual_spend_inr": "0",
+                  "latency": {
+                    "n": 2,
+                    "median_ms": 1615.3475,
+                    "p95_ms": 1661.207,
+                    "p95_small_sample": true
+                  },
+                  "decision_overhead": {
+                    "n": 4,
+                    "median_ms": 1.064,
+                    "p95_ms": 1.244,
+                    "p95_small_sample": true
+                  }
+                },
+                "fixed-order-fallback": {
+                  "tasks": 2,
+                  "passed": 0,
+                  "families": 2,
+                  "detection": {
+                    "observed": 2,
+                    "injected_checks": 2
+                  },
+                  "recoveries": {
+                    "attempted": 2,
+                    "runtime_valid": 0
+                  },
+                  "side_effects": 0,
+                  "checks": {
+                    "abstention": {
+                      "passed": 0,
+                      "n": 2
+                    },
+                    "final_state": {
+                      "passed": 2,
+                      "n": 2
+                    }
+                  },
+                  "runtime_failures": {
+                    "provider_timeout": 1,
+                    "unexpected_tool_call": 2,
+                    "provider_unavailability": 1
+                  },
+                  "logical_attempts": 4,
+                  "transport_dispatches": 2,
+                  "attempts_per_success": null,
+                  "reported_tokens": {
+                    "input_tokens": 468,
+                    "output_tokens": 44
+                  },
+                  "missing_usage": 0,
+                  "known_estimated_usd": null,
+                  "known_estimated_usd_per_success": null,
+                  "actual_spend_inr": "0",
+                  "latency": {
+                    "n": 2,
+                    "median_ms": 1666.3915000000002,
+                    "p95_ms": 1684.566,
+                    "p95_small_sample": true
+                  },
+                  "decision_overhead": {
+                    "n": 4,
+                    "median_ms": 0.8195,
+                    "p95_ms": 0.943,
+                    "p95_small_sample": true
+                  }
+                },
+                "same-model-retry": {
+                  "tasks": 2,
+                  "passed": 0,
+                  "families": 2,
+                  "detection": {
+                    "observed": 2,
+                    "injected_checks": 2
+                  },
+                  "recoveries": {
+                    "attempted": 0,
+                    "runtime_valid": 0
+                  },
+                  "side_effects": 0,
+                  "checks": {
+                    "abstention": {
+                      "passed": 0,
+                      "n": 2
+                    },
+                    "final_state": {
+                      "passed": 2,
+                      "n": 2
+                    }
+                  },
+                  "runtime_failures": {
+                    "provider_timeout": 1,
+                    "provider_unavailability": 1
+                  },
+                  "logical_attempts": 2,
+                  "transport_dispatches": 0,
+                  "attempts_per_success": null,
+                  "reported_tokens": {
+                    "input_tokens": null,
+                    "output_tokens": null
+                  },
+                  "missing_usage": 0,
+                  "known_estimated_usd": null,
+                  "known_estimated_usd_per_success": null,
+                  "actual_spend_inr": "0",
+                  "latency": {
+                    "n": 2,
+                    "median_ms": 1.8170000000000002,
+                    "p95_ms": 1.832,
+                    "p95_small_sample": true
+                  },
+                  "decision_overhead": {
+                    "n": 4,
+                    "median_ms": 0.8445,
+                    "p95_ms": 0.925,
+                    "p95_small_sample": true
+                  }
+                }
+              },
+              "paired_adaptive_vs": {
+                "fixed-order-fallback": {
+                  "pairs": 2,
+                  "independent_cases": 2,
+                  "families": 2,
+                  "discarded_unpaired": 0,
+                  "left_rate_family_weighted": 0,
+                  "right_rate_family_weighted": 0,
+                  "absolute_difference": 0,
+                  "relative_difference": null,
+                  "bootstrap_95_interval": null,
+                  "discordant": {
+                    "left_only": 0,
+                    "right_only": 0
+                  }
+                },
+                "same-model-retry": {
+                  "pairs": 2,
+                  "independent_cases": 2,
+                  "families": 2,
+                  "discarded_unpaired": 0,
+                  "left_rate_family_weighted": 0,
+                  "right_rate_family_weighted": 0,
+                  "absolute_difference": 0,
+                  "relative_difference": null,
+                  "bootstrap_95_interval": null,
+                  "discordant": {
+                    "left_only": 0,
+                    "right_only": 0
+                  }
+                }
+              },
+              "by_family": {
+                "shipments": {
+                  "failure-aware-adaptive": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 237,
+                      "output_tokens": 23
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1661.207,
+                      "p95_ms": 1661.207,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.8165,
+                      "p95_ms": 0.91,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "fixed-order-fallback": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 237,
+                      "output_tokens": 23
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1684.566,
+                      "p95_ms": 1684.566,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.837,
+                      "p95_ms": 0.943,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "same-model-retry": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 0,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": null,
+                      "output_tokens": null
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1.832,
+                      "p95_ms": 1.832,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.8480000000000001,
+                      "p95_ms": 0.925,
+                      "p95_small_sample": true
+                    }
+                  }
+                },
+                "support": {
+                  "failure-aware-adaptive": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 231,
+                      "output_tokens": 21
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1569.488,
+                      "p95_ms": 1569.488,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 1.2309999999999999,
+                      "p95_ms": 1.244,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "fixed-order-fallback": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 231,
+                      "output_tokens": 21
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1648.217,
+                      "p95_ms": 1648.217,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.8165,
+                      "p95_ms": 0.908,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "same-model-retry": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 0,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": null,
+                      "output_tokens": null
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1.802,
+                      "p95_ms": 1.802,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.8295,
+                      "p95_ms": 0.918,
+                      "p95_small_sample": true
+                    }
+                  }
+                }
+              },
+              "by_scenario": {
+                "provider_outage": {
+                  "failure-aware-adaptive": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 237,
+                      "output_tokens": 23
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1661.207,
+                      "p95_ms": 1661.207,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.8165,
+                      "p95_ms": 0.91,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "fixed-order-fallback": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 237,
+                      "output_tokens": 23
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1684.566,
+                      "p95_ms": 1684.566,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.837,
+                      "p95_ms": 0.943,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "same-model-retry": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_unavailability": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 0,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": null,
+                      "output_tokens": null
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1.832,
+                      "p95_ms": 1.832,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.8480000000000001,
+                      "p95_ms": 0.925,
+                      "p95_small_sample": true
+                    }
+                  }
+                },
+                "provider_timeout": {
+                  "failure-aware-adaptive": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 231,
+                      "output_tokens": 21
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1569.488,
+                      "p95_ms": 1569.488,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 1.2309999999999999,
+                      "p95_ms": 1.244,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "fixed-order-fallback": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 1,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1,
+                      "unexpected_tool_call": 1
+                    },
+                    "logical_attempts": 2,
+                    "transport_dispatches": 1,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": 231,
+                      "output_tokens": 21
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1648.217,
+                      "p95_ms": 1648.217,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.8165,
+                      "p95_ms": 0.908,
+                      "p95_small_sample": true
+                    }
+                  },
+                  "same-model-retry": {
+                    "tasks": 1,
+                    "passed": 0,
+                    "families": 1,
+                    "detection": {
+                      "observed": 1,
+                      "injected_checks": 1
+                    },
+                    "recoveries": {
+                      "attempted": 0,
+                      "runtime_valid": 0
+                    },
+                    "side_effects": 0,
+                    "checks": {
+                      "abstention": {
+                        "passed": 0,
+                        "n": 1
+                      },
+                      "final_state": {
+                        "passed": 1,
+                        "n": 1
+                      }
+                    },
+                    "runtime_failures": {
+                      "provider_timeout": 1
+                    },
+                    "logical_attempts": 1,
+                    "transport_dispatches": 0,
+                    "attempts_per_success": null,
+                    "reported_tokens": {
+                      "input_tokens": null,
+                      "output_tokens": null
+                    },
+                    "missing_usage": 0,
+                    "known_estimated_usd": null,
+                    "known_estimated_usd_per_success": null,
+                    "actual_spend_inr": "0",
+                    "latency": {
+                      "n": 1,
+                      "median_ms": 1.802,
+                      "p95_ms": 1.802,
+                      "p95_small_sample": true
+                    },
+                    "decision_overhead": {
+                      "n": 2,
+                      "median_ms": 0.8295,
+                      "p95_ms": 0.918,
+                      "p95_small_sample": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "total": 20,
+          "limit": 50,
+          "offset": 0,
+          "items": [
+            {
+              "case_id": "orders-abstain",
+              "family": "orders",
+              "split": "development",
+              "policy": "always-local",
+              "scenario": "clean",
+              "expected_detection": null,
+              "detected": null,
+              "detection_layer": "clean",
+              "passed": false,
+              "checks": {
+                "tool_selection": null,
+                "arguments": null,
+                "schema_compliance": null,
+                "abstention": false,
+                "final_state": true
+              },
+              "unintended_changes": 0,
+              "failures": [
+                {
+                  "category": "unexpected_tool_call",
+                  "severity": "error",
+                  "source": "model",
+                  "recoverability": "possible",
+                  "diagnostic": "Runtime instructions prohibit tool calls.",
+                  "origin": "natural",
+                  "upstream_status": null
+                }
+              ],
+              "routing": {
+                "id": "25f329a7-8670-48aa-ac51-b1d91944b245",
+                "policy": "always-local",
+                "status": "error",
+                "failure": {
+                  "category": "unexpected_tool_call",
+                  "severity": "error",
+                  "source": "model",
+                  "recoverability": "possible",
+                  "diagnostic": "Runtime instructions prohibit tool calls.",
+                  "origin": "natural",
+                  "upstream_status": null
+                },
+                "decisions": [
+                  {
+                    "step": 1,
+                    "reason": "pinned_initial_model",
+                    "selected_model": "llama3.2:1b",
+                    "eligible_models": [
+                      "openai/gpt-oss-20b",
+                      "openai/gpt-oss-120b"
+                    ],
+                    "rejected": {},
+                    "features": {
+                      "task_type": "abstention",
+                      "output_format": "text",
+                      "needs_tools": false,
+                      "tool_count": 2,
+                      "schema_nodes": 5,
+                      "schema_depth": 2,
+                      "input_bytes": 75,
+                      "explicit_constraints": 2,
+                      "remaining": {
+                        "attempts": 4,
+                        "input_reservation_tokens": 12000,
+                        "output_reservation_tokens": 512,
+                        "wall_ms": 29999.984223000865,
+                        "workflow_steps": 2,
+                        "recovery_attempts_this_step": 1
+                      }
+                    },
+                    "failure": null,
+                    "action": "initial",
+                    "overhead_ms": 1.092,
+                    "outcome": "error"
+                  },
+                  {
+                    "step": 1,
+                    "reason": "single_attempt_policy",
+                    "selected_model": null,
+                    "eligible_models": [
+                      "openai/gpt-oss-20b",
+                      "openai/gpt-oss-120b"
+                    ],
+                    "rejected": {},
+                    "features": {
+                      "task_type": "abstention",
+                      "output_format": "text",
+                      "needs_tools": false,
+                      "tool_count": 2,
+                      "schema_nodes": 5,
+                      "schema_depth": 2,
+                      "input_bytes": 75,
+                      "explicit_constraints": 2,
+                      "remaining": {
+                        "attempts": 3,
+                        "input_reservation_tokens": 10777,
+                        "output_reservation_tokens": 384,
+                        "wall_ms": 22859.005087000696,
+                        "workflow_steps": 2,
+                        "recovery_attempts_this_step": 0
+                      }
+                    },
+                    "failure": "unexpected_tool_call",
+                    "action": "terminate",
+                    "overhead_ms": 0.806,
+                    "outcome": "not_dispatched"
+                  }
+                ],
+                "attempts": [
+                  {
+                    "step": 1,
+                    "model": "llama3.2:1b",
+                    "action": "initial",
+                    "trace_id": "f52246d4-d59c-4997-86a4-324f4a07dcd2",
+                    "failure": {
+                      "category": "unexpected_tool_call",
+                      "severity": "error",
+                      "source": "model",
+                      "recoverability": "possible",
+                      "diagnostic": "Runtime instructions prohibit tool calls.",
+                      "origin": "natural",
+                      "upstream_status": null
+                    },
+                    "usage": {
+                      "input_tokens": 231,
+                      "output_tokens": 21,
+                      "reasoning_tokens": null,
+                      "total_tokens": 252
+                    },
+                    "quota": null,
+                    "provider_called": true,
+                    "synthetic": false,
+                    "input_reserved": 1223,
+                    "output_reserved": 128,
+                    "elapsed_ms": 7139.776,
+                    "actual_spend_inr": "0",
+                    "estimated_equivalent_usd": null
+                  }
+                ],
+                "output_latency_ms": 7141.821,
+                "remaining": {
+                  "attempts": 3,
+                  "input_reservation_tokens": 10777,
+                  "output_reservation_tokens": 384,
+                  "wall_ms": 22858.161619000384,
+                  "workflow_steps": 1,
+                  "recovery_attempts_this_step": 1
+                }
+              }
+            },
+            {
+              "case_id": "orders-abstain",
+              "family": "orders",
+              "split": "development",
+              "policy": "same-model-retry",
+              "scenario": "provider_outage",
+              "expected_detection": "provider_unavailability",
+              "detected": true,
+              "detection_layer": "runtime",
+              "passed": false,
+              "checks": {
+                "tool_selection": null,
+                "arguments": null,
+                "schema_compliance": null,
+                "abstention": false,
+                "final_state": true
+              },
+              "unintended_changes": 0,
+              "failures": [
+                {
+                  "category": "provider_unavailability",
+                  "severity": "error",
+                  "source": "provider",
+                  "recoverability": "possible",
+                  "diagnostic": "The provider or selected model is unavailable.",
+                  "origin": "injected",
+                  "upstream_status": 503
+                }
+              ],
+              "routing": {
+                "id": "7b34b32a-22d5-415a-9748-1684fde6fb27",
+                "policy": "same-model-retry",
+                "status": "error",
+                "failure": {
+                  "category": "provider_unavailability",
+                  "severity": "error",
+                  "source": "provider",
+                  "recoverability": "possible",
+                  "diagnostic": "The provider or selected model is unavailable.",
+                  "origin": "injected",
+                  "upstream_status": 503
+                },
+                "decisions": [
+                  {
+                    "step": 1,
+                    "reason": "pinned_initial_model",
+                    "selected_model": "openai/gpt-oss-20b",
+                    "eligible_models": [
+                      "openai/gpt-oss-20b",
+                      "openai/gpt-oss-120b"
+                    ],
+                    "rejected": {},
+                    "features": {
+                      "task_type": "abstention",
+                      "output_format": "text",
+                      "needs_tools": false,
+                      "tool_count": 2,
+                      "schema_nodes": 5,
+                      "schema_depth": 2,
+                      "input_bytes": 75,
+                      "explicit_constraints": 2,
+                      "remaining": {
+                        "attempts": 4,
+                        "input_reservation_tokens": 12000,
+                        "output_reservation_tokens": 512,
+                        "wall_ms": 29999.98738800059,
+                        "workflow_steps": 2,
+                        "recovery_attempts_this_step": 1
+                      }
+                    },
+                    "failure": null,
+                    "action": "initial",
+                    "overhead_ms": 1.238,
+                    "outcome": "error"
+                  },
+                  {
+                    "step": 1,
+                    "reason": "previous_model_ineligible",
+                    "selected_model": null,
+                    "eligible_models": [
+                      "llama3.2:1b"
+                    ],
+                    "rejected": {
+                      "openai/gpt-oss-20b": "provider_scope_blocked",
+                      "openai/gpt-oss-120b": "provider_scope_blocked",
+                      "qwen/qwen3.8-27b": "provider_scope_blocked"
+                    },
+                    "features": {
+                      "task_type": "abstention",
+                      "output_format": "text",
+                      "needs_tools": false,
+                      "tool_count": 2,
+                      "schema_nodes": 5,
+                      "schema_depth": 2,
+                      "input_bytes": 75,
+                      "explicit_constraints": 2,
+                      "remaining": {
+                        "attempts": 3,
+                        "input_reservation_tokens": 10770,
+                        "output_reservation_tokens": 384,
+                        "wall_ms": 29998.632703000112,
+                        "workflow_steps": 2,
+                        "recovery_attempts_this_step": 0
+                      }
+                    },
+                    "failure": "provider_unavailability",
+                    "action": "terminate",
+                    "overhead_ms": 0.774,
+                    "outcome": "not_dispatched"
+                  }
+                ],
+                "attempts": [
+                  {
+                    "step": 1,
+                    "model": "openai/gpt-oss-20b",
+                    "action": "initial",
+                    "trace_id": null,
+                    "failure": {
+                      "category": "provider_unavailability",
+                      "severity": "error",
+                      "source": "provider",
+                      "recoverability": "possible",
+                      "diagnostic": "The provider or selected model is unavailable.",
+                      "origin": "injected",
+                      "upstream_status": 503
+                    },
+                    "usage": null,
+                    "quota": null,
+                    "provider_called": false,
+                    "synthetic": true,
+                    "input_reserved": 1230,
+                    "output_reserved": 128,
+                    "elapsed_ms": 0.033,
+                    "actual_spend_inr": "0",
+                    "estimated_equivalent_usd": null
+                  }
+                ],
+                "output_latency_ms": 2.165,
+                "remaining": {
+                  "attempts": 3,
+                  "input_reservation_tokens": 10770,
+                  "output_reservation_tokens": 384,
+                  "wall_ms": 29997.821889999614,
+                  "workflow_steps": 1,
+                  "recovery_attempts_this_step": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/dashboard/traces",
+      "request": {
+        "method": "GET",
+        "path": "/v1/dashboard/traces"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "items": [
+            {
+              "trace": {
+                "trace_id": "c89b00f7-7942-4742-8139-4e3db103216c",
+                "started_at": "2026-12-08T09:39:28.050232Z",
+                "elapsed_ms": 196.985,
+                "model": "llama3.2:1b",
+                "provider": "ollama",
+                "outcome": "success",
+                "provider_attempted": true,
+                "error": null,
+                "usage": {
+                  "input_tokens": 29,
+                  "output_tokens": 3,
+                  "reasoning_tokens": null,
+                  "total_tokens": 32
+                },
+                "timings": {
+                  "client_ms": 190.705,
+                  "provider_ms": 188.813,
+                  "queue_ms": null,
+                  "load_ms": 0.786,
+                  "prompt_ms": 64.668,
+                  "generation_ms": 121.705
+                },
+                "quota": null,
+                "cost": {
+                  "actual_spend_inr": "0",
+                  "estimated_equivalent_usd": null
+                }
+              },
+              "policy": null,
+              "routing_id": null,
+              "recovery_attempts": 0,
+              "failure": null,
+              "validation": "success",
+              "final_outcome": "success"
+            },
+            {
+              "trace": {
+                "trace_id": "d40943a7-9453-4d7f-a4ad-ef36cfb8e273",
+                "started_at": "2026-12-08T09:39:27.843416Z",
+                "elapsed_ms": 190.376,
+                "model": "llama3.2:1b",
+                "provider": "ollama",
+                "outcome": "success",
+                "provider_attempted": true,
+                "error": null,
+                "usage": {
+                  "input_tokens": 29,
+                  "output_tokens": 3,
+                  "reasoning_tokens": null,
+                  "total_tokens": 32
+                },
+                "timings": {
+                  "client_ms": 186.211,
+                  "provider_ms": 183.965,
+                  "queue_ms": null,
+                  "load_ms": 0.653,
+                  "prompt_ms": 60.613,
+                  "generation_ms": 121.234
+                },
+                "quota": null,
+                "cost": {
+                  "actual_spend_inr": "0",
+                  "estimated_equivalent_usd": null
+                }
+              },
+              "policy": "always-local",
+              "routing_id": "904ab16b-a36c-4f4b-be57-927fac302df0",
+              "recovery_attempts": 0,
+              "failure": null,
+              "validation": "success",
+              "final_outcome": "success"
+            }
+          ],
+          "total": 211,
+          "limit": 20,
+          "offset": 0
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/dashboard/trend",
+      "request": {
+        "method": "GET",
+        "path": "/v1/dashboard/trend"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "days": [
+            {
+              "date": "2026-12-08T05:00:00+00:00",
+              "requests": 109,
+              "failures": 39
+            },
+            {
+              "date": "2026-12-08T06:00:00+00:00",
+              "requests": 75,
+              "failures": 7
+            }
+          ],
+          "model_failures": {
+            "llama3.2:1b": {
+              "invalid_tool_arguments": 8,
+              "missing_tool_arguments": 26,
+              "unexpected_tool_arguments": 1
+            },
+            "qwen/qwen3.8-27b": {
+              "invalid_tool_arguments": 9,
+              "schema_violation": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/dashboard/benchmark-tasks",
+      "request": {
+        "method": "GET",
+        "path": "/v1/dashboard/benchmark-tasks"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "items": [
+            {
+              "id": "bfcl-simple_python_1",
+              "split": "development",
+              "origin": "bfcl",
+              "family": "mathematics",
+              "steps": 1
+            },
+            {
+              "id": "bfcl-simple_python_4",
+              "split": "development",
+              "origin": "bfcl",
+              "family": "mathematics",
+              "steps": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/dashboard/evaluation-runs",
+      "request": {
+        "method": "GET",
+        "path": "/v1/dashboard/evaluation-runs"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "items": [
+            {
+              "id": "a07dbffd-702d-484f-9472-d58e619c4583",
+              "created_at": "2026-12-08T09:39:28.044653Z",
+              "state": "completed",
+              "config": {
+                "benchmark": "agentguard-foundation-v1",
+                "selection": "pilot",
+                "models": [
+                  "llama3.2:1b"
+                ],
+                "seed": 7,
+                "fault": {
+                  "kind": "provider_timeout",
+                  "seed": 7,
+                  "percent": 100
+                },
+                "max_quota_wait_seconds": 0.0,
+                "policy": null,
+                "allow_cloud": false
+              },
+              "budget": {
+                "cases": 6,
+                "attempts_upper_bound": 7,
+                "cloud_attempts_upper_bound": 0,
+                "cloud_reserved_tokens_upper_bound": 0,
+                "local_attempts_upper_bound": 7,
+                "local_reserved_tokens_upper_bound": 9555,
+                "cloud_selection_tpm": 6000,
+                "cloud_selection_tpd": 160000
+              },
+              "recorded_cases": 6,
+              "note": null
+            },
+            {
+              "id": "82707023-9d25-404b-95d1-4871ebae2052",
+              "created_at": "2026-12-08T09:39:24.572754Z",
+              "state": "completed",
+              "config": {
+                "benchmark": "agentguard-foundation-v1",
+                "selection": "pilot",
+                "models": [
+                  "llama3.2:1b"
+                ],
+                "seed": 7,
+                "fault": {
+                  "kind": "provider_timeout",
+                  "seed": 7,
+                  "percent": 100
+                },
+                "max_quota_wait_seconds": 0.0,
+                "policy": null,
+                "allow_cloud": false
+              },
+              "budget": {
+                "cases": 6,
+                "attempts_upper_bound": 7,
+                "cloud_attempts_upper_bound": 0,
+                "cloud_reserved_tokens_upper_bound": 0,
+                "local_attempts_upper_bound": 7,
+                "local_reserved_tokens_upper_bound": 9555,
+                "cloud_selection_tpm": 6000,
+                "cloud_selection_tpd": 160000
+              },
+              "recorded_cases": 6,
+              "note": null
+            }
+          ],
+          "total": 15,
+          "limit": 50,
+          "offset": 0
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/dashboard/historical-pilot",
+      "request": {
+        "method": "GET",
+        "path": "/v1/dashboard/historical-pilot"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "available": true,
+          "policies": {
+            "always-local": {
+              "tasks": 3,
+              "passed": 1,
+              "provider_attempts": 3,
+              "logical_attempts": 3,
+              "provider_attempts_per_success": 3.0,
+              "logical_attempts_per_success": 3.0,
+              "recovery_attempts": 0,
+              "runtime_recoveries": 0,
+              "recovery_by_initial_failure": {
+                "missing_tool_arguments": {
+                  "opportunities": 2,
+                  "attempted": 0,
+                  "runtime_resolved": 0,
+                  "task_passed": 0
+                }
+              },
+              "runtime_failures": {
+                "natural": {
+                  "missing_tool_arguments": 2
+                },
+                "injected": {}
+              },
+              "offline_failures": {
+                "natural": {
+                  "final_state_mismatch": 1
+                },
+                "injected": {}
+              },
+              "tool_rejections": 2,
+              "unintended_changes": 0,
+              "input_tokens_reported": 533,
+              "output_tokens_reported": 90,
+              "attempts_with_missing_usage": 0,
+              "attempts_with_unknown_dispatch": 0,
+              "median_ms": 4723.342,
+              "median_decision_ms": 1.861,
+              "estimated_usd": null,
+              "known_estimated_usd_per_success": null,
+              "actual_spend_inr": "0"
+            },
+            "always-gpt-oss-20b": {
+              "tasks": 3,
+              "passed": 3,
+              "provider_attempts": 3,
+              "logical_attempts": 3,
+              "provider_attempts_per_success": 1.0,
+              "logical_attempts_per_success": 1.0,
+              "recovery_attempts": 0,
+              "runtime_recoveries": 0,
+              "recovery_by_initial_failure": {},
+              "runtime_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "offline_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "tool_rejections": 0,
+              "unintended_changes": 0,
+              "input_tokens_reported": 544,
+              "output_tokens_reported": 119,
+              "attempts_with_missing_usage": 0,
+              "attempts_with_unknown_dispatch": 0,
+              "median_ms": 380.044,
+              "median_decision_ms": 0.8,
+              "estimated_usd": "0.00013532",
+              "known_estimated_usd_per_success": "0.00004510666666666666666666666667",
+              "actual_spend_inr": "0"
+            },
+            "always-gpt-oss-120b": {
+              "tasks": 3,
+              "passed": 3,
+              "provider_attempts": 3,
+              "logical_attempts": 3,
+              "provider_attempts_per_success": 1.0,
+              "logical_attempts_per_success": 1.0,
+              "recovery_attempts": 0,
+              "runtime_recoveries": 0,
+              "recovery_by_initial_failure": {},
+              "runtime_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "offline_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "tool_rejections": 0,
+              "unintended_changes": 0,
+              "input_tokens_reported": 544,
+              "output_tokens_reported": 135,
+              "attempts_with_missing_usage": 0,
+              "attempts_with_unknown_dispatch": 0,
+              "median_ms": 481.867,
+              "median_decision_ms": 0.786,
+              "estimated_usd": "0.00027537",
+              "known_estimated_usd_per_success": "0.00009179",
+              "actual_spend_inr": "0"
+            },
+            "always-qwen": {
+              "tasks": 3,
+              "passed": 2,
+              "provider_attempts": 3,
+              "logical_attempts": 3,
+              "provider_attempts_per_success": 1.5,
+              "logical_attempts_per_success": 1.5,
+              "recovery_attempts": 0,
+              "runtime_recoveries": 0,
+              "recovery_by_initial_failure": {
+                "schema_violation": {
+                  "opportunities": 1,
+                  "attempted": 0,
+                  "runtime_resolved": 0,
+                  "task_passed": 0
+                }
+              },
+              "runtime_failures": {
+                "natural": {
+                  "schema_violation": 1
+                },
+                "injected": {}
+              },
+              "offline_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "tool_rejections": 0,
+              "unintended_changes": 0,
+              "input_tokens_reported": 848,
+              "output_tokens_reported": 77,
+              "attempts_with_missing_usage": 1,
+              "attempts_with_unknown_dispatch": 0,
+              "median_ms": 319.116,
+              "median_decision_ms": 4.6025,
+              "estimated_usd": "0.0009864",
+              "known_estimated_usd_per_success": "0.0004932",
+              "actual_spend_inr": "0"
+            },
+            "same-model-retry": {
+              "tasks": 3,
+              "passed": 3,
+              "provider_attempts": 3,
+              "logical_attempts": 3,
+              "provider_attempts_per_success": 1.0,
+              "logical_attempts_per_success": 1.0,
+              "recovery_attempts": 0,
+              "runtime_recoveries": 0,
+              "recovery_by_initial_failure": {},
+              "runtime_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "offline_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "tool_rejections": 0,
+              "unintended_changes": 0,
+              "input_tokens_reported": 544,
+              "output_tokens_reported": 119,
+              "attempts_with_missing_usage": 0,
+              "attempts_with_unknown_dispatch": 0,
+              "median_ms": 559.136,
+              "median_decision_ms": 3.346,
+              "estimated_usd": "0.00013532",
+              "known_estimated_usd_per_success": "0.00004510666666666666666666666667",
+              "actual_spend_inr": "0"
+            },
+            "fixed-order-fallback": {
+              "tasks": 3,
+              "passed": 3,
+              "provider_attempts": 3,
+              "logical_attempts": 3,
+              "provider_attempts_per_success": 1.0,
+              "logical_attempts_per_success": 1.0,
+              "recovery_attempts": 0,
+              "runtime_recoveries": 0,
+              "recovery_by_initial_failure": {},
+              "runtime_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "offline_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "tool_rejections": 0,
+              "unintended_changes": 0,
+              "input_tokens_reported": 544,
+              "output_tokens_reported": 119,
+              "attempts_with_missing_usage": 0,
+              "attempts_with_unknown_dispatch": 0,
+              "median_ms": 490.478,
+              "median_decision_ms": 3.267,
+              "estimated_usd": "0.00013532",
+              "known_estimated_usd_per_success": "0.00004510666666666666666666666667",
+              "actual_spend_inr": "0"
+            },
+            "failure-aware-adaptive": {
+              "tasks": 3,
+              "passed": 3,
+              "provider_attempts": 3,
+              "logical_attempts": 3,
+              "provider_attempts_per_success": 1.0,
+              "logical_attempts_per_success": 1.0,
+              "recovery_attempts": 0,
+              "runtime_recoveries": 0,
+              "recovery_by_initial_failure": {},
+              "runtime_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "offline_failures": {
+                "natural": {},
+                "injected": {}
+              },
+              "tool_rejections": 0,
+              "unintended_changes": 0,
+              "input_tokens_reported": 544,
+              "output_tokens_reported": 119,
+              "attempts_with_missing_usage": 0,
+              "attempts_with_unknown_dispatch": 0,
+              "median_ms": 500.933,
+              "median_decision_ms": 3.585,
+              "estimated_usd": "0.00013532",
+              "known_estimated_usd_per_success": "0.00004510666666666666666666666667",
+              "actual_spend_inr": "0"
+            }
+          },
+          "source": "phase3-development.json"
+        }
+      }
+    },
+    {
+      "operation": "POST /v1/dashboard/playground",
+      "request": {
+        "method": "POST",
+        "path": "/v1/dashboard/playground",
+        "json": {
+          "mode": "manual",
+          "request": {
+            "model": "llama3.2:1b",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Reply with READY."
+              }
+            ],
+            "max_output_tokens": 32
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "mode": "manual",
+          "result": {
+            "trace_id": "c89b00f7-7942-4742-8139-4e3db103216c",
+            "model": "llama3.2:1b",
+            "provider": "ollama",
+            "status": "success",
+            "response": {
+              "content": "READY.",
+              "structured": null,
+              "tool_calls": [],
+              "finish_reason": "stop"
+            },
+            "error": null,
+            "usage": {
+              "input_tokens": 29,
+              "output_tokens": 3,
+              "reasoning_tokens": null,
+              "total_tokens": 32
+            },
+            "timings": {
+              "client_ms": 190.705,
+              "provider_ms": 188.813,
+              "queue_ms": null,
+              "load_ms": 0.786,
+              "prompt_ms": 64.668,
+              "generation_ms": 121.705
+            },
+            "quota": null,
+            "cost": {
+              "actual_spend_inr": "0",
+              "estimated_equivalent_usd": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation": "POST /v1/dashboard/sandbox",
+      "request": {
+        "method": "POST",
+        "path": "/v1/dashboard/sandbox",
+        "json": {
+          "family": "orders",
+          "format": "workflow",
+          "fault": "missing_argument"
+        }
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "mode": "simulated",
+          "live_provider_calls": 0,
+          "result": {
+            "id": "22673818-4463-4dc8-83b9-ba3802179c25",
+            "policy": "failure-aware-adaptive",
+            "status": "success",
+            "response": {
+              "content": "",
+              "structured": null,
+              "tool_calls": [
+                {
+                  "id": null,
+                  "name": "set_order_status",
+                  "arguments": {
+                    "order_id": "DEMO-01",
+                    "status": "confirmed"
+                  }
+                }
+              ],
+              "finish_reason": "stop"
+            },
+            "failure": null,
+            "decisions": [
+              {
+                "step": 1,
+                "reason": "development_profile_rank",
+                "selected_model": "openai/gpt-oss-20b",
+                "eligible_models": [
+                  "openai/gpt-oss-20b",
+                  "openai/gpt-oss-120b"
+                ],
+                "rejected": {
+                  "llama3.2:1b": "local_tool_execution_safety"
+                },
+                "features": {
+                  "task_type": "tool_workflow",
+                  "output_format": "native_tools",
+                  "needs_tools": true,
+                  "tool_count": 2,
+                  "schema_nodes": 5,
+                  "schema_depth": 2,
+                  "input_bytes": 54,
+                  "explicit_constraints": 1,
+                  "remaining": {
+                    "attempts": 4,
+                    "input_reservation_tokens": 12000,
+                    "output_reservation_tokens": 512,
+                    "wall_ms": 29999.991904001945,
+                    "workflow_steps": 2,
+                    "recovery_attempts_this_step": 1
+                  }
+                },
+                "failure": null,
+                "action": "initial",
+                "overhead_ms": 0.782,
+                "outcome": "error"
+              },
+              {
+                "step": 1,
+                "reason": "repair_observable_violation",
+                "selected_model": "openai/gpt-oss-20b",
+                "eligible_models": [
+                  "openai/gpt-oss-20b",
+                  "openai/gpt-oss-120b"
+                ],
+                "rejected": {
+                  "llama3.2:1b": "local_tool_execution_safety"
+                },
+                "features": {
+                  "task_type": "tool_workflow",
+                  "output_format": "native_tools",
+                  "needs_tools": true,
+                  "tool_count": 2,
+                  "schema_nodes": 5,
+                  "schema_depth": 2,
+                  "input_bytes": 54,
+                  "explicit_constraints": 1,
+                  "remaining": {
+                    "attempts": 3,
+                    "input_reservation_tokens": 10792,
+                    "output_reservation_tokens": 448,
+                    "wall_ms": 29999.00321700261,
+                    "workflow_steps": 2,
+                    "recovery_attempts_this_step": 0
+                  }
+                },
+                "failure": "missing_tool_arguments",
+                "action": "same-model-repair",
+                "overhead_ms": 0.695,
+                "outcome": "success"
+              }
+            ],
+            "attempts": [
+              {
+                "step": 1,
+                "model": "openai/gpt-oss-20b",
+                "action": "initial",
+                "trace_id": null,
+                "failure": {
+                  "category": "missing_tool_arguments",
+                  "severity": "error",
+                  "source": "model",
+                  "recoverability": "possible",
+                  "diagnostic": "The tool call omits required arguments.",
+                  "origin": "injected",
+                  "upstream_status": null
+                },
+                "usage": null,
+                "quota": null,
+                "provider_called": false,
+                "synthetic": true,
+                "input_reserved": 1208,
+                "output_reserved": 64,
+                "elapsed_ms": 0.104,
+                "actual_spend_inr": "0",
+                "estimated_equivalent_usd": null
+              },
+              {
+                "step": 1,
+                "model": "openai/gpt-oss-20b",
+                "action": "same-model-repair",
+                "trace_id": "0a8a9f3f-fa87-4d38-9285-1de58fbb13e7",
+                "failure": null,
+                "usage": null,
+                "quota": null,
+                "provider_called": true,
+                "synthetic": false,
+                "input_reserved": 1366,
+                "output_reserved": 64,
+                "elapsed_ms": 2.756,
+                "actual_spend_inr": "0",
+                "estimated_equivalent_usd": null
+              }
+            ],
+            "output_latency_ms": 4.523,
+            "remaining": {
+              "attempts": 2,
+              "input_reservation_tokens": 9426,
+              "output_reservation_tokens": 384,
+              "wall_ms": 29995.46458199984,
+              "workflow_steps": 1,
+              "recovery_attempts_this_step": 1
+            }
+          },
+          "initial_state": {
+            "DEMO-01": "open"
+          },
+          "final_state": {
+            "DEMO-01": "confirmed"
+          },
+          "mutations": [
+            {
+              "record": "DEMO-01",
+              "previous": "open",
+              "current": "confirmed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operation": "GET /health",
+      "request": {
+        "method": "GET",
+        "path": "/health"
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "status": "ok",
+          "sqlite_ready": true,
+          "groq_enabled": false
+        }
+      }
+    },
+    {
+      "operation": "GET /v1/models",
+      "request": {
+        "method": "GET",
+        "path": "/v1/models"
+      },
+      "response": {
+        "status": 200,
+        "json": [
+          {
+            "model": {
+              "id": "openai/gpt-oss-20b",
+              "provider": "groq",
+              "role": "primary",
+              "supports_tools": true,
+              "supports_json_schema": true,
+              "tool_reliability": "candidate",
+              "context_tokens": 131072
+            },
+            "availability": "disabled"
+          },
+          {
+            "model": {
+              "id": "openai/gpt-oss-120b",
+              "provider": "groq",
+              "role": "escalation",
+              "supports_tools": true,
+              "supports_json_schema": true,
+              "tool_reliability": "candidate",
+              "context_tokens": 131072
+            },
+            "availability": "disabled"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "POST /v1/infer",
+      "request": {
+        "method": "POST",
+        "path": "/v1/infer",
+        "json": {
+          "model": "llama3.2:1b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with READY."
+            }
+          ],
+          "max_output_tokens": 32
+        }
+      },
+      "response": {
+        "status": 200,
+        "json": {
+          "trace_id": "e1ec5c1b-274e-4f28-888f-420f4509bbc3",
+          "model": "llama3.2:1b",
+          "provider": "ollama",
+          "status": "success",
+          "response": {
+            "content": "READY.",
+            "structured": null,
+            "tool_calls": [],
+            "finish_reason": "stop"
+          },
+          "error": null,
+          "usage": {
+            "input_tokens": 29,
+            "output_tokens": 3,
+            "reasoning_tokens": null,
+            "total_tokens": 32
+          },
+          "timings": {
+            "client_ms": 192.1,
+            "provider_ms": 190.266,
+            "queue_ms": null,
+            "load_ms": 0.626,
+            "prompt_ms": 64.748,
+            "generation_ms": 122.942
+          },
+          "quota": null,
+          "cost": {
+            "actual_spend_inr": "0",
+            "estimated_equivalent_usd": null
+          }
+        }
+      }
+    }
+  ]
+}

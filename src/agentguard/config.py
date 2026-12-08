@@ -20,6 +20,7 @@ class Settings(BaseModel):
 
     groq_api_key: SecretStr | None = Field(default=None, exclude=True, repr=False)
     groq_free_plan_confirmed: bool = False
+    loopback_hosts_only: bool = False
     ollama_url: str = "http://127.0.0.1:11434"
     db_path: Path = Path(".agentguard/traces.sqlite3")
     request_timeout_seconds: float = Field(default=30, gt=0, le=120, allow_inf_nan=False)
@@ -68,6 +69,17 @@ def load_settings(env_file: Path = Path(".env")) -> Settings:
         if combined.get(key) not in (None, ""):
             raw[field] = combined[key]
     try:
+        if key_file := combined.get("AGENTGUARD_GROQ_KEY_FILE"):
+            if "groq_api_key" in raw:
+                raise ConfigurationError("Configure a Groq key or key file, not both.")
+            try:
+                with Path(key_file).open("r", encoding="ascii") as handle:
+                    value = handle.read(514).rstrip("\r\n")
+                if not value or len(value) > 512:
+                    raise ValueError
+                raw["groq_api_key"] = value
+            except (OSError, UnicodeError, ValueError):
+                raise ConfigurationError("Cannot read the configured Groq key file.") from None
         return Settings.model_validate(raw)
     except ValidationError as error:
         fields = ", ".join(str(entry["loc"][0]) for entry in error.errors(include_input=False, include_context=False))

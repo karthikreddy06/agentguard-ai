@@ -1,0 +1,9 @@
+**
+!requirements/
+!requirements/runtime.txt
+!src/
+!src/**
+!reports/
+!reports/phase3-development.json
+**/__pycache__/
+**/*.pyc

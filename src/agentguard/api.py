@@ -5,12 +5,15 @@ from contextlib import asynccontextmanager
 from typing import Literal, cast
 
 import asyncio
+import re
 
 import httpx
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.datastructures import Headers
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from .analytics import Analytics, router as analytics_router
 from .benchmarks.api import router as evaluation_router
@@ -23,6 +26,66 @@ from .engine import Engine, open_engine
 from .registry import ModelStatus
 from .routing.api import History, router as routing_router
 from .storage import StorageError
+
+MAX_REQUEST_BYTES = 256 * 1024
+
+
+class RequestProtection:
+    """Bound JSON buffering and optionally reject non-loopback Host headers."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        headers = Headers(scope=scope)
+        host = headers.get("host", "").lower()
+        settings = scope["app"].state.engine.settings
+        if settings.loopback_hosts_only and not re.fullmatch(r"(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?", host):
+            await self.reject(scope, receive, send, 400, "invalid_host", "Use the configured loopback host.")
+            return
+        if scope["method"] != "POST":
+            await self.app(scope, receive, send)
+            return
+        length = headers.get("content-length")
+        if length is not None and (not length.isascii() or not length.isdecimal()):
+            await self.reject(scope, receive, send, 400, "invalid_length", "Invalid request length.")
+            return
+        if length is not None:
+            digits = length.lstrip("0") or "0"
+            if len(digits) > 6 or int(digits) > MAX_REQUEST_BYTES:
+                await self.reject(scope, receive, send, 413, "request_too_large", "Request exceeds the body limit.")
+                return
+        body = bytearray()
+        while True:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            chunk = message.get("body", b"")
+            if len(body) + len(chunk) > MAX_REQUEST_BYTES:
+                await self.reject(scope, receive, send, 413, "request_too_large", "Request exceeds the body limit.")
+                return
+            body.extend(chunk)
+            if not message.get("more_body", False):
+                break
+        delivered = False
+
+        async def read_once() -> Message:
+            nonlocal delivered
+            if delivered:
+                return await receive()
+            delivered = True
+            return {"type": "http.request", "body": bytes(body), "more_body": False}
+
+        await self.app(scope, read_once, send)
+
+    @staticmethod
+    async def reject(scope: Scope, receive: Receive, send: Send, status: int, code: str, detail: str) -> None:
+        failure = Failure(kind=ErrorKind.REQUEST, code=code, message=detail)
+        response = JSONResponse({"error": failure.model_dump(mode="json")}, status_code=status)
+        await response(scope, receive, send)
 
 
 class Health(Contract):
@@ -68,7 +131,8 @@ def create_app(settings: Settings | None = None, *, groq_transport: httpx.AsyncB
             finally:
                 await evaluations.close()
 
-    app = FastAPI(title="AgentGuard AI", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="AgentGuard AI", version="1.0.0", lifespan=lifespan)
+    app.add_middleware(RequestProtection)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[f"http://{host}:{port}" for host in ("localhost", "127.0.0.1") for port in (5173, 4173)],

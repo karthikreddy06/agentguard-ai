@@ -1,0 +1,57 @@
+name: agentguard
+services:
+  api:
+    build: .
+    image: agentguard-api:local
+    network_mode: host
+    user: "${AGENTGUARD_UID:-1000}:${AGENTGUARD_GID:-1000}"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    volumes:
+      - type: bind
+        source: "${AGENTGUARD_DATA_DIR:-./.agentguard/docker-data}"
+        target: /data
+        bind:
+          create_host_path: false
+    environment:
+      AGENTGUARD_DB_PATH: "/data/${AGENTGUARD_SQLITE_FILE:-traces.sqlite3}"
+      AGENTGUARD_OLLAMA_URL: http://127.0.0.1:11434
+      AGENTGUARD_LOOPBACK_HOSTS_ONLY: "true"
+      AGENTGUARD_GROQ_FREE_PLAN_CONFIRMED: "false"
+      GROQ_API_KEY: ""
+    restart: unless-stopped
+    stop_grace_period: 25s
+    mem_limit: 384m
+    cpus: 1.5
+    pids_limit: 64
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:18000/health', timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 4
+      start_period: 5s
+  dashboard:
+    build: ./frontend
+    image: agentguard-dashboard:local
+    network_mode: host
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    restart: unless-stopped
+    stop_signal: SIGQUIT
+    stop_grace_period: 15s
+    mem_limit: 96m
+    cpus: 0.5
+    pids_limit: 32
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:18080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 4
