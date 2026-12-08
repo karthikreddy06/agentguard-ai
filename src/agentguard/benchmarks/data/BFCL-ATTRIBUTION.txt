@@ -1,0 +1,19 @@
+AgentGuard Foundation v1 contains adapted records from the Berkeley Function
+Calling Leaderboard V4 by the Gorilla / UC Berkeley project and contributors.
+
+Pinned Gorilla revision
+58f57e9124ea981403792dd51e00a6577e621fae
+https://github.com/ShishirPatil/gorilla/tree/58f57e9124ea981403792dd51e00a6577e621fae/berkeley-function-call-leaderboard
+Dataset publication https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard
+Benchmark citation https://gorilla.cs.berkeley.edu/leaderboard.html
+
+The upstream data README identifies Apache-2.0. BFCL-LICENSE.txt contains the
+upstream license. Preserve the license and this attribution on redistribution.
+The manifest identifies upstream files, selected record IDs, and SHA-256 hashes.
+
+AgentGuard selected a non-live Python scalar subset, kept the original user
+utterances and descriptions, mapped dotted native tool names to underscores,
+mapped Python float to JSON Schema number, and packaged public inputs separately
+from offline reference alternatives. Tool proposals travel over native JSON
+interfaces. Approximate subset scores from these adapters are custom AgentGuard
+scores for the pinned subset and use the pinned BFCL scalar comparison rules.

@@ -1,0 +1,49 @@
+{
+  "case_ids": [
+    "appointments-read-write",
+    "bfcl-irrelevance_0",
+    "bfcl-multiple_1",
+    "bfcl-simple_python_1",
+    "inventory-update-a",
+    "orders-extract"
+  ],
+  "models": {
+    "llama3.2:1b": {
+      "attempts_missing_usage": 0,
+      "estimated_equivalent_usd": null,
+      "evaluated": 6,
+      "median_end_to_end_ms": 4889.201499999999,
+      "passed": 2,
+      "reported_input_tokens": 1199,
+      "reported_output_tokens": 224
+    },
+    "openai/gpt-oss-120b": {
+      "attempts_missing_usage": 0,
+      "estimated_equivalent_usd": "0.00072648",
+      "evaluated": 6,
+      "median_end_to_end_ms": 609.0985000000001,
+      "passed": 6,
+      "reported_input_tokens": 1343,
+      "reported_output_tokens": 399
+    },
+    "openai/gpt-oss-20b": {
+      "attempts_missing_usage": 0,
+      "estimated_equivalent_usd": "0.00035899",
+      "evaluated": 6,
+      "median_end_to_end_ms": 504.9925,
+      "passed": 6,
+      "reported_input_tokens": 1343,
+      "reported_output_tokens": 363
+    },
+    "qwen/qwen3.8-27b": {
+      "attempts_missing_usage": 3,
+      "estimated_equivalent_usd": "0.0011464",
+      "evaluated": 6,
+      "median_end_to_end_ms": 293.781,
+      "passed": 3,
+      "reported_input_tokens": 813,
+      "reported_output_tokens": 124
+    }
+  },
+  "source": "phase2-pilot.json"
+}

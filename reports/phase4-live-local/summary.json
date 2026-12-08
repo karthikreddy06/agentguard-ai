@@ -1,0 +1,2282 @@
+{
+  "development/clean": {
+    "policies": {
+      "always-local": {
+        "tasks": 3,
+        "passed": 2,
+        "families": 3,
+        "detection": {
+          "observed": 0,
+          "injected_checks": 0
+        },
+        "recoveries": {
+          "attempted": 0,
+          "runtime_valid": 0
+        },
+        "side_effects": 0,
+        "checks": {
+          "abstention": {
+            "passed": 0,
+            "n": 1
+          },
+          "final_state": {
+            "passed": 3,
+            "n": 3
+          },
+          "schema_compliance": {
+            "passed": 2,
+            "n": 2
+          }
+        },
+        "runtime_failures": {
+          "unexpected_tool_call": 1
+        },
+        "logical_attempts": 3,
+        "transport_dispatches": 3,
+        "attempts_per_success": 1.5,
+        "reported_tokens": {
+          "input_tokens": 331,
+          "output_tokens": 54
+        },
+        "missing_usage": 0,
+        "known_estimated_usd": null,
+        "known_estimated_usd_per_success": null,
+        "actual_spend_inr": "0",
+        "latency": {
+          "n": 3,
+          "median_ms": 1657.076,
+          "p95_ms": 7141.821,
+          "p95_small_sample": true
+        },
+        "decision_overhead": {
+          "n": 4,
+          "median_ms": 0.8755,
+          "p95_ms": 1.092,
+          "p95_small_sample": true
+        }
+      }
+    },
+    "paired_adaptive_vs": {},
+    "by_family": {
+      "appointments": {
+        "always-local": {
+          "tasks": 1,
+          "passed": 1,
+          "families": 1,
+          "detection": {
+            "observed": 0,
+            "injected_checks": 0
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 1,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {},
+          "logical_attempts": 1,
+          "transport_dispatches": 1,
+          "attempts_per_success": 1.0,
+          "reported_tokens": {
+            "input_tokens": 51,
+            "output_tokens": 20
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1657.076,
+            "p95_ms": 1657.076,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 1,
+            "median_ms": 0.879,
+            "p95_ms": 0.879,
+            "p95_small_sample": true
+          }
+        }
+      },
+      "inventory": {
+        "always-local": {
+          "tasks": 1,
+          "passed": 1,
+          "families": 1,
+          "detection": {
+            "observed": 0,
+            "injected_checks": 0
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 1,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {},
+          "logical_attempts": 1,
+          "transport_dispatches": 1,
+          "attempts_per_success": 1.0,
+          "reported_tokens": {
+            "input_tokens": 49,
+            "output_tokens": 13
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1386.872,
+            "p95_ms": 1386.872,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 1,
+            "median_ms": 0.872,
+            "p95_ms": 0.872,
+            "p95_small_sample": true
+          }
+        }
+      },
+      "orders": {
+        "always-local": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 0,
+            "injected_checks": 0
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 231,
+            "output_tokens": 21
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 7141.821,
+            "p95_ms": 7141.821,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.9490000000000001,
+            "p95_ms": 1.092,
+            "p95_small_sample": true
+          }
+        }
+      }
+    },
+    "by_scenario": {
+      "clean": {
+        "always-local": {
+          "tasks": 3,
+          "passed": 2,
+          "families": 3,
+          "detection": {
+            "observed": 0,
+            "injected_checks": 0
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 3,
+              "n": 3
+            },
+            "schema_compliance": {
+              "passed": 2,
+              "n": 2
+            }
+          },
+          "runtime_failures": {
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 3,
+          "transport_dispatches": 3,
+          "attempts_per_success": 1.5,
+          "reported_tokens": {
+            "input_tokens": 331,
+            "output_tokens": 54
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 3,
+            "median_ms": 1657.076,
+            "p95_ms": 7141.821,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 4,
+            "median_ms": 0.8755,
+            "p95_ms": 1.092,
+            "p95_small_sample": true
+          }
+        }
+      }
+    }
+  },
+  "development/fault": {
+    "policies": {
+      "failure-aware-adaptive": {
+        "tasks": 3,
+        "passed": 2,
+        "families": 3,
+        "detection": {
+          "observed": 3,
+          "injected_checks": 3
+        },
+        "recoveries": {
+          "attempted": 3,
+          "runtime_valid": 2
+        },
+        "side_effects": 0,
+        "checks": {
+          "abstention": {
+            "passed": 0,
+            "n": 1
+          },
+          "final_state": {
+            "passed": 3,
+            "n": 3
+          },
+          "schema_compliance": {
+            "passed": 2,
+            "n": 2
+          }
+        },
+        "runtime_failures": {
+          "provider_unavailability": 2,
+          "unexpected_tool_call": 1,
+          "provider_timeout": 1
+        },
+        "logical_attempts": 6,
+        "transport_dispatches": 3,
+        "attempts_per_success": 3.0,
+        "reported_tokens": {
+          "input_tokens": 331,
+          "output_tokens": 54
+        },
+        "missing_usage": 0,
+        "known_estimated_usd": null,
+        "known_estimated_usd_per_success": null,
+        "actual_spend_inr": "0",
+        "latency": {
+          "n": 3,
+          "median_ms": 1447.185,
+          "p95_ms": 1712.657,
+          "p95_small_sample": true
+        },
+        "decision_overhead": {
+          "n": 6,
+          "median_ms": 1.006,
+          "p95_ms": 1.187,
+          "p95_small_sample": true
+        }
+      },
+      "fixed-order-fallback": {
+        "tasks": 3,
+        "passed": 2,
+        "families": 3,
+        "detection": {
+          "observed": 3,
+          "injected_checks": 3
+        },
+        "recoveries": {
+          "attempted": 3,
+          "runtime_valid": 2
+        },
+        "side_effects": 0,
+        "checks": {
+          "abstention": {
+            "passed": 0,
+            "n": 1
+          },
+          "final_state": {
+            "passed": 3,
+            "n": 3
+          },
+          "schema_compliance": {
+            "passed": 2,
+            "n": 2
+          }
+        },
+        "runtime_failures": {
+          "provider_unavailability": 2,
+          "unexpected_tool_call": 1,
+          "provider_timeout": 1
+        },
+        "logical_attempts": 6,
+        "transport_dispatches": 3,
+        "attempts_per_success": 3.0,
+        "reported_tokens": {
+          "input_tokens": 331,
+          "output_tokens": 54
+        },
+        "missing_usage": 0,
+        "known_estimated_usd": null,
+        "known_estimated_usd_per_success": null,
+        "actual_spend_inr": "0",
+        "latency": {
+          "n": 3,
+          "median_ms": 1464.077,
+          "p95_ms": 1762.382,
+          "p95_small_sample": true
+        },
+        "decision_overhead": {
+          "n": 6,
+          "median_ms": 0.825,
+          "p95_ms": 1.185,
+          "p95_small_sample": true
+        }
+      },
+      "same-model-retry": {
+        "tasks": 3,
+        "passed": 0,
+        "families": 3,
+        "detection": {
+          "observed": 3,
+          "injected_checks": 3
+        },
+        "recoveries": {
+          "attempted": 0,
+          "runtime_valid": 0
+        },
+        "side_effects": 0,
+        "checks": {
+          "abstention": {
+            "passed": 0,
+            "n": 1
+          },
+          "final_state": {
+            "passed": 3,
+            "n": 3
+          },
+          "schema_compliance": {
+            "passed": 0,
+            "n": 2
+          }
+        },
+        "runtime_failures": {
+          "provider_unavailability": 2,
+          "provider_timeout": 1
+        },
+        "logical_attempts": 3,
+        "transport_dispatches": 0,
+        "attempts_per_success": null,
+        "reported_tokens": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "missing_usage": 0,
+        "known_estimated_usd": null,
+        "known_estimated_usd_per_success": null,
+        "actual_spend_inr": "0",
+        "latency": {
+          "n": 3,
+          "median_ms": 2.036,
+          "p95_ms": 2.165,
+          "p95_small_sample": true
+        },
+        "decision_overhead": {
+          "n": 6,
+          "median_ms": 0.899,
+          "p95_ms": 1.238,
+          "p95_small_sample": true
+        }
+      }
+    },
+    "paired_adaptive_vs": {
+      "fixed-order-fallback": {
+        "pairs": 3,
+        "independent_cases": 3,
+        "families": 3,
+        "discarded_unpaired": 0,
+        "left_rate_family_weighted": 0.6666666666666666,
+        "right_rate_family_weighted": 0.6666666666666666,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0,
+        "bootstrap_95_interval": null,
+        "discordant": {
+          "left_only": 0,
+          "right_only": 0
+        }
+      },
+      "same-model-retry": {
+        "pairs": 3,
+        "independent_cases": 3,
+        "families": 3,
+        "discarded_unpaired": 0,
+        "left_rate_family_weighted": 0.6666666666666666,
+        "right_rate_family_weighted": 0,
+        "absolute_difference": 0.6666666666666666,
+        "relative_difference": null,
+        "bootstrap_95_interval": null,
+        "discordant": {
+          "left_only": 2,
+          "right_only": 0
+        }
+      }
+    },
+    "by_family": {
+      "appointments": {
+        "failure-aware-adaptive": {
+          "tasks": 1,
+          "passed": 1,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 1
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 1,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": 2.0,
+          "reported_tokens": {
+            "input_tokens": 51,
+            "output_tokens": 20
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1447.185,
+            "p95_ms": 1447.185,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 1.006,
+            "p95_ms": 1.139,
+            "p95_small_sample": true
+          }
+        },
+        "fixed-order-fallback": {
+          "tasks": 1,
+          "passed": 1,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 1
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 1,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": 2.0,
+          "reported_tokens": {
+            "input_tokens": 51,
+            "output_tokens": 20
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1464.077,
+            "p95_ms": 1464.077,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.7769999999999999,
+            "p95_ms": 0.864,
+            "p95_small_sample": true
+          }
+        },
+        "same-model-retry": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 0,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 2.036,
+            "p95_ms": 2.036,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.94,
+            "p95_ms": 0.954,
+            "p95_small_sample": true
+          }
+        }
+      },
+      "inventory": {
+        "failure-aware-adaptive": {
+          "tasks": 1,
+          "passed": 1,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 1
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 1,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": 2.0,
+          "reported_tokens": {
+            "input_tokens": 49,
+            "output_tokens": 13
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 966.182,
+            "p95_ms": 966.182,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 1.009,
+            "p95_ms": 1.182,
+            "p95_small_sample": true
+          }
+        },
+        "fixed-order-fallback": {
+          "tasks": 1,
+          "passed": 1,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 1
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 1,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": 2.0,
+          "reported_tokens": {
+            "input_tokens": 49,
+            "output_tokens": 13
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 942.808,
+            "p95_ms": 942.808,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.8089999999999999,
+            "p95_ms": 0.88,
+            "p95_small_sample": true
+          }
+        },
+        "same-model-retry": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 0,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1.683,
+            "p95_ms": 1.683,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.778,
+            "p95_ms": 0.872,
+            "p95_small_sample": true
+          }
+        }
+      },
+      "orders": {
+        "failure-aware-adaptive": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 231,
+            "output_tokens": 21
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1712.657,
+            "p95_ms": 1712.657,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 1.0115,
+            "p95_ms": 1.187,
+            "p95_small_sample": true
+          }
+        },
+        "fixed-order-fallback": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 231,
+            "output_tokens": 21
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1762.382,
+            "p95_ms": 1762.382,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.9855,
+            "p95_ms": 1.185,
+            "p95_small_sample": true
+          }
+        },
+        "same-model-retry": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 0,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 2.165,
+            "p95_ms": 2.165,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 1.006,
+            "p95_ms": 1.238,
+            "p95_small_sample": true
+          }
+        }
+      }
+    },
+    "by_scenario": {
+      "provider_outage": {
+        "failure-aware-adaptive": {
+          "tasks": 2,
+          "passed": 1,
+          "families": 2,
+          "detection": {
+            "observed": 2,
+            "injected_checks": 2
+          },
+          "recoveries": {
+            "attempted": 2,
+            "runtime_valid": 1
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 2,
+              "n": 2
+            },
+            "schema_compliance": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 2,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 4,
+          "transport_dispatches": 2,
+          "attempts_per_success": 4.0,
+          "reported_tokens": {
+            "input_tokens": 282,
+            "output_tokens": 41
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 2,
+            "median_ms": 1579.9209999999998,
+            "p95_ms": 1712.657,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 4,
+            "median_ms": 1.006,
+            "p95_ms": 1.187,
+            "p95_small_sample": true
+          }
+        },
+        "fixed-order-fallback": {
+          "tasks": 2,
+          "passed": 1,
+          "families": 2,
+          "detection": {
+            "observed": 2,
+            "injected_checks": 2
+          },
+          "recoveries": {
+            "attempted": 2,
+            "runtime_valid": 1
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 2,
+              "n": 2
+            },
+            "schema_compliance": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 2,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 4,
+          "transport_dispatches": 2,
+          "attempts_per_success": 4.0,
+          "reported_tokens": {
+            "input_tokens": 282,
+            "output_tokens": 41
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 2,
+            "median_ms": 1613.2295,
+            "p95_ms": 1762.382,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 4,
+            "median_ms": 0.825,
+            "p95_ms": 1.185,
+            "p95_small_sample": true
+          }
+        },
+        "same-model-retry": {
+          "tasks": 2,
+          "passed": 0,
+          "families": 2,
+          "detection": {
+            "observed": 2,
+            "injected_checks": 2
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 2,
+              "n": 2
+            },
+            "schema_compliance": {
+              "passed": 0,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 2
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 0,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 2,
+            "median_ms": 2.1005000000000003,
+            "p95_ms": 2.165,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 4,
+            "median_ms": 0.94,
+            "p95_ms": 1.238,
+            "p95_small_sample": true
+          }
+        }
+      },
+      "provider_timeout": {
+        "failure-aware-adaptive": {
+          "tasks": 1,
+          "passed": 1,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 1
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 1,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": 2.0,
+          "reported_tokens": {
+            "input_tokens": 49,
+            "output_tokens": 13
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 966.182,
+            "p95_ms": 966.182,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 1.009,
+            "p95_ms": 1.182,
+            "p95_small_sample": true
+          }
+        },
+        "fixed-order-fallback": {
+          "tasks": 1,
+          "passed": 1,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 1
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 1,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": 2.0,
+          "reported_tokens": {
+            "input_tokens": 49,
+            "output_tokens": 13
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 942.808,
+            "p95_ms": 942.808,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.8089999999999999,
+            "p95_ms": 0.88,
+            "p95_small_sample": true
+          }
+        },
+        "same-model-retry": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "schema_compliance": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 0,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1.683,
+            "p95_ms": 1.683,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.778,
+            "p95_ms": 0.872,
+            "p95_small_sample": true
+          }
+        }
+      }
+    }
+  },
+  "held_out/clean": {
+    "policies": {
+      "always-local": {
+        "tasks": 2,
+        "passed": 0,
+        "families": 2,
+        "detection": {
+          "observed": 0,
+          "injected_checks": 0
+        },
+        "recoveries": {
+          "attempted": 0,
+          "runtime_valid": 0
+        },
+        "side_effects": 0,
+        "checks": {
+          "abstention": {
+            "passed": 0,
+            "n": 2
+          },
+          "final_state": {
+            "passed": 2,
+            "n": 2
+          }
+        },
+        "runtime_failures": {
+          "unexpected_tool_call": 2
+        },
+        "logical_attempts": 2,
+        "transport_dispatches": 2,
+        "attempts_per_success": null,
+        "reported_tokens": {
+          "input_tokens": 468,
+          "output_tokens": 44
+        },
+        "missing_usage": 0,
+        "known_estimated_usd": null,
+        "known_estimated_usd_per_success": null,
+        "actual_spend_inr": "0",
+        "latency": {
+          "n": 2,
+          "median_ms": 3223.879,
+          "p95_ms": 3305.079,
+          "p95_small_sample": true
+        },
+        "decision_overhead": {
+          "n": 4,
+          "median_ms": 1.065,
+          "p95_ms": 2.909,
+          "p95_small_sample": true
+        }
+      }
+    },
+    "paired_adaptive_vs": {},
+    "by_family": {
+      "shipments": {
+        "always-local": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 0,
+            "injected_checks": 0
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 237,
+            "output_tokens": 23
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 3305.079,
+            "p95_ms": 3305.079,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 1.025,
+            "p95_ms": 1.04,
+            "p95_small_sample": true
+          }
+        }
+      },
+      "support": {
+        "always-local": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 0,
+            "injected_checks": 0
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 231,
+            "output_tokens": 21
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 3142.679,
+            "p95_ms": 3142.679,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 1.9994999999999998,
+            "p95_ms": 2.909,
+            "p95_small_sample": true
+          }
+        }
+      }
+    },
+    "by_scenario": {
+      "clean": {
+        "always-local": {
+          "tasks": 2,
+          "passed": 0,
+          "families": 2,
+          "detection": {
+            "observed": 0,
+            "injected_checks": 0
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 2
+            },
+            "final_state": {
+              "passed": 2,
+              "n": 2
+            }
+          },
+          "runtime_failures": {
+            "unexpected_tool_call": 2
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 2,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 468,
+            "output_tokens": 44
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 2,
+            "median_ms": 3223.879,
+            "p95_ms": 3305.079,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 4,
+            "median_ms": 1.065,
+            "p95_ms": 2.909,
+            "p95_small_sample": true
+          }
+        }
+      }
+    }
+  },
+  "held_out/fault": {
+    "policies": {
+      "failure-aware-adaptive": {
+        "tasks": 2,
+        "passed": 0,
+        "families": 2,
+        "detection": {
+          "observed": 2,
+          "injected_checks": 2
+        },
+        "recoveries": {
+          "attempted": 2,
+          "runtime_valid": 0
+        },
+        "side_effects": 0,
+        "checks": {
+          "abstention": {
+            "passed": 0,
+            "n": 2
+          },
+          "final_state": {
+            "passed": 2,
+            "n": 2
+          }
+        },
+        "runtime_failures": {
+          "provider_timeout": 1,
+          "unexpected_tool_call": 2,
+          "provider_unavailability": 1
+        },
+        "logical_attempts": 4,
+        "transport_dispatches": 2,
+        "attempts_per_success": null,
+        "reported_tokens": {
+          "input_tokens": 468,
+          "output_tokens": 44
+        },
+        "missing_usage": 0,
+        "known_estimated_usd": null,
+        "known_estimated_usd_per_success": null,
+        "actual_spend_inr": "0",
+        "latency": {
+          "n": 2,
+          "median_ms": 1615.3475,
+          "p95_ms": 1661.207,
+          "p95_small_sample": true
+        },
+        "decision_overhead": {
+          "n": 4,
+          "median_ms": 1.064,
+          "p95_ms": 1.244,
+          "p95_small_sample": true
+        }
+      },
+      "fixed-order-fallback": {
+        "tasks": 2,
+        "passed": 0,
+        "families": 2,
+        "detection": {
+          "observed": 2,
+          "injected_checks": 2
+        },
+        "recoveries": {
+          "attempted": 2,
+          "runtime_valid": 0
+        },
+        "side_effects": 0,
+        "checks": {
+          "abstention": {
+            "passed": 0,
+            "n": 2
+          },
+          "final_state": {
+            "passed": 2,
+            "n": 2
+          }
+        },
+        "runtime_failures": {
+          "provider_timeout": 1,
+          "unexpected_tool_call": 2,
+          "provider_unavailability": 1
+        },
+        "logical_attempts": 4,
+        "transport_dispatches": 2,
+        "attempts_per_success": null,
+        "reported_tokens": {
+          "input_tokens": 468,
+          "output_tokens": 44
+        },
+        "missing_usage": 0,
+        "known_estimated_usd": null,
+        "known_estimated_usd_per_success": null,
+        "actual_spend_inr": "0",
+        "latency": {
+          "n": 2,
+          "median_ms": 1666.3915000000002,
+          "p95_ms": 1684.566,
+          "p95_small_sample": true
+        },
+        "decision_overhead": {
+          "n": 4,
+          "median_ms": 0.8195,
+          "p95_ms": 0.943,
+          "p95_small_sample": true
+        }
+      },
+      "same-model-retry": {
+        "tasks": 2,
+        "passed": 0,
+        "families": 2,
+        "detection": {
+          "observed": 2,
+          "injected_checks": 2
+        },
+        "recoveries": {
+          "attempted": 0,
+          "runtime_valid": 0
+        },
+        "side_effects": 0,
+        "checks": {
+          "abstention": {
+            "passed": 0,
+            "n": 2
+          },
+          "final_state": {
+            "passed": 2,
+            "n": 2
+          }
+        },
+        "runtime_failures": {
+          "provider_timeout": 1,
+          "provider_unavailability": 1
+        },
+        "logical_attempts": 2,
+        "transport_dispatches": 0,
+        "attempts_per_success": null,
+        "reported_tokens": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "missing_usage": 0,
+        "known_estimated_usd": null,
+        "known_estimated_usd_per_success": null,
+        "actual_spend_inr": "0",
+        "latency": {
+          "n": 2,
+          "median_ms": 1.8170000000000002,
+          "p95_ms": 1.832,
+          "p95_small_sample": true
+        },
+        "decision_overhead": {
+          "n": 4,
+          "median_ms": 0.8445,
+          "p95_ms": 0.925,
+          "p95_small_sample": true
+        }
+      }
+    },
+    "paired_adaptive_vs": {
+      "fixed-order-fallback": {
+        "pairs": 2,
+        "independent_cases": 2,
+        "families": 2,
+        "discarded_unpaired": 0,
+        "left_rate_family_weighted": 0,
+        "right_rate_family_weighted": 0,
+        "absolute_difference": 0,
+        "relative_difference": null,
+        "bootstrap_95_interval": null,
+        "discordant": {
+          "left_only": 0,
+          "right_only": 0
+        }
+      },
+      "same-model-retry": {
+        "pairs": 2,
+        "independent_cases": 2,
+        "families": 2,
+        "discarded_unpaired": 0,
+        "left_rate_family_weighted": 0,
+        "right_rate_family_weighted": 0,
+        "absolute_difference": 0,
+        "relative_difference": null,
+        "bootstrap_95_interval": null,
+        "discordant": {
+          "left_only": 0,
+          "right_only": 0
+        }
+      }
+    },
+    "by_family": {
+      "shipments": {
+        "failure-aware-adaptive": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 237,
+            "output_tokens": 23
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1661.207,
+            "p95_ms": 1661.207,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.8165,
+            "p95_ms": 0.91,
+            "p95_small_sample": true
+          }
+        },
+        "fixed-order-fallback": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 237,
+            "output_tokens": 23
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1684.566,
+            "p95_ms": 1684.566,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.837,
+            "p95_ms": 0.943,
+            "p95_small_sample": true
+          }
+        },
+        "same-model-retry": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 0,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1.832,
+            "p95_ms": 1.832,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.8480000000000001,
+            "p95_ms": 0.925,
+            "p95_small_sample": true
+          }
+        }
+      },
+      "support": {
+        "failure-aware-adaptive": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 231,
+            "output_tokens": 21
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1569.488,
+            "p95_ms": 1569.488,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 1.2309999999999999,
+            "p95_ms": 1.244,
+            "p95_small_sample": true
+          }
+        },
+        "fixed-order-fallback": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 231,
+            "output_tokens": 21
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1648.217,
+            "p95_ms": 1648.217,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.8165,
+            "p95_ms": 0.908,
+            "p95_small_sample": true
+          }
+        },
+        "same-model-retry": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 0,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1.802,
+            "p95_ms": 1.802,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.8295,
+            "p95_ms": 0.918,
+            "p95_small_sample": true
+          }
+        }
+      }
+    },
+    "by_scenario": {
+      "provider_outage": {
+        "failure-aware-adaptive": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 237,
+            "output_tokens": 23
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1661.207,
+            "p95_ms": 1661.207,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.8165,
+            "p95_ms": 0.91,
+            "p95_small_sample": true
+          }
+        },
+        "fixed-order-fallback": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 237,
+            "output_tokens": 23
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1684.566,
+            "p95_ms": 1684.566,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.837,
+            "p95_ms": 0.943,
+            "p95_small_sample": true
+          }
+        },
+        "same-model-retry": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_unavailability": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 0,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1.832,
+            "p95_ms": 1.832,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.8480000000000001,
+            "p95_ms": 0.925,
+            "p95_small_sample": true
+          }
+        }
+      },
+      "provider_timeout": {
+        "failure-aware-adaptive": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 231,
+            "output_tokens": 21
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1569.488,
+            "p95_ms": 1569.488,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 1.2309999999999999,
+            "p95_ms": 1.244,
+            "p95_small_sample": true
+          }
+        },
+        "fixed-order-fallback": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 1,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1,
+            "unexpected_tool_call": 1
+          },
+          "logical_attempts": 2,
+          "transport_dispatches": 1,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": 231,
+            "output_tokens": 21
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1648.217,
+            "p95_ms": 1648.217,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.8165,
+            "p95_ms": 0.908,
+            "p95_small_sample": true
+          }
+        },
+        "same-model-retry": {
+          "tasks": 1,
+          "passed": 0,
+          "families": 1,
+          "detection": {
+            "observed": 1,
+            "injected_checks": 1
+          },
+          "recoveries": {
+            "attempted": 0,
+            "runtime_valid": 0
+          },
+          "side_effects": 0,
+          "checks": {
+            "abstention": {
+              "passed": 0,
+              "n": 1
+            },
+            "final_state": {
+              "passed": 1,
+              "n": 1
+            }
+          },
+          "runtime_failures": {
+            "provider_timeout": 1
+          },
+          "logical_attempts": 1,
+          "transport_dispatches": 0,
+          "attempts_per_success": null,
+          "reported_tokens": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "missing_usage": 0,
+          "known_estimated_usd": null,
+          "known_estimated_usd_per_success": null,
+          "actual_spend_inr": "0",
+          "latency": {
+            "n": 1,
+            "median_ms": 1.802,
+            "p95_ms": 1.802,
+            "p95_small_sample": true
+          },
+          "decision_overhead": {
+            "n": 2,
+            "median_ms": 0.8295,
+            "p95_ms": 0.918,
+            "p95_small_sample": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2008 @@
+{
+  "id": "cbd8eef8-b24f-4e83-ac88-1608593a9e00",
+  "created_at": "2026-12-08T07:55:09.295705+00:00",
+  "mode": "replay",
+  "seed": 7,
+  "dataset": "agentguard-foundation-v1",
+  "dataset_revision": "58f57e9124ea981403792dd51e00a6577e621fae",
+  "dataset_hashes": {
+    "cases.jsonl": "f6416d0082c6217510d28eb4f32fe5c537511ede583fce29188b3038b3753042",
+    "references.jsonl": "4d34b89968b10f7362562b576e6f90037540b481fd153d4b5fed148cb0a4a08f"
+  },
+  "phase3_policy_hashes": {
+    "src/agentguard/routing/contracts.py": "6191f5a41982d3b77a1434d3294c1939ec01d56f7fdaa16aacfc9c669ce96adc",
+    "src/agentguard/routing/executor.py": "6d95438b095ab69142b286574063b4eb7ce9705bbef3b1567f6b5beafbfb4a33",
+    "src/agentguard/routing/policies.py": "4baf508dd9c6c41fe2b6095114eb7d55fc9e6e0607944f87aa1afd216c7b849d",
+    "src/agentguard/routing/development_profile.json": "98c04016d33a4a0e9395ef813f63a4c5813d5c601f387424cd170d93b3606054",
+    "src/agentguard/benchmarks/routing_pilot.py": "69a9a3dfa8dff7b06ee341bcf36606e77f4627ecf765205cbb8b7a523bd1509a",
+    "src/agentguard/engine.py": "040146eb67351a3d6267297769f1a5ccf9c2943c92ab427090b90b4c9659b0d8",
+    "src/agentguard/registry.py": "7023b7e219f8b69b8260ba8a3c450ea9c10578eb5edd2d4f5e179962d51a95e4",
+    "src/agentguard/evaluation/failures.py": "7985a8a577c5ba03e100e64a1a645292d8a4d7c1e85f1151b529a0fb9bc9a622",
+    "src/agentguard/evaluation/validators.py": "019936fc98fd4691bf6051fe200c8ac9aa16966740cd6bc4f01ba9eea9846abc",
+    "src/agentguard/evaluation/simulator.py": "a0f00d41f82757c3340f68f8d5859825ae75ae54969fb935e502afc91c4c1a1c",
+    "src/agentguard/benchmarks/data/manifest.json": "177b09b48236ebf33376564a542a49c7c1b9fc3d81e121717c2ed2e8515acbd0"
+  },
+  "protocol_files": {
+    "src/agentguard/research/experiment.py": "dcebb163ce4a6c6ab86e63649792800d5a1195e03e2ec8f03983e4e7e3868446",
+    "src/agentguard/research/fixtures.py": "318c871ee34225d998ecb84dc7f0536811b300069817c315cd1dca003d550372",
+    "src/agentguard/research/statistics.py": "24e421120999de6070d2438ad0fb5851dbe0112eae2f1b36dd82e265f49216e3"
+  },
+  "cases": [
+    {
+      "id": "bfcl-simple_python_19",
+      "family": "mathematics",
+      "split": "development",
+      "prior_exposure": "development",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion"
+      ]
+    },
+    {
+      "id": "bfcl-simple_python_138",
+      "family": "finance",
+      "split": "development",
+      "prior_exposure": "development",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion"
+      ]
+    },
+    {
+      "id": "bfcl-simple_python_266",
+      "family": "arts_history",
+      "split": "held_out",
+      "prior_exposure": "local_fixed_baseline_only",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion"
+      ]
+    },
+    {
+      "id": "bfcl-simple_python_321",
+      "family": "sports",
+      "split": "held_out",
+      "prior_exposure": "local_fixed_baseline_only",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion"
+      ]
+    },
+    {
+      "id": "bfcl-multiple_60",
+      "family": "weather",
+      "split": "development",
+      "prior_exposure": "development",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion"
+      ]
+    },
+    {
+      "id": "bfcl-multiple_94",
+      "family": "travel",
+      "split": "held_out",
+      "prior_exposure": "local_fixed_baseline_only",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion"
+      ]
+    },
+    {
+      "id": "bfcl-irrelevance_20",
+      "family": "travel",
+      "split": "held_out",
+      "prior_exposure": "local_fixed_baseline_only",
+      "scenarios": [
+        "provider_timeout"
+      ]
+    },
+    {
+      "id": "orders-extract",
+      "family": "orders",
+      "split": "development",
+      "prior_exposure": "development",
+      "scenarios": [
+        "malformed_json",
+        "schema_violation",
+        "provider_timeout",
+        "provider_outage"
+      ]
+    },
+    {
+      "id": "orders-abstain",
+      "family": "orders",
+      "split": "development",
+      "prior_exposure": "development",
+      "scenarios": [
+        "unexpected_tool_call",
+        "model_rate_limit",
+        "provider_outage"
+      ]
+    },
+    {
+      "id": "orders-read-write",
+      "family": "orders",
+      "split": "development",
+      "prior_exposure": "development",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion"
+      ]
+    },
+    {
+      "id": "inventory-update-b",
+      "family": "inventory",
+      "split": "development",
+      "prior_exposure": "development",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion",
+        "incorrect_tool_selection",
+        "tool_execution_failure"
+      ]
+    },
+    {
+      "id": "inventory-extract",
+      "family": "inventory",
+      "split": "development",
+      "prior_exposure": "development",
+      "scenarios": [
+        "malformed_json",
+        "schema_violation",
+        "provider_timeout",
+        "provider_outage"
+      ]
+    },
+    {
+      "id": "appointments-update-b",
+      "family": "appointments",
+      "split": "development",
+      "prior_exposure": "development",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion",
+        "incorrect_tool_selection",
+        "tool_execution_failure"
+      ]
+    },
+    {
+      "id": "appointments-extract",
+      "family": "appointments",
+      "split": "development",
+      "prior_exposure": "development",
+      "scenarios": [
+        "malformed_json",
+        "schema_violation",
+        "provider_timeout",
+        "provider_outage"
+      ]
+    },
+    {
+      "id": "support-update-a",
+      "family": "support",
+      "split": "held_out",
+      "prior_exposure": "local_fixed_baseline_only",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion",
+        "incorrect_tool_selection",
+        "tool_execution_failure"
+      ]
+    },
+    {
+      "id": "support-read",
+      "family": "support",
+      "split": "held_out",
+      "prior_exposure": "local_fixed_baseline_only",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion"
+      ]
+    },
+    {
+      "id": "support-abstain",
+      "family": "support",
+      "split": "held_out",
+      "prior_exposure": "local_fixed_baseline_only",
+      "scenarios": [
+        "unexpected_tool_call",
+        "model_rate_limit",
+        "provider_outage"
+      ]
+    },
+    {
+      "id": "shipments-update-b",
+      "family": "shipments",
+      "split": "held_out",
+      "prior_exposure": "local_fixed_baseline_only",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion",
+        "incorrect_tool_selection",
+        "tool_execution_failure"
+      ]
+    },
+    {
+      "id": "shipments-read",
+      "family": "shipments",
+      "split": "held_out",
+      "prior_exposure": "local_fixed_baseline_only",
+      "scenarios": [
+        "unknown_tool",
+        "invalid_tool_arguments",
+        "budget_exhaustion"
+      ]
+    },
+    {
+      "id": "shipments-abstain",
+      "family": "shipments",
+      "split": "held_out",
+      "prior_exposure": "local_fixed_baseline_only",
+      "scenarios": [
+        "unexpected_tool_call",
+        "model_rate_limit",
+        "provider_outage"
+      ]
+    }
+  ],
+  "prior_cloud_or_routed_held_out": [
+    "bfcl-irrelevance_226",
+    "bfcl-multiple_22",
+    "bfcl-simple_python_382",
+    "shipments-extract",
+    "shipments-update-a",
+    "support-extract",
+    "support-read-write",
+    "support-update-b"
+  ],
+  "plan": [
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "always-local",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "always-gpt-oss-20b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "always-gpt-oss-120b",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "always-qwen",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "same-model-retry",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "clean"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "policy": "same-model-retry",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "policy": "fixed-order-fallback",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "policy": "failure-aware-adaptive",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "same-model-retry",
+      "scenario": "malformed_json"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "malformed_json"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "malformed_json"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "same-model-retry",
+      "scenario": "schema_violation"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "schema_violation"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "schema_violation"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "same-model-retry",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "same-model-retry",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "orders-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "same-model-retry",
+      "scenario": "unexpected_tool_call"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "unexpected_tool_call"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unexpected_tool_call"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "same-model-retry",
+      "scenario": "model_rate_limit"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "model_rate_limit"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "model_rate_limit"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "same-model-retry",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "orders-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "orders-read-write",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "same-model-retry",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "same-model-retry",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "inventory-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "same-model-retry",
+      "scenario": "malformed_json"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "malformed_json"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "malformed_json"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "same-model-retry",
+      "scenario": "schema_violation"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "schema_violation"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "schema_violation"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "same-model-retry",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "same-model-retry",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "inventory-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "appointments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "same-model-retry",
+      "scenario": "malformed_json"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "malformed_json"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "malformed_json"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "same-model-retry",
+      "scenario": "schema_violation"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "schema_violation"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "schema_violation"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "same-model-retry",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "provider_timeout"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "same-model-retry",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "fixed-order-fallback",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "appointments-extract",
+      "policy": "failure-aware-adaptive",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "same-model-retry",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "fixed-order-fallback",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "failure-aware-adaptive",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "same-model-retry",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "fixed-order-fallback",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "support-update-a",
+      "policy": "failure-aware-adaptive",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "support-read",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "same-model-retry",
+      "scenario": "unexpected_tool_call"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "unexpected_tool_call"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unexpected_tool_call"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "same-model-retry",
+      "scenario": "model_rate_limit"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "model_rate_limit"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "model_rate_limit"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "same-model-retry",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "support-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "incorrect_tool_selection"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "same-model-retry",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "fixed-order-fallback",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "shipments-update-b",
+      "policy": "failure-aware-adaptive",
+      "scenario": "tool_execution_failure"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "same-model-retry",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "fixed-order-fallback",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unknown_tool"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "same-model-retry",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "fixed-order-fallback",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "failure-aware-adaptive",
+      "scenario": "invalid_tool_arguments"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "same-model-retry",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "fixed-order-fallback",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "shipments-read",
+      "policy": "failure-aware-adaptive",
+      "scenario": "budget_exhaustion"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "same-model-retry",
+      "scenario": "unexpected_tool_call"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "unexpected_tool_call"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "unexpected_tool_call"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "same-model-retry",
+      "scenario": "model_rate_limit"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "model_rate_limit"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "model_rate_limit"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "same-model-retry",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "fixed-order-fallback",
+      "scenario": "provider_outage"
+    },
+    {
+      "case_id": "shipments-abstain",
+      "policy": "failure-aware-adaptive",
+      "scenario": "provider_outage"
+    }
+  ]
+}

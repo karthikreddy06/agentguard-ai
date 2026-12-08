@@ -1,0 +1,77 @@
+AgentGuard AI · Proposed first commit
+Suggested subject: Add benchmarked model routing and bounded recovery
+Branch: main (unborn)
+Remote: https://github.com/karthikreddy06/agentguard-ai.git
+The list includes the approved Phase 1 and 2 work, Phase 3 source, tests, licensed derived benchmark data, and sanitized measurement artifacts.
+The index is empty. Credentials, local configuration, virtual environments, and generated SQLite files are excluded.
+
+Proposed paths
+
+.env.example
+.gitignore
+README.md
+feasibility/FINAL_FEASIBILITY_REPORT.md
+feasibility/cloud-replication.jsonl
+feasibility/cloud-results.jsonl
+feasibility/local-results.jsonl
+feasibility/probe.py
+pyproject.toml
+reports/PHASE_2_REPORT.md
+reports/PHASE_3_REPORT.md
+reports/phase2-heldout-cloud.json
+reports/phase2-injected-429.json
+reports/phase2-local-full.json
+reports/phase2-pilot.json
+reports/phase3-baseline-final.json
+reports/phase3-baseline.json
+reports/phase3-checkpoint.txt
+reports/phase3-development-policy.json
+reports/phase3-development.json
+reports/phase3-heldout.json
+reports/phase3-policy-freeze.json
+reports/phase3-routing-features.jsonl
+src/agentguard/__init__.py
+src/agentguard/api.py
+src/agentguard/benchmarks/__init__.py
+src/agentguard/benchmarks/api.py
+src/agentguard/benchmarks/baseline.py
+src/agentguard/benchmarks/data/BFCL-ATTRIBUTION.txt
+src/agentguard/benchmarks/data/BFCL-LICENSE.txt
+src/agentguard/benchmarks/data/cases.jsonl
+src/agentguard/benchmarks/data/manifest.json
+src/agentguard/benchmarks/data/references.jsonl
+src/agentguard/benchmarks/dataset.py
+src/agentguard/benchmarks/jobs.py
+src/agentguard/benchmarks/routing_pilot.py
+src/agentguard/benchmarks/scoring.py
+src/agentguard/cli.py
+src/agentguard/config.py
+src/agentguard/domain.py
+src/agentguard/engine.py
+src/agentguard/evaluation/__init__.py
+src/agentguard/evaluation/failures.py
+src/agentguard/evaluation/faults.py
+src/agentguard/evaluation/runtime.py
+src/agentguard/evaluation/simulator.py
+src/agentguard/evaluation/validators.py
+src/agentguard/providers/__init__.py
+src/agentguard/providers/base.py
+src/agentguard/providers/groq.py
+src/agentguard/providers/ollama.py
+src/agentguard/registry.py
+src/agentguard/routing/__init__.py
+src/agentguard/routing/api.py
+src/agentguard/routing/contracts.py
+src/agentguard/routing/development_profile.json
+src/agentguard/routing/executor.py
+src/agentguard/routing/policies.py
+src/agentguard/storage.py
+test_providers.py
+tests/conftest.py
+tests/test_benchmark_api.py
+tests/test_core.py
+tests/test_evaluation.py
+tests/test_live.py
+tests/test_routing.py
+tools/build_routing_features.py
+tools/prepare_benchmark.py

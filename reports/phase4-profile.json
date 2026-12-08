@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-08T08:01:10.223624+00:00",
+  "transport": "in-process ASGI, no provider calls",
+  "process_peak_rss_kib": 59640,
+  "sqlite_bytes": 2121728,
+  "sqlite_quick_check": "ok",
+  "sqlite_trace_page_plan": [
+    "SCAN execution_traces USING INDEX traces_started_at"
+  ],
+  "table_rows": {
+    "execution_traces": 188,
+    "routing_history": 39,
+    "research_cases": 367,
+    "research_runs": 2
+  },
+  "latency_ms": {
+    "/v1/analytics/overview": {
+      "n": 30,
+      "median_ms": 3.537083500305016,
+      "p95_ms": 5.359597000278882,
+      "p95_small_sample": false
+    },
+    "/v1/analytics/traces?limit=20": {
+      "n": 30,
+      "median_ms": 1.8460924993632943,
+      "p95_ms": 2.292762999786646,
+      "p95_small_sample": false
+    },
+    "/v1/analytics/policies": {
+      "n": 30,
+      "median_ms": 2.451996000672807,
+      "p95_ms": 2.9043020003882702,
+      "p95_small_sample": false
+    },
+    "/v1/analytics/benchmarks": {
+      "n": 30,
+      "median_ms": 3.157894499054237,
+      "p95_ms": 3.8484270007757004,
+      "p95_small_sample": false
+    },
+    "/v1/analytics/experiments?limit=10": {
+      "n": 30,
+      "median_ms": 1.7215989992109826,
+      "p95_ms": 2.1342300005926518,
+      "p95_small_sample": false
+    }
+  }
+}

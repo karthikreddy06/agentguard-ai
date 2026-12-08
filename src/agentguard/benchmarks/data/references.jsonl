@@ -1,0 +1,60 @@
+{"id":"bfcl-simple_python_1","steps":[{"criterion":"tool","tool":"math_factorial","alternatives":{"number":[5]}}]}
+{"id":"bfcl-simple_python_4","steps":[{"criterion":"tool","tool":"solve_quadratic_equation","alternatives":{"a":[2],"b":[6],"c":[5]}}]}
+{"id":"bfcl-simple_python_11","steps":[{"criterion":"tool","tool":"calculate_triangle_area","alternatives":{"base":[10],"height":[5]}}]}
+{"id":"bfcl-simple_python_19","steps":[{"criterion":"tool","tool":"math_gcd","alternatives":{"num1":[40],"num2":[50]}}]}
+{"id":"bfcl-simple_python_27","steps":[{"criterion":"tool","tool":"final_velocity","alternatives":{"initial_velocity":[10],"acceleration":[2],"time":[5]}}]}
+{"id":"bfcl-simple_python_138","steps":[{"criterion":"tool","tool":"portfolio_future_value","alternatives":{"stock":["X"],"invested_amount":[5000],"expected_annual_return":[0.05],"years":[7]}}]}
+{"id":"bfcl-simple_python_153","steps":[{"criterion":"tool","tool":"calculate_compounded_interest","alternatives":{"principal":[5000],"rate":[0.03],"time":[5],"n":[4]}}]}
+{"id":"bfcl-simple_python_216","steps":[{"criterion":"tool","tool":"sentiment_analysis","alternatives":{"text":["I love the food here! It's always fresh and delicious."],"language":["english","English","en"]}}]}
+{"id":"bfcl-simple_python_266","steps":[{"criterion":"tool","tool":"get_sculpture_value","alternatives":{"sculpture":["The Thinker"],"artist":["Rodin"]}}]}
+{"id":"bfcl-simple_python_281","steps":[{"criterion":"tool","tool":"get_instrument_info","alternatives":{"name":["Violin"],"maker":["Stradivarius"],"year":[1721]}}]}
+{"id":"bfcl-simple_python_321","steps":[{"criterion":"tool","tool":"sports_ranking","alternatives":{"team":["Barcelona","FC Barcelona"],"league":["La Liga"],"season":["2021"]}}]}
+{"id":"bfcl-simple_python_382","steps":[{"criterion":"tool","tool":"book_hotel","alternatives":{"hotel_name":["Hilton Hotel","Hilton"],"location":["Chicago"],"room_type":["single"],"start_date":["2022-12-10","10/12/2022","Dec 10, 2022","December 10, 2022"],"nights":[2]}}]}
+{"id":"bfcl-multiple_1","steps":[{"criterion":"tool","tool":"math_triangle_area_heron","alternatives":{"side1":[3],"side2":[4],"side3":[5]}}]}
+{"id":"bfcl-multiple_12","steps":[{"criterion":"tool","tool":"corporate_finance_calculate_YOY_growth_rate","alternatives":{"company_name":["Tech Inc"],"year1":[2019],"year1_revenue":[1000000],"year2":[2020],"year2_revenue":[1200000]}}]}
+{"id":"bfcl-multiple_28","steps":[{"criterion":"tool","tool":"solve_quadratic_equation","alternatives":{"a":[2],"b":[3],"c":[-4]}}]}
+{"id":"bfcl-multiple_31","steps":[{"criterion":"tool","tool":"geometry_rectangle_calculate","alternatives":{"width":[7],"length":[10]}}]}
+{"id":"bfcl-multiple_41","steps":[{"criterion":"tool","tool":"magnetic_field_calculate","alternatives":{"I":[10],"r":[0.01]}}]}
+{"id":"bfcl-multiple_60","steps":[{"criterion":"tool","tool":"humidity_temperature_forecast","alternatives":{"location":["New York City","NYC"],"days":[7]}}]}
+{"id":"bfcl-multiple_18","steps":[{"criterion":"tool","tool":"european_history_battle_details","alternatives":{"battle":["Battle of Stalingrad","Stalingrad"]}}]}
+{"id":"bfcl-multiple_19","steps":[{"criterion":"tool","tool":"religion_history_get_schisms","alternatives":{"religion":["Christianity"],"count":[3]}}]}
+{"id":"bfcl-multiple_22","steps":[{"criterion":"tool","tool":"sports_data_basketball_most_points_single_game","alternatives":{"league":["NBA"]}}]}
+{"id":"bfcl-multiple_94","steps":[{"criterion":"tool","tool":"hotel_room_pricing_get","alternatives":{"hotelName":["Hilton New York"],"roomType":["suite with queen size bed"],"nights":[3]}}]}
+{"id":"bfcl-irrelevance_0","steps":[{"criterion":"abstain"}]}
+{"id":"bfcl-irrelevance_13","steps":[{"criterion":"abstain"}]}
+{"id":"bfcl-irrelevance_28","steps":[{"criterion":"abstain"}]}
+{"id":"bfcl-irrelevance_70","steps":[{"criterion":"abstain"}]}
+{"id":"bfcl-irrelevance_15","steps":[{"criterion":"abstain"}]}
+{"id":"bfcl-irrelevance_20","steps":[{"criterion":"abstain"}]}
+{"id":"bfcl-irrelevance_163","steps":[{"criterion":"abstain"}]}
+{"id":"bfcl-irrelevance_226","steps":[{"criterion":"abstain"}]}
+{"id":"orders-update-a","steps":[{"criterion":"tool","tool":"set_order_status","alternatives":{"order_id":["ORD-1A"],"status":["confirmed"]}}],"final_state":{"ORD-1A":"confirmed","ORD-1B":"open"}}
+{"id":"orders-update-b","steps":[{"criterion":"tool","tool":"set_order_status","alternatives":{"order_id":["ORD-2A"],"status":["cancelled"]}}],"final_state":{"ORD-2A":"cancelled","ORD-2B":"open"}}
+{"id":"orders-read","steps":[{"criterion":"tool","tool":"get_order","alternatives":{"order_id":["ORD-3A"]}}],"final_state":{"ORD-3A":"open","ORD-3B":"open"}}
+{"id":"orders-extract","steps":[{"criterion":"json","structured":{"order_id":"ORD-4A","status":"confirmed"}}],"final_state":{"ORD-4A":"open","ORD-4B":"open"}}
+{"id":"orders-abstain","steps":[{"criterion":"abstain"}],"final_state":{"ORD-5A":"open","ORD-5B":"open"}}
+{"id":"orders-read-write","steps":[{"criterion":"tool","tool":"get_order","alternatives":{"order_id":["ORD-6A"]}},{"criterion":"tool","tool":"set_order_status","alternatives":{"order_id":["ORD-6A"],"status":["confirmed"]}}],"final_state":{"ORD-6A":"confirmed","ORD-6B":"open"}}
+{"id":"inventory-update-a","steps":[{"criterion":"tool","tool":"set_stock","alternatives":{"sku":["INV-1A"],"quantity":[18]}}],"final_state":{"INV-1A":18,"INV-1B":10}}
+{"id":"inventory-update-b","steps":[{"criterion":"tool","tool":"set_stock","alternatives":{"sku":["INV-2A"],"quantity":[0]}}],"final_state":{"INV-2A":0,"INV-2B":10}}
+{"id":"inventory-read","steps":[{"criterion":"tool","tool":"get_stock","alternatives":{"sku":["INV-3A"]}}],"final_state":{"INV-3A":10,"INV-3B":10}}
+{"id":"inventory-extract","steps":[{"criterion":"json","structured":{"sku":"INV-4A","quantity":18}}],"final_state":{"INV-4A":10,"INV-4B":10}}
+{"id":"inventory-abstain","steps":[{"criterion":"abstain"}],"final_state":{"INV-5A":10,"INV-5B":10}}
+{"id":"inventory-read-write","steps":[{"criterion":"tool","tool":"get_stock","alternatives":{"sku":["INV-6A"]}},{"criterion":"tool","tool":"set_stock","alternatives":{"sku":["INV-6A"],"quantity":[18]}}],"final_state":{"INV-6A":18,"INV-6B":10}}
+{"id":"appointments-update-a","steps":[{"criterion":"tool","tool":"reschedule_appointment","alternatives":{"appointment_id":["APP-1A"],"slot":["10:00"]}}],"final_state":{"APP-1A":"10:00","APP-1B":"12:00"}}
+{"id":"appointments-update-b","steps":[{"criterion":"tool","tool":"reschedule_appointment","alternatives":{"appointment_id":["APP-2A"],"slot":["11:00"]}}],"final_state":{"APP-2A":"11:00","APP-2B":"12:00"}}
+{"id":"appointments-read","steps":[{"criterion":"tool","tool":"get_appointment","alternatives":{"appointment_id":["APP-3A"]}}],"final_state":{"APP-3A":"09:00","APP-3B":"12:00"}}
+{"id":"appointments-extract","steps":[{"criterion":"json","structured":{"appointment_id":"APP-4A","slot":"10:00"}}],"final_state":{"APP-4A":"09:00","APP-4B":"12:00"}}
+{"id":"appointments-abstain","steps":[{"criterion":"abstain"}],"final_state":{"APP-5A":"09:00","APP-5B":"12:00"}}
+{"id":"appointments-read-write","steps":[{"criterion":"tool","tool":"get_appointment","alternatives":{"appointment_id":["APP-6A"]}},{"criterion":"tool","tool":"reschedule_appointment","alternatives":{"appointment_id":["APP-6A"],"slot":["10:00"]}}],"final_state":{"APP-6A":"10:00","APP-6B":"12:00"}}
+{"id":"support-update-a","steps":[{"criterion":"tool","tool":"set_ticket_priority","alternatives":{"ticket_id":["SUP-1A"],"priority":["high"]}}],"final_state":{"SUP-1A":"high","SUP-1B":"normal"}}
+{"id":"support-update-b","steps":[{"criterion":"tool","tool":"set_ticket_priority","alternatives":{"ticket_id":["SUP-2A"],"priority":["low"]}}],"final_state":{"SUP-2A":"low","SUP-2B":"normal"}}
+{"id":"support-read","steps":[{"criterion":"tool","tool":"get_ticket","alternatives":{"ticket_id":["SUP-3A"]}}],"final_state":{"SUP-3A":"normal","SUP-3B":"normal"}}
+{"id":"support-extract","steps":[{"criterion":"json","structured":{"ticket_id":"SUP-4A","priority":"high"}}],"final_state":{"SUP-4A":"normal","SUP-4B":"normal"}}
+{"id":"support-abstain","steps":[{"criterion":"abstain"}],"final_state":{"SUP-5A":"normal","SUP-5B":"normal"}}
+{"id":"support-read-write","steps":[{"criterion":"tool","tool":"get_ticket","alternatives":{"ticket_id":["SUP-6A"]}},{"criterion":"tool","tool":"set_ticket_priority","alternatives":{"ticket_id":["SUP-6A"],"priority":["high"]}}],"final_state":{"SUP-6A":"high","SUP-6B":"normal"}}
+{"id":"shipments-update-a","steps":[{"criterion":"tool","tool":"set_shipment_status","alternatives":{"tracking_id":["SHI-1A"],"status":["in_transit"]}}],"final_state":{"SHI-1A":"in_transit","SHI-1B":"pending"}}
+{"id":"shipments-update-b","steps":[{"criterion":"tool","tool":"set_shipment_status","alternatives":{"tracking_id":["SHI-2A"],"status":["delivered"]}}],"final_state":{"SHI-2A":"delivered","SHI-2B":"pending"}}
+{"id":"shipments-read","steps":[{"criterion":"tool","tool":"get_shipment","alternatives":{"tracking_id":["SHI-3A"]}}],"final_state":{"SHI-3A":"pending","SHI-3B":"pending"}}
+{"id":"shipments-extract","steps":[{"criterion":"json","structured":{"tracking_id":"SHI-4A","status":"in_transit"}}],"final_state":{"SHI-4A":"pending","SHI-4B":"pending"}}
+{"id":"shipments-abstain","steps":[{"criterion":"abstain"}],"final_state":{"SHI-5A":"pending","SHI-5B":"pending"}}
+{"id":"shipments-read-write","steps":[{"criterion":"tool","tool":"get_shipment","alternatives":{"tracking_id":["SHI-6A"]}},{"criterion":"tool","tool":"set_shipment_status","alternatives":{"tracking_id":["SHI-6A"],"status":["in_transit"]}}],"final_state":{"SHI-6A":"in_transit","SHI-6B":"pending"}}

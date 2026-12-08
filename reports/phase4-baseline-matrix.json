@@ -1,0 +1,548 @@
+{
+  "all": {
+    "benchmark": "agentguard-foundation-v1",
+    "split": null,
+    "models": {
+      "openai/gpt-oss-20b": {
+        "planned": 60,
+        "recorded": 27,
+        "pending": 33,
+        "passed": 24,
+        "evaluated": 27,
+        "task_success_rate": 0.8888888888888888,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 18,
+            "eligible": 18,
+            "rate": 1.0
+          },
+          "arguments": {
+            "correct": 17,
+            "eligible": 18,
+            "rate": 0.9444444444444444
+          },
+          "schema_compliance": {
+            "correct": 3,
+            "eligible": 3,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 4,
+            "eligible": 6,
+            "rate": 0.6666666666666666
+          },
+          "final_state": {
+            "correct": 11,
+            "eligible": 11,
+            "rate": 1.0
+          }
+        },
+        "median_end_to_end_ms": 498.781,
+        "provider_attempts": 29,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": 5839,
+        "reported_output_tokens": 1455,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": "0.00151643"
+      },
+      "openai/gpt-oss-120b": {
+        "planned": 60,
+        "recorded": 27,
+        "pending": 33,
+        "passed": 25,
+        "evaluated": 27,
+        "task_success_rate": 0.9259259259259259,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 17,
+            "eligible": 18,
+            "rate": 0.9444444444444444
+          },
+          "arguments": {
+            "correct": 17,
+            "eligible": 18,
+            "rate": 0.9444444444444444
+          },
+          "schema_compliance": {
+            "correct": 3,
+            "eligible": 3,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 5,
+            "eligible": 6,
+            "rate": 0.8333333333333334
+          },
+          "final_state": {
+            "correct": 11,
+            "eligible": 11,
+            "rate": 1.0
+          }
+        },
+        "median_end_to_end_ms": 564.362,
+        "provider_attempts": 29,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": 5839,
+        "reported_output_tokens": 1754,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": "0.00317221"
+      },
+      "qwen/qwen3.8-27b": {
+        "planned": 60,
+        "recorded": 26,
+        "pending": 34,
+        "passed": 16,
+        "evaluated": 26,
+        "task_success_rate": 0.6153846153846154,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 9,
+            "eligible": 17,
+            "rate": 0.5294117647058824
+          },
+          "arguments": {
+            "correct": 9,
+            "eligible": 17,
+            "rate": 0.5294117647058824
+          },
+          "schema_compliance": {
+            "correct": 2,
+            "eligible": 3,
+            "rate": 0.6666666666666666
+          },
+          "abstention": {
+            "correct": 5,
+            "eligible": 6,
+            "rate": 0.8333333333333334
+          },
+          "final_state": {
+            "correct": 8,
+            "eligible": 11,
+            "rate": 0.7272727272727273
+          }
+        },
+        "median_end_to_end_ms": 301.41700000000003,
+        "provider_attempts": 27,
+        "attempts_missing_usage": 10,
+        "reported_input_tokens": 6638,
+        "reported_output_tokens": 788,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": "0.0084624"
+      },
+      "llama3.2:1b": {
+        "planned": 60,
+        "recorded": 60,
+        "pending": 0,
+        "passed": 25,
+        "evaluated": 60,
+        "task_success_rate": 0.4166666666666667,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 20,
+            "eligible": 42,
+            "rate": 0.47619047619047616
+          },
+          "arguments": {
+            "correct": 20,
+            "eligible": 42,
+            "rate": 0.47619047619047616
+          },
+          "schema_compliance": {
+            "correct": 5,
+            "eligible": 5,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 0,
+            "eligible": 13,
+            "rate": 0.0
+          },
+          "final_state": {
+            "correct": 22,
+            "eligible": 30,
+            "rate": 0.7333333333333333
+          }
+        },
+        "median_end_to_end_ms": 4032.8410000000003,
+        "provider_attempts": 62,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": 13880,
+        "reported_output_tokens": 2589,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": null
+      }
+    }
+  },
+  "development": {
+    "benchmark": "agentguard-foundation-v1",
+    "split": "development",
+    "models": {
+      "openai/gpt-oss-20b": {
+        "planned": 36,
+        "recorded": 21,
+        "pending": 15,
+        "passed": 19,
+        "evaluated": 21,
+        "task_success_rate": 0.9047619047619048,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 14,
+            "eligible": 14,
+            "rate": 1.0
+          },
+          "arguments": {
+            "correct": 13,
+            "eligible": 14,
+            "rate": 0.9285714285714286
+          },
+          "schema_compliance": {
+            "correct": 2,
+            "eligible": 2,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 4,
+            "eligible": 5,
+            "rate": 0.8
+          },
+          "final_state": {
+            "correct": 8,
+            "eligible": 8,
+            "rate": 1.0
+          }
+        },
+        "median_end_to_end_ms": 479.084,
+        "provider_attempts": 22,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": 4442,
+        "reported_output_tokens": 1131,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": "0.00116230"
+      },
+      "openai/gpt-oss-120b": {
+        "planned": 36,
+        "recorded": 21,
+        "pending": 15,
+        "passed": 20,
+        "evaluated": 21,
+        "task_success_rate": 0.9523809523809523,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 13,
+            "eligible": 14,
+            "rate": 0.9285714285714286
+          },
+          "arguments": {
+            "correct": 13,
+            "eligible": 14,
+            "rate": 0.9285714285714286
+          },
+          "schema_compliance": {
+            "correct": 2,
+            "eligible": 2,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 5,
+            "eligible": 5,
+            "rate": 1.0
+          },
+          "final_state": {
+            "correct": 8,
+            "eligible": 8,
+            "rate": 1.0
+          }
+        },
+        "median_end_to_end_ms": 564.362,
+        "provider_attempts": 22,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": 4442,
+        "reported_output_tokens": 1367,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": "0.00243643"
+      },
+      "qwen/qwen3.8-27b": {
+        "planned": 36,
+        "recorded": 20,
+        "pending": 16,
+        "passed": 13,
+        "evaluated": 20,
+        "task_success_rate": 0.65,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 7,
+            "eligible": 13,
+            "rate": 0.5384615384615384
+          },
+          "arguments": {
+            "correct": 7,
+            "eligible": 13,
+            "rate": 0.5384615384615384
+          },
+          "schema_compliance": {
+            "correct": 1,
+            "eligible": 2,
+            "rate": 0.5
+          },
+          "abstention": {
+            "correct": 5,
+            "eligible": 5,
+            "rate": 1.0
+          },
+          "final_state": {
+            "correct": 6,
+            "eligible": 8,
+            "rate": 0.75
+          }
+        },
+        "median_end_to_end_ms": 301.41700000000003,
+        "provider_attempts": 20,
+        "attempts_missing_usage": 7,
+        "reported_input_tokens": 5172,
+        "reported_output_tokens": 654,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": "0.0067536"
+      },
+      "llama3.2:1b": {
+        "planned": 36,
+        "recorded": 36,
+        "pending": 0,
+        "passed": 14,
+        "evaluated": 36,
+        "task_success_rate": 0.3888888888888889,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 11,
+            "eligible": 26,
+            "rate": 0.4230769230769231
+          },
+          "arguments": {
+            "correct": 11,
+            "eligible": 26,
+            "rate": 0.4230769230769231
+          },
+          "schema_compliance": {
+            "correct": 3,
+            "eligible": 3,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 0,
+            "eligible": 7,
+            "rate": 0.0
+          },
+          "final_state": {
+            "correct": 12,
+            "eligible": 18,
+            "rate": 0.6666666666666666
+          }
+        },
+        "median_end_to_end_ms": 4019.1205,
+        "provider_attempts": 37,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": 8287,
+        "reported_output_tokens": 1551,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": null
+      }
+    }
+  },
+  "held_out": {
+    "benchmark": "agentguard-foundation-v1",
+    "split": "held_out",
+    "models": {
+      "openai/gpt-oss-20b": {
+        "planned": 24,
+        "recorded": 6,
+        "pending": 18,
+        "passed": 5,
+        "evaluated": 6,
+        "task_success_rate": 0.8333333333333334,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 4,
+            "eligible": 4,
+            "rate": 1.0
+          },
+          "arguments": {
+            "correct": 4,
+            "eligible": 4,
+            "rate": 1.0
+          },
+          "schema_compliance": {
+            "correct": 1,
+            "eligible": 1,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 0,
+            "eligible": 1,
+            "rate": 0.0
+          },
+          "final_state": {
+            "correct": 3,
+            "eligible": 3,
+            "rate": 1.0
+          }
+        },
+        "median_end_to_end_ms": 503.504,
+        "provider_attempts": 7,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": 1397,
+        "reported_output_tokens": 324,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": "0.00035413"
+      },
+      "openai/gpt-oss-120b": {
+        "planned": 24,
+        "recorded": 6,
+        "pending": 18,
+        "passed": 5,
+        "evaluated": 6,
+        "task_success_rate": 0.8333333333333334,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 4,
+            "eligible": 4,
+            "rate": 1.0
+          },
+          "arguments": {
+            "correct": 4,
+            "eligible": 4,
+            "rate": 1.0
+          },
+          "schema_compliance": {
+            "correct": 1,
+            "eligible": 1,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 0,
+            "eligible": 1,
+            "rate": 0.0
+          },
+          "final_state": {
+            "correct": 3,
+            "eligible": 3,
+            "rate": 1.0
+          }
+        },
+        "median_end_to_end_ms": 536.5125,
+        "provider_attempts": 7,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": 1397,
+        "reported_output_tokens": 387,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": "0.00073578"
+      },
+      "qwen/qwen3.8-27b": {
+        "planned": 24,
+        "recorded": 6,
+        "pending": 18,
+        "passed": 3,
+        "evaluated": 6,
+        "task_success_rate": 0.5,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 2,
+            "eligible": 4,
+            "rate": 0.5
+          },
+          "arguments": {
+            "correct": 2,
+            "eligible": 4,
+            "rate": 0.5
+          },
+          "schema_compliance": {
+            "correct": 1,
+            "eligible": 1,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 0,
+            "eligible": 1,
+            "rate": 0.0
+          },
+          "final_state": {
+            "correct": 2,
+            "eligible": 3,
+            "rate": 0.6666666666666666
+          }
+        },
+        "median_end_to_end_ms": 351.711,
+        "provider_attempts": 7,
+        "attempts_missing_usage": 3,
+        "reported_input_tokens": 1466,
+        "reported_output_tokens": 134,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": "0.0017088"
+      },
+      "llama3.2:1b": {
+        "planned": 24,
+        "recorded": 24,
+        "pending": 0,
+        "passed": 11,
+        "evaluated": 24,
+        "task_success_rate": 0.4583333333333333,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 9,
+            "eligible": 16,
+            "rate": 0.5625
+          },
+          "arguments": {
+            "correct": 9,
+            "eligible": 16,
+            "rate": 0.5625
+          },
+          "schema_compliance": {
+            "correct": 2,
+            "eligible": 2,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 0,
+            "eligible": 6,
+            "rate": 0.0
+          },
+          "final_state": {
+            "correct": 10,
+            "eligible": 12,
+            "rate": 0.8333333333333334
+          }
+        },
+        "median_end_to_end_ms": 4168.627,
+        "provider_attempts": 25,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": 5593,
+        "reported_output_tokens": 1038,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": null
+      }
+    }
+  }
+}

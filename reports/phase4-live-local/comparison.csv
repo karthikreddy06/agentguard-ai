@@ -1,0 +1,9 @@
+cohort,policy,n,passed,families,detected,detection_eligible,recoveries_attempted,recoveries_valid,side_effects,logical_attempts,attempts_per_success,input_tokens_reported,output_tokens_reported,missing_usage,known_estimated_usd,known_estimated_usd_per_success,actual_spend_inr,latency_median_ms,latency_p95_ms,decision_median_ms,decision_p95_ms
+development/clean,always-local,3,2,3,0,0,0,0,0,3,1.5,331,54,0,,,0,1657.076,7141.821,0.8755,1.092
+development/fault,failure-aware-adaptive,3,2,3,3,3,3,2,0,6,3.0,331,54,0,,,0,1447.185,1712.657,1.006,1.187
+development/fault,fixed-order-fallback,3,2,3,3,3,3,2,0,6,3.0,331,54,0,,,0,1464.077,1762.382,0.825,1.185
+development/fault,same-model-retry,3,0,3,3,3,0,0,0,3,,,,0,,,0,2.036,2.165,0.899,1.238
+held_out/clean,always-local,2,0,2,0,0,0,0,0,2,,468,44,0,,,0,3223.879,3305.079,1.065,2.909
+held_out/fault,failure-aware-adaptive,2,0,2,2,2,2,0,0,4,,468,44,0,,,0,1615.3475,1661.207,1.064,1.244
+held_out/fault,fixed-order-fallback,2,0,2,2,2,2,0,0,4,,468,44,0,,,0,1666.3915000000002,1684.566,0.8195,0.943
+held_out/fault,same-model-retry,2,0,2,2,2,0,0,0,2,,,,0,,,0,1.8170000000000002,1.832,0.8445,0.925

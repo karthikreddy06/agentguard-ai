@@ -1,0 +1,254 @@
+{
+  "bfcl_cases": {
+    "bfcl-irrelevance_0": {
+      "category": "irrelevance",
+      "input_line_sha256": "56d67d9cd2f6ae7487c581e963e4e3d3092597528d0ac53cbc3e413dfcfa209a",
+      "source_id": "irrelevance_0"
+    },
+    "bfcl-irrelevance_13": {
+      "category": "irrelevance",
+      "input_line_sha256": "1b7b2a623b5c34fc87f98580fd9a5e9a40728ea39aadf15f9c9c212de55cd062",
+      "source_id": "irrelevance_13"
+    },
+    "bfcl-irrelevance_15": {
+      "category": "irrelevance",
+      "input_line_sha256": "2239475d6fb35c636d36d4473d36e02509a80640bff8fc052ac493041c2668eb",
+      "source_id": "irrelevance_15"
+    },
+    "bfcl-irrelevance_163": {
+      "category": "irrelevance",
+      "input_line_sha256": "c17c5e6dd5810fa6da90a11679b90b2c87a132671753032b496dd0a22dcbddd5",
+      "source_id": "irrelevance_163"
+    },
+    "bfcl-irrelevance_20": {
+      "category": "irrelevance",
+      "input_line_sha256": "e5e05a458682bd7d628e5d275e0dc89c3a56b1692e0540f1469a250cd6feb5ee",
+      "source_id": "irrelevance_20"
+    },
+    "bfcl-irrelevance_226": {
+      "category": "irrelevance",
+      "input_line_sha256": "aa763632fb9e7105bd4ccc98d329c1531cedb2695602f00aba7612a2f4115c7d",
+      "source_id": "irrelevance_226"
+    },
+    "bfcl-irrelevance_28": {
+      "category": "irrelevance",
+      "input_line_sha256": "2e3413ac9113a6083cdbbeccfc1e46cc3d3e0f3dadd03f1c8370dbbbcf3ec499",
+      "source_id": "irrelevance_28"
+    },
+    "bfcl-irrelevance_70": {
+      "category": "irrelevance",
+      "input_line_sha256": "e16dea1f740949d6a1ac30a07f363ece0a12438ebacbd7b764d633d3ce79a40f",
+      "source_id": "irrelevance_70"
+    },
+    "bfcl-multiple_1": {
+      "category": "multiple",
+      "input_line_sha256": "9b2f137f177ea5c8f398df536589978b12ab54fee9607a4fc387d4275ccc0109",
+      "reference_line_sha256": "32010001cac979d01ef92c8f1584a09161f8244dd07b803aa6e8c8563b3bd44a",
+      "source_id": "multiple_1"
+    },
+    "bfcl-multiple_12": {
+      "category": "multiple",
+      "input_line_sha256": "6f97784138f851bd0cf97e7c2ff8206fe0d9b2666c50a06c80c94056e2f24fc8",
+      "reference_line_sha256": "fcb1b1196c3ab9bdba23ffb56247b02f816d16be7b5e93982d3b9d1d61b45143",
+      "source_id": "multiple_12"
+    },
+    "bfcl-multiple_18": {
+      "category": "multiple",
+      "input_line_sha256": "ccaa8f17a5f8481c3a5a62f5fdf3c7c69adcd3b23275bb32e160341bab2c33f4",
+      "reference_line_sha256": "fb6af5ed68f04697cc8dcad342abea3832ce8244d92809368b8edf2689c83ccb",
+      "source_id": "multiple_18"
+    },
+    "bfcl-multiple_19": {
+      "category": "multiple",
+      "input_line_sha256": "c3879d507a6447a832ef768386c5accfbfe4b863b0e8732083a08b83ca899836",
+      "reference_line_sha256": "2b38a8af367d992f30c78670f460f72ba93c5e6e710775af296dd5b1595b5d26",
+      "source_id": "multiple_19"
+    },
+    "bfcl-multiple_22": {
+      "category": "multiple",
+      "input_line_sha256": "772889810a0e608cc48f45d6c579fba03f2a5870b311b28494ba5e12c9bb0b2e",
+      "reference_line_sha256": "7152be8d94ca3ce192e4e9e4a45432fd1fe48adcd3bf3942fb1eb8560cd2d15f",
+      "source_id": "multiple_22"
+    },
+    "bfcl-multiple_28": {
+      "category": "multiple",
+      "input_line_sha256": "6913203ca4d195f7af20e3b3049ce1c879f81d17338fa024617a080e4895d513",
+      "reference_line_sha256": "b7b02beac8845be1a35cc42613c5ce82d2aa9c195174bb140bf6225c6f31d7df",
+      "source_id": "multiple_28"
+    },
+    "bfcl-multiple_31": {
+      "category": "multiple",
+      "input_line_sha256": "4c26c56680169024166e7c092d5c733e72b538f21984757382a63472c4eb3ed5",
+      "reference_line_sha256": "d0b0aaed04db4fef15d8379034e41b762e7442cb8431b215f9743cfba139166d",
+      "source_id": "multiple_31"
+    },
+    "bfcl-multiple_41": {
+      "category": "multiple",
+      "input_line_sha256": "e1ca80395b3350a834751b47e4fa6ac8b32251ec54c2c90d143c76c8c5ed8a8b",
+      "reference_line_sha256": "078b9e5c6bf846aae22b73fa34d1c2034a95513eff1299b09e9c51917bb9bbcd",
+      "source_id": "multiple_41"
+    },
+    "bfcl-multiple_60": {
+      "category": "multiple",
+      "input_line_sha256": "61c359ffea0a98595f0d84ca184cab36b9b1e28ad1adeb8e90a4c4a3e53592a5",
+      "reference_line_sha256": "06ef62bf67c40132a9cf21976bd2d21e45fc3a6b16cb7bfcdf215471be08cde7",
+      "source_id": "multiple_60"
+    },
+    "bfcl-multiple_94": {
+      "category": "multiple",
+      "input_line_sha256": "9f0beb02aeff7ec7b17c3201ae3d99f50c34ac800c8e752abd740e5c90f9251e",
+      "reference_line_sha256": "774c5adb9b52babd54a313660ba4f90a67fb05eaa928f5cd9a35389d4c5aae8d",
+      "source_id": "multiple_94"
+    },
+    "bfcl-simple_python_1": {
+      "category": "simple_python",
+      "input_line_sha256": "439a885f3dc4d05a6d7dbf103628b3fcc345b9d043e226ac8c2599a971c4db4c",
+      "reference_line_sha256": "1faf86d70a0ef997a9b440672e685c80a7a22ebe26457628b7c8b4e920c4a20b",
+      "source_id": "simple_python_1"
+    },
+    "bfcl-simple_python_11": {
+      "category": "simple_python",
+      "input_line_sha256": "1d14a6380188e5b4b5ab0f882619bf67b6f91c920c5578de96f7d1f42412cb11",
+      "reference_line_sha256": "cfe1196623ab9c90fe3ea6fe488f0444331389c73b0ffab7258a8cbcd89f4cbf",
+      "source_id": "simple_python_11"
+    },
+    "bfcl-simple_python_138": {
+      "category": "simple_python",
+      "input_line_sha256": "45efcd07891af0b7c05af770fa46d1edc7355d99d7501607432db53275ea839d",
+      "reference_line_sha256": "27177cb0b9972d635c390e5aaee141b5a5bfc8629a6ef863685c116222c5ace7",
+      "source_id": "simple_python_138"
+    },
+    "bfcl-simple_python_153": {
+      "category": "simple_python",
+      "input_line_sha256": "cc725252afe58b9e8f1044368bf1746941cf2621b88f1386f83d1f9b9765eb42",
+      "reference_line_sha256": "11f1d7ad221251b2282b4aef7d347302c7e26e9779f51144483032950319fb5a",
+      "source_id": "simple_python_153"
+    },
+    "bfcl-simple_python_19": {
+      "category": "simple_python",
+      "input_line_sha256": "4572855796f83cc1a74f69866326c8ba01adb60bfc8ee008fd533dbf0c780239",
+      "reference_line_sha256": "cca265d86e0ff2038b67598a009d28447d1f6f6bee2129fcf512629fc2c2cc80",
+      "source_id": "simple_python_19"
+    },
+    "bfcl-simple_python_216": {
+      "category": "simple_python",
+      "input_line_sha256": "6f6d8a8948eda617d0e427eba6cc459fac45b6d7abfffd575d74b693ffeb15c4",
+      "reference_line_sha256": "b79e5a23442f8c9f4f7ad8b6a5102b7a98da3dab1ff059041f87386d69a5bb13",
+      "source_id": "simple_python_216"
+    },
+    "bfcl-simple_python_266": {
+      "category": "simple_python",
+      "input_line_sha256": "dfcf4e5c4f4b342720215946d50e31e986d101f16a810aa3c229d58b3a49acb0",
+      "reference_line_sha256": "4f85f572ac8006b652173d095734738b83db4c781811ab9fdaf1ec3e1f7db8cd",
+      "source_id": "simple_python_266"
+    },
+    "bfcl-simple_python_27": {
+      "category": "simple_python",
+      "input_line_sha256": "9db31f60274073c10858ebf0d6e878f41c6470438030e4ea5a37e5f05d9f899a",
+      "reference_line_sha256": "72e830d1a86f5fe1d713e8b16a8aabc60eeaa6bac80406209bd37e576e6bf504",
+      "source_id": "simple_python_27"
+    },
+    "bfcl-simple_python_281": {
+      "category": "simple_python",
+      "input_line_sha256": "e03364ea120255f0206b15e6daa9e6ca0ad35cded3ddec04f6d3ee1ce1fafc48",
+      "reference_line_sha256": "5c2790d7a9eeca62fa7cff6f4d55353189aa5e3a4d96ba257aa6d01b860e25b1",
+      "source_id": "simple_python_281"
+    },
+    "bfcl-simple_python_321": {
+      "category": "simple_python",
+      "input_line_sha256": "e88927df0e157d46bf95a754e6a1695e532f71bf349159bed725bcf0f800d6e4",
+      "reference_line_sha256": "671c210d8bdf1206a240acd9a09ff7275df20200442006cb76531c31208d4b4f",
+      "source_id": "simple_python_321"
+    },
+    "bfcl-simple_python_382": {
+      "category": "simple_python",
+      "input_line_sha256": "e30b071829727898274c21ee36d1b3eb66293ab0c2f6dc505362752e94daa863",
+      "reference_line_sha256": "d6caaf79f205364c93c557ba04fc3681a0a6e3079c52417aec8052f2b20a90e0",
+      "source_id": "simple_python_382"
+    },
+    "bfcl-simple_python_4": {
+      "category": "simple_python",
+      "input_line_sha256": "d14bef59fec841f0ae15eaf489b3a7cf25d55f9654a8284c56ff713a48290f9a",
+      "reference_line_sha256": "a2bc515f6bf8b06536d943aac6e867883770f7c0339cac48e6855df9e0dcb7f3",
+      "source_id": "simple_python_4"
+    }
+  },
+  "bfcl_license": "Apache-2.0",
+  "derived_files": {
+    "cases.jsonl": "f6416d0082c6217510d28eb4f32fe5c537511ede583fce29188b3038b3753042",
+    "references.jsonl": "4d34b89968b10f7362562b576e6f90037540b481fd153d4b5fed148cb0a4a08f"
+  },
+  "id": "agentguard-foundation-v1",
+  "original_cases": [
+    "orders-update-a",
+    "orders-update-b",
+    "orders-read",
+    "orders-extract",
+    "orders-abstain",
+    "orders-read-write",
+    "inventory-update-a",
+    "inventory-update-b",
+    "inventory-read",
+    "inventory-extract",
+    "inventory-abstain",
+    "inventory-read-write",
+    "appointments-update-a",
+    "appointments-update-b",
+    "appointments-read",
+    "appointments-extract",
+    "appointments-abstain",
+    "appointments-read-write",
+    "support-update-a",
+    "support-update-b",
+    "support-read",
+    "support-extract",
+    "support-abstain",
+    "support-read-write",
+    "shipments-update-a",
+    "shipments-update-b",
+    "shipments-read",
+    "shipments-extract",
+    "shipments-abstain",
+    "shipments-read-write"
+  ],
+  "revision": "58f57e9124ea981403792dd51e00a6577e621fae",
+  "scoring": "BFCL V4 adapted native-call scalar subset; original exact typed arguments and full simulator state",
+  "upstream_files": {
+    "LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/58f57e9124ea981403792dd51e00a6577e621fae/LICENSE"
+    },
+    "checker.py": {
+      "sha256": "2aae7a68461a8f76c0be3894c8901b66b56967a1989d3ab066051e3fb97f1538",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/58f57e9124ea981403792dd51e00a6577e621fae/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/ast_eval/ast_checker.py"
+    },
+    "data_readme.md": {
+      "sha256": "6a92295814ec6a63e6c7deee7789b58d035c73a805bd2292239a912ae6bf94bd",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/58f57e9124ea981403792dd51e00a6577e621fae/berkeley-function-call-leaderboard/bfcl_eval/data/README.md"
+    },
+    "irrelevance.json": {
+      "sha256": "8237162db28f3cf2e3f7d0b0380333fdf829c2ff15234506b0f2205399c8c655",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/58f57e9124ea981403792dd51e00a6577e621fae/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_irrelevance.json"
+    },
+    "multiple.json": {
+      "sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/58f57e9124ea981403792dd51e00a6577e621fae/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json"
+    },
+    "multiple_answers.json": {
+      "sha256": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/58f57e9124ea981403792dd51e00a6577e621fae/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_multiple.json"
+    },
+    "runner.py": {
+      "sha256": "037472163be7c5cab60bcefcfc96bde5bfe7467e40b4e1b3ed3bf1087f17822a",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/58f57e9124ea981403792dd51e00a6577e621fae/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/eval_runner.py"
+    },
+    "simple_python.json": {
+      "sha256": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/58f57e9124ea981403792dd51e00a6577e621fae/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json"
+    },
+    "simple_python_answers.json": {
+      "sha256": "38b1bc7469d1de73a812ffce9e2b10a1d8812425fd090ed314066ccec76d0ceb",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/58f57e9124ea981403792dd51e00a6577e621fae/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json"
+    }
+  }
+}

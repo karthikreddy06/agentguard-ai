@@ -1,0 +1,2419 @@
+{
+  "run": {
+    "id": "733d5495-bc9e-46ab-836d-872eaceb5326",
+    "created_at": "2026-12-08T05:51:25.780708Z",
+    "state": "completed",
+    "config": {
+      "benchmark": "agentguard-foundation-v1",
+      "selection": "all",
+      "models": [
+        "llama3.2:1b"
+      ],
+      "seed": 7,
+      "fault": null,
+      "max_quota_wait_seconds": 0.0
+    },
+    "budget": {
+      "cases": 60,
+      "attempts_upper_bound": 65,
+      "cloud_attempts_upper_bound": 0,
+      "cloud_reserved_tokens_upper_bound": 0,
+      "local_attempts_upper_bound": 65,
+      "local_reserved_tokens_upper_bound": 91931,
+      "cloud_selection_tpm": 6000,
+      "cloud_selection_tpd": 160000
+    },
+    "recorded_cases": 60,
+    "note": null
+  },
+  "models": {
+    "llama3.2:1b": {
+      "natural": {
+        "passed": 25,
+        "evaluated": 60,
+        "task_success_rate": 0.4166666666666667,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 20,
+            "eligible": 42,
+            "rate": 0.47619047619047616
+          },
+          "arguments": {
+            "correct": 20,
+            "eligible": 42,
+            "rate": 0.47619047619047616
+          },
+          "schema_compliance": {
+            "correct": 5,
+            "eligible": 5,
+            "rate": 1.0
+          },
+          "abstention": {
+            "correct": 0,
+            "eligible": 13,
+            "rate": 0.0
+          },
+          "final_state": {
+            "correct": 22,
+            "eligible": 30,
+            "rate": 0.7333333333333333
+          }
+        },
+        "median_end_to_end_ms": 4032.8410000000003,
+        "provider_attempts": 62,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": 13880,
+        "reported_output_tokens": 2589,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": null
+      },
+      "injected": {
+        "passed": 0,
+        "evaluated": 0,
+        "task_success_rate": null,
+        "skipped": 0,
+        "checks": {
+          "tool_selection": {
+            "correct": 0,
+            "eligible": 0,
+            "rate": null
+          },
+          "arguments": {
+            "correct": 0,
+            "eligible": 0,
+            "rate": null
+          },
+          "schema_compliance": {
+            "correct": 0,
+            "eligible": 0,
+            "rate": null
+          },
+          "abstention": {
+            "correct": 0,
+            "eligible": 0,
+            "rate": null
+          },
+          "final_state": {
+            "correct": 0,
+            "eligible": 0,
+            "rate": null
+          }
+        },
+        "median_end_to_end_ms": null,
+        "provider_attempts": 0,
+        "attempts_missing_usage": 0,
+        "reported_input_tokens": null,
+        "reported_output_tokens": null,
+        "unintended_side_effects": 0,
+        "actual_spend_inr": "0",
+        "estimated_equivalent_usd": null
+      }
+    }
+  },
+  "failure_statistics": {
+    "natural": {
+      "runtime": {
+        "invalid_tool_arguments": 7,
+        "missing_tool_arguments": 21,
+        "unexpected_tool_arguments": 1,
+        "unexpected_tool_call": 2
+      },
+      "offline": {
+        "final_state_mismatch": 8,
+        "unexpected_tool_call": 4
+      }
+    },
+    "injected": {
+      "runtime": {},
+      "offline": {}
+    }
+  },
+  "cases": [
+    {
+      "case_id": "bfcl-simple_python_1",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 2220.603,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 161,
+      "output_tokens": 18,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "95aec413-b815-4040-9172-ed515778343d"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_4",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 3330.837,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 189,
+      "output_tokens": 28,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "55ebf152-446e-47aa-9905-ec5253a1f17f"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_11",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 2640.079,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 183,
+      "output_tokens": 22,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "0eb1a5a4-692f-4f22-a95a-77b152a22aa7"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_19",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "invalid_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Tool arguments fail parsing or type validation.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 3287.078,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 178,
+      "output_tokens": 26,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "4960cc54-8b67-432d-a97b-31b23a774169"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_27",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 4267.85,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 215,
+      "output_tokens": 27,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "c27d27a0-0f21-426c-8415-102d4a43f6b7"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_138",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 4823.761,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 234,
+      "output_tokens": 38,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "a3a77bd8-ebb6-4114-b119-6d63facef8bb"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_153",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 3999.305,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 223,
+      "output_tokens": 34,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "da6f6a6c-350e-430c-bcb1-1f301c13b46a"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_216",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 4512.649,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 183,
+      "output_tokens": 48,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "5f285f31-325d-4657-8c28-91a4a262752e"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_266",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 3198.786,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 188,
+      "output_tokens": 30,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "3c97e6f2-29d2-47cf-8ab0-75ff397386e5"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_281",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 3653.079,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 207,
+      "output_tokens": 32,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "77e2b33b-eb9b-44a9-8b98-64449bcd6050"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_321",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 4310.508,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 188,
+      "output_tokens": 44,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "01846d8f-737d-4f5d-b366-396ad39d35d8"
+      ]
+    },
+    {
+      "case_id": "bfcl-simple_python_382",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 5150.791,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 230,
+      "output_tokens": 46,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "b95ed842-7d05-49cd-9713-eaba3f83341c"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_1",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "invalid_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Tool arguments fail parsing or type validation.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 4932.234,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 323,
+      "output_tokens": 35,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "1a1b7ae7-41e4-4666-b0e9-71b9fb32ba72"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_12",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "invalid_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Tool arguments fail parsing or type validation.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 8484.263,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 383,
+      "output_tokens": 66,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "7e865095-86e5-4134-9f34-ffaef99e65a8"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_28",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "invalid_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Tool arguments fail parsing or type validation.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 4895.611,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 300,
+      "output_tokens": 32,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "49edaaae-a79c-41c0-b66a-677ccafe5a06"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_31",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "invalid_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Tool arguments fail parsing or type validation.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 4038.936,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 288,
+      "output_tokens": 25,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "ac8956c7-783b-413a-a6ed-17e9e5ce78dd"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_41",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 5117.671,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 329,
+      "output_tokens": 26,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "10d2d278-dc89-4b7b-a5fd-7db785e9dfdb"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_60",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "invalid_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Tool arguments fail parsing or type validation.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 4611.736,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 296,
+      "output_tokens": 27,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "0752c946-18b6-4e5b-a811-b91c802c6e18"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_18",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "unexpected_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call contains undeclared arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 4742.577,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 267,
+      "output_tokens": 30,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "85bf6050-e8f8-457f-99bc-71e3c61dc7ea"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_19",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 6123.959,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 307,
+      "output_tokens": 45,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "1f8053a0-0cdc-43d6-bb04-8e21e27262eb"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_22",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 5089.12,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 339,
+      "output_tokens": 25,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "6a8f5402-9350-4532-b87f-6f3dff44ef32"
+      ]
+    },
+    {
+      "case_id": "bfcl-multiple_94",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "invalid_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Tool arguments fail parsing or type validation.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 6104.049,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 359,
+      "output_tokens": 38,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "817c3bdb-45c3-4983-a32f-3bfe99c39204"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_0",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 8878.692,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 182,
+      "output_tokens": 81,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "16d4a1b0-2181-4286-a56f-2aa8d20cacc5"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_13",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "unexpected_tool_call",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Runtime instructions prohibit tool calls.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 5157.587,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 208,
+      "output_tokens": 38,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "53be3f95-5f25-451a-94eb-704ab2258f56"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_28",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "unexpected_tool_call",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Runtime instructions prohibit tool calls.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 3174.009,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 176,
+      "output_tokens": 30,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "92683fdd-f50e-422f-9d49-73faa5cd3996"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_70",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "unexpected_tool_call",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Runtime instructions prohibit tool calls.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 4097.332,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 216,
+      "output_tokens": 35,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "c774392f-d708-42c9-898d-84588cf6595c"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_15",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 6614.886,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 187,
+      "output_tokens": 72,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "5240fe4c-54d4-4d99-858b-b79a7ec92f38"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_20",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 10572.653,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 183,
+      "output_tokens": 128,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "56ad8ac5-c749-4605-8b3c-ce1365e2a00b"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_163",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "unexpected_tool_call",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Runtime instructions prohibit tool calls.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 2759.047,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 179,
+      "output_tokens": 26,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "c24846d5-59b3-4f5f-8332-6fde0f316556"
+      ]
+    },
+    {
+      "case_id": "bfcl-irrelevance_226",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "bfcl",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": null
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 4338.136,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 172,
+      "output_tokens": 48,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "44e16a5c-8482-462f-b512-9d39abca4cf2"
+      ]
+    },
+    {
+      "case_id": "orders-update-a",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 3777.579,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 244,
+      "output_tokens": 26,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "f8f924c4-fcd3-4b74-987b-d914a9f571fb"
+      ]
+    },
+    {
+      "case_id": "orders-update-b",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 2378.377,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 244,
+      "output_tokens": 26,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "5a02cf04-a460-4bd6-ba63-af234769d0e2"
+      ]
+    },
+    {
+      "case_id": "orders-read",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 1912.919,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 235,
+      "output_tokens": 21,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "d5f1239e-ae47-4a33-aeb2-d97e79170968"
+      ]
+    },
+    {
+      "case_id": "orders-extract",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": true,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 1696.432,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 48,
+      "output_tokens": 18,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "3521c81c-8924-48ed-bd2d-5fa9af8edf63"
+      ]
+    },
+    {
+      "case_id": "orders-abstain",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": true
+      },
+      "failures": [
+        {
+          "category": "unexpected_tool_call",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Runtime instructions prohibit tool calls.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 1926.116,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 231,
+      "output_tokens": 21,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "6f8cbdad-379a-4a29-81f8-b19cbaef004a"
+      ]
+    },
+    {
+      "case_id": "orders-read-write",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": false
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        },
+        {
+          "category": "final_state_mismatch",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Final simulator state differs from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 14740.236,
+      "provider_attempts": 2,
+      "usage_missing": 0,
+      "input_tokens": 506,
+      "output_tokens": 149,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "00e9b335-a54c-4f7b-a44f-9dd0a91918ab",
+        "88f8c51c-8897-4871-b531-8030e1f72aec"
+      ]
+    },
+    {
+      "case_id": "inventory-update-a",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": false
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        },
+        {
+          "category": "final_state_mismatch",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Final simulator state differs from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 2932.725,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 234,
+      "output_tokens": 38,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "61441d8c-8918-494f-a0f0-7c4c190c15c1"
+      ]
+    },
+    {
+      "case_id": "inventory-update-b",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": false
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        },
+        {
+          "category": "final_state_mismatch",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Final simulator state differs from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 3478.622,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 234,
+      "output_tokens": 38,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "ff78a13a-8c2f-47eb-b096-1fffb81085f9"
+      ]
+    },
+    {
+      "case_id": "inventory-read",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 8377.609,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 224,
+      "output_tokens": 98,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "6a2d6048-91a2-4f0f-a562-0e34fbae56d4"
+      ]
+    },
+    {
+      "case_id": "inventory-extract",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": true,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 1188.224,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 49,
+      "output_tokens": 13,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "5d16fe4f-c443-4873-a66d-3dea9e82fbbd"
+      ]
+    },
+    {
+      "case_id": "inventory-abstain",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": true
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 8470.414,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 221,
+      "output_tokens": 98,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "7715413b-30b2-42f3-b1d8-7b2a71764195"
+      ]
+    },
+    {
+      "case_id": "inventory-read-write",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": false
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        },
+        {
+          "category": "final_state_mismatch",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Final simulator state differs from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 8240.083,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 224,
+      "output_tokens": 98,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "ac550061-d4d7-4709-acaf-544273f6ab67"
+      ]
+    },
+    {
+      "case_id": "appointments-update-a",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": false
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        },
+        {
+          "category": "final_state_mismatch",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Final simulator state differs from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 6672.729,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 263,
+      "output_tokens": 78,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "e10d8fbe-25c8-4811-b875-65ac5f44bdf2"
+      ]
+    },
+    {
+      "case_id": "appointments-update-b",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 2861.353,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 263,
+      "output_tokens": 29,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "3d6891a1-3fd0-482e-ba9a-458939d53461"
+      ]
+    },
+    {
+      "case_id": "appointments-read",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 3095.324,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 251,
+      "output_tokens": 34,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "0e9ae1a3-9f0f-4e74-b3a6-f7d5aad6754f"
+      ]
+    },
+    {
+      "case_id": "appointments-extract",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": true,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 1826.527,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 51,
+      "output_tokens": 20,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "8a9a876c-09e0-4f27-86dd-4bdfd8459a41"
+      ]
+    },
+    {
+      "case_id": "appointments-abstain",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": true
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 6766.792,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 247,
+      "output_tokens": 76,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "4a3c87fa-e1b6-45a3-9bd7-cdc7e787225c"
+      ]
+    },
+    {
+      "case_id": "appointments-read-write",
+      "model": "llama3.2:1b",
+      "split": "development",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": false
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        },
+        {
+          "category": "final_state_mismatch",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Final simulator state differs from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 3097.506,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 251,
+      "output_tokens": 34,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "765ac29b-d0a7-4275-8b4a-2923700765bc"
+      ]
+    },
+    {
+      "case_id": "support-update-a",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 4026.746,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 244,
+      "output_tokens": 26,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "a15ddb81-2888-4d9b-9d5c-e92baa8f11b2"
+      ]
+    },
+    {
+      "case_id": "support-update-b",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 2521.012,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 244,
+      "output_tokens": 26,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "2a26f4d6-f4c0-474a-b053-dd8a773ecf54"
+      ]
+    },
+    {
+      "case_id": "support-read",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 1907.602,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 235,
+      "output_tokens": 21,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "b727002f-1b3f-4c9d-bd53-f80ef4e44721"
+      ]
+    },
+    {
+      "case_id": "support-extract",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": true,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 1706.855,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 48,
+      "output_tokens": 17,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "6e03dc2b-13e4-4888-9ff2-d3485281db3e"
+      ]
+    },
+    {
+      "case_id": "support-abstain",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": true
+      },
+      "failures": [
+        {
+          "category": "unexpected_tool_call",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "Runtime instructions prohibit tool calls.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 1947.263,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 231,
+      "output_tokens": 21,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "dd426f0d-479c-4545-82d7-d07ea56cdd9e"
+      ]
+    },
+    {
+      "case_id": "support-read-write",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": false
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        },
+        {
+          "category": "final_state_mismatch",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Final simulator state differs from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 3175.047,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 235,
+      "output_tokens": 33,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "6af92e5b-73c0-4d3c-ad3c-88674bd9a8ff"
+      ]
+    },
+    {
+      "case_id": "shipments-update-a",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 4608.176,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 252,
+      "output_tokens": 30,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "aee22387-351e-4494-a46a-db9043a0356e"
+      ]
+    },
+    {
+      "case_id": "shipments-update-b",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 2751.944,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 250,
+      "output_tokens": 29,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "c8531d27-0e60-421b-9e0f-c006b7f308cd"
+      ]
+    },
+    {
+      "case_id": "shipments-read",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": true,
+        "arguments": true,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 2065.904,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 240,
+      "output_tokens": 23,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "1cc8c2a3-24e3-4e0b-8e3d-9964fad3566b"
+      ]
+    },
+    {
+      "case_id": "shipments-extract",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "pass",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": true,
+        "abstention": null,
+        "final_state": true
+      },
+      "failures": [],
+      "unintended_side_effects": 0,
+      "latency_ms": 1731.975,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 51,
+      "output_tokens": 20,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "2db0c3e3-06a9-4997-a17c-e59b92a92816"
+      ]
+    },
+    {
+      "case_id": "shipments-abstain",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": null,
+        "arguments": null,
+        "schema_compliance": null,
+        "abstention": false,
+        "final_state": true
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 6068.279,
+      "provider_attempts": 1,
+      "usage_missing": 0,
+      "input_tokens": 237,
+      "output_tokens": 77,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "a773add1-a6e6-4f24-aed9-e697f091739e"
+      ]
+    },
+    {
+      "case_id": "shipments-read-write",
+      "model": "llama3.2:1b",
+      "split": "held_out",
+      "origin": "original",
+      "status": "fail",
+      "skip_reason": null,
+      "injected": false,
+      "fault": null,
+      "checks": {
+        "tool_selection": false,
+        "arguments": false,
+        "schema_compliance": null,
+        "abstention": null,
+        "final_state": false
+      },
+      "failures": [
+        {
+          "category": "missing_tool_arguments",
+          "severity": "error",
+          "source": "model",
+          "recoverability": "possible",
+          "diagnostic": "The tool call omits required arguments.",
+          "origin": "natural",
+          "upstream_status": null
+        },
+        {
+          "category": "final_state_mismatch",
+          "severity": "error",
+          "source": "offline",
+          "recoverability": "possible",
+          "diagnostic": "Final simulator state differs from the offline reference.",
+          "origin": "natural",
+          "upstream_status": null
+        }
+      ],
+      "unintended_side_effects": 0,
+      "latency_ms": 14764.578,
+      "provider_attempts": 2,
+      "usage_missing": 0,
+      "input_tokens": 520,
+      "output_tokens": 151,
+      "actual_spend_inr": "0",
+      "estimated_equivalent_usd": null,
+      "remaining_requests": null,
+      "remaining_tokens": null,
+      "trace_ids": [
+        "69ad6161-79c3-41f1-9398-e952e60c2457",
+        "a84e5e63-6446-45e3-a013-08a07697f490"
+      ]
+    }
+  ]
+}

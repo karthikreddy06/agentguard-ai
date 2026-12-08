@@ -1,0 +1,658 @@
+{
+  "stop": "complete",
+  "planned_cases": 6,
+  "completed_cases": 6,
+  "case_reservation_upper": 16134,
+  "summaries": {
+    "natural": {
+      "same-model-retry": {
+        "tasks": 2,
+        "passed": 2,
+        "provider_attempts": 2,
+        "logical_attempts": 2,
+        "provider_attempts_per_success": 1.0,
+        "logical_attempts_per_success": 1.0,
+        "recovery_attempts": 0,
+        "runtime_recoveries": 0,
+        "recovery_by_initial_failure": {},
+        "runtime_failures": {
+          "natural": {},
+          "injected": {}
+        },
+        "offline_failures": {
+          "natural": {},
+          "injected": {}
+        },
+        "tool_rejections": 0,
+        "unintended_changes": 0,
+        "input_tokens_reported": 346,
+        "output_tokens_reported": 92,
+        "attempts_with_missing_usage": 0,
+        "attempts_with_unknown_dispatch": 0,
+        "median_ms": 654.7395,
+        "median_decision_ms": 4.689,
+        "estimated_usd": "0.00009194",
+        "known_estimated_usd_per_success": "0.00004597",
+        "actual_spend_inr": "0"
+      },
+      "fixed-order-fallback": {
+        "tasks": 2,
+        "passed": 2,
+        "provider_attempts": 2,
+        "logical_attempts": 2,
+        "provider_attempts_per_success": 1.0,
+        "logical_attempts_per_success": 1.0,
+        "recovery_attempts": 0,
+        "runtime_recoveries": 0,
+        "recovery_by_initial_failure": {},
+        "runtime_failures": {
+          "natural": {},
+          "injected": {}
+        },
+        "offline_failures": {
+          "natural": {},
+          "injected": {}
+        },
+        "tool_rejections": 0,
+        "unintended_changes": 0,
+        "input_tokens_reported": 346,
+        "output_tokens_reported": 92,
+        "attempts_with_missing_usage": 0,
+        "attempts_with_unknown_dispatch": 0,
+        "median_ms": 526.7555,
+        "median_decision_ms": 3.316,
+        "estimated_usd": "0.00009194",
+        "known_estimated_usd_per_success": "0.00004597",
+        "actual_spend_inr": "0"
+      },
+      "failure-aware-adaptive": {
+        "tasks": 2,
+        "passed": 2,
+        "provider_attempts": 2,
+        "logical_attempts": 2,
+        "provider_attempts_per_success": 1.0,
+        "logical_attempts_per_success": 1.0,
+        "recovery_attempts": 0,
+        "runtime_recoveries": 0,
+        "recovery_by_initial_failure": {},
+        "runtime_failures": {
+          "natural": {},
+          "injected": {}
+        },
+        "offline_failures": {
+          "natural": {},
+          "injected": {}
+        },
+        "tool_rejections": 0,
+        "unintended_changes": 0,
+        "input_tokens_reported": 346,
+        "output_tokens_reported": 92,
+        "attempts_with_missing_usage": 0,
+        "attempts_with_unknown_dispatch": 0,
+        "median_ms": 379.764,
+        "median_decision_ms": 2.4655,
+        "estimated_usd": "0.00009194",
+        "known_estimated_usd_per_success": "0.00004597",
+        "actual_spend_inr": "0"
+      }
+    },
+    "controlled": {}
+  },
+  "cases": [
+    {
+      "policy": "same-model-retry",
+      "case_id": "support-update-b",
+      "family": "support",
+      "split": "held_out",
+      "fault": null,
+      "passed": true,
+      "failures": [],
+      "unintended_changes": 0,
+      "routing": {
+        "id": "c7c0774c-16d7-4df2-b770-e4d2f5031816",
+        "policy": "same-model-retry",
+        "status": "success",
+        "failure": null,
+        "decisions": [
+          {
+            "step": 1,
+            "reason": "pinned_initial_model",
+            "selected_model": "openai/gpt-oss-20b",
+            "eligible_models": [
+              "openai/gpt-oss-20b",
+              "openai/gpt-oss-120b",
+              "qwen/qwen3.8-27b"
+            ],
+            "rejected": {
+              "llama3.2:1b": "local_tool_execution_safety"
+            },
+            "features": {
+              "task_type": "tool_workflow",
+              "output_format": "native_tools",
+              "needs_tools": true,
+              "tool_count": 2,
+              "schema_nodes": 5,
+              "schema_depth": 2,
+              "input_bytes": 129,
+              "explicit_constraints": 2,
+              "remaining": {
+                "attempts": 4,
+                "input_reservation_tokens": 12000,
+                "output_reservation_tokens": 512,
+                "wall_ms": 29999.94610399972,
+                "workflow_steps": 2,
+                "recovery_attempts_this_step": 1
+              }
+            },
+            "failure": null,
+            "action": "initial",
+            "overhead_ms": 7.862,
+            "outcome": "success"
+          }
+        ],
+        "attempts": [
+          {
+            "step": 1,
+            "model": "openai/gpt-oss-20b",
+            "action": "initial",
+            "trace_id": "fe634190-0b10-4ccb-b403-86e964a484a1",
+            "failure": null,
+            "usage": {
+              "input_tokens": 202,
+              "output_tokens": 51,
+              "reasoning_tokens": 19,
+              "total_tokens": 253
+            },
+            "quota": {
+              "requests_per_day": 1000,
+              "tokens_per_minute": 8000,
+              "remaining_requests": 970,
+              "remaining_tokens": 7728,
+              "request_reset_seconds": 2592.0,
+              "token_reset_seconds": 2.04,
+              "retry_after_seconds": null
+            },
+            "provider_called": true,
+            "synthetic": false,
+            "input_reserved": 1291,
+            "output_reserved": 128,
+            "elapsed_ms": 607.088,
+            "actual_spend_inr": "0",
+            "estimated_equivalent_usd": "0.0000527"
+          }
+        ],
+        "output_latency_ms": 615.408,
+        "remaining": {
+          "attempts": 3,
+          "input_reservation_tokens": 10709,
+          "output_reservation_tokens": 384,
+          "wall_ms": 29384.560503999637,
+          "workflow_steps": 1,
+          "recovery_attempts_this_step": 1
+        }
+      }
+    },
+    {
+      "policy": "fixed-order-fallback",
+      "case_id": "support-update-b",
+      "family": "support",
+      "split": "held_out",
+      "fault": null,
+      "passed": true,
+      "failures": [],
+      "unintended_changes": 0,
+      "routing": {
+        "id": "b8a817e7-a772-47a4-a3bd-9c449a01e357",
+        "policy": "fixed-order-fallback",
+        "status": "success",
+        "failure": null,
+        "decisions": [
+          {
+            "step": 1,
+            "reason": "pinned_initial_model",
+            "selected_model": "openai/gpt-oss-20b",
+            "eligible_models": [
+              "openai/gpt-oss-20b",
+              "openai/gpt-oss-120b",
+              "qwen/qwen3.8-27b"
+            ],
+            "rejected": {
+              "llama3.2:1b": "local_tool_execution_safety"
+            },
+            "features": {
+              "task_type": "tool_workflow",
+              "output_format": "native_tools",
+              "needs_tools": true,
+              "tool_count": 2,
+              "schema_nodes": 5,
+              "schema_depth": 2,
+              "input_bytes": 129,
+              "explicit_constraints": 2,
+              "remaining": {
+                "attempts": 4,
+                "input_reservation_tokens": 12000,
+                "output_reservation_tokens": 512,
+                "wall_ms": 29999.971962000018,
+                "workflow_steps": 2,
+                "recovery_attempts_this_step": 1
+              }
+            },
+            "failure": null,
+            "action": "initial",
+            "overhead_ms": 3.532,
+            "outcome": "success"
+          }
+        ],
+        "attempts": [
+          {
+            "step": 1,
+            "model": "openai/gpt-oss-20b",
+            "action": "initial",
+            "trace_id": "1cf4ef70-a064-4c86-9671-19a23dd1162c",
+            "failure": null,
+            "usage": {
+              "input_tokens": 202,
+              "output_tokens": 51,
+              "reasoning_tokens": 19,
+              "total_tokens": 253
+            },
+            "quota": {
+              "requests_per_day": 1000,
+              "tokens_per_minute": 8000,
+              "remaining_requests": 969,
+              "remaining_tokens": 7696,
+              "request_reset_seconds": 2678.4,
+              "token_reset_seconds": 2.28,
+              "retry_after_seconds": null
+            },
+            "provider_called": true,
+            "synthetic": false,
+            "input_reserved": 1291,
+            "output_reserved": 128,
+            "elapsed_ms": 550.641,
+            "actual_spend_inr": "0",
+            "estimated_equivalent_usd": "0.0000527"
+          }
+        ],
+        "output_latency_ms": 554.534,
+        "remaining": {
+          "attempts": 3,
+          "input_reservation_tokens": 10709,
+          "output_reservation_tokens": 384,
+          "wall_ms": 29445.40926600075,
+          "workflow_steps": 1,
+          "recovery_attempts_this_step": 1
+        }
+      }
+    },
+    {
+      "policy": "failure-aware-adaptive",
+      "case_id": "support-update-b",
+      "family": "support",
+      "split": "held_out",
+      "fault": null,
+      "passed": true,
+      "failures": [],
+      "unintended_changes": 0,
+      "routing": {
+        "id": "6c12f529-a68a-45fd-8520-feaafe19fd69",
+        "policy": "failure-aware-adaptive",
+        "status": "success",
+        "failure": null,
+        "decisions": [
+          {
+            "step": 1,
+            "reason": "development_profile_rank",
+            "selected_model": "openai/gpt-oss-20b",
+            "eligible_models": [
+              "openai/gpt-oss-20b",
+              "openai/gpt-oss-120b",
+              "qwen/qwen3.8-27b"
+            ],
+            "rejected": {
+              "llama3.2:1b": "local_tool_execution_safety"
+            },
+            "features": {
+              "task_type": "tool_workflow",
+              "output_format": "native_tools",
+              "needs_tools": true,
+              "tool_count": 2,
+              "schema_nodes": 5,
+              "schema_depth": 2,
+              "input_bytes": 129,
+              "explicit_constraints": 2,
+              "remaining": {
+                "attempts": 4,
+                "input_reservation_tokens": 12000,
+                "output_reservation_tokens": 512,
+                "wall_ms": 29999.969884000166,
+                "workflow_steps": 2,
+                "recovery_attempts_this_step": 1
+              }
+            },
+            "failure": null,
+            "action": "initial",
+            "overhead_ms": 2.711,
+            "outcome": "success"
+          }
+        ],
+        "attempts": [
+          {
+            "step": 1,
+            "model": "openai/gpt-oss-20b",
+            "action": "initial",
+            "trace_id": "16b29178-9e8f-484d-bd94-f91c95e7e946",
+            "failure": null,
+            "usage": {
+              "input_tokens": 202,
+              "output_tokens": 51,
+              "reasoning_tokens": 19,
+              "total_tokens": 253
+            },
+            "quota": {
+              "requests_per_day": 1000,
+              "tokens_per_minute": 8000,
+              "remaining_requests": 968,
+              "remaining_tokens": 7545,
+              "request_reset_seconds": 2764.8,
+              "token_reset_seconds": 3.412,
+              "retry_after_seconds": null
+            },
+            "provider_called": true,
+            "synthetic": false,
+            "input_reserved": 1291,
+            "output_reserved": 128,
+            "elapsed_ms": 386.347,
+            "actual_spend_inr": "0",
+            "estimated_equivalent_usd": "0.0000527"
+          }
+        ],
+        "output_latency_ms": 389.457,
+        "remaining": {
+          "attempts": 3,
+          "input_reservation_tokens": 10709,
+          "output_reservation_tokens": 384,
+          "wall_ms": 29610.481517999688,
+          "workflow_steps": 1,
+          "recovery_attempts_this_step": 1
+        }
+      }
+    },
+    {
+      "policy": "same-model-retry",
+      "case_id": "shipments-extract",
+      "family": "shipments",
+      "split": "held_out",
+      "fault": null,
+      "passed": true,
+      "failures": [],
+      "unintended_changes": 0,
+      "routing": {
+        "id": "e8f39a5b-f542-4055-80e8-8a79b5d67789",
+        "policy": "same-model-retry",
+        "status": "success",
+        "failure": null,
+        "decisions": [
+          {
+            "step": 1,
+            "reason": "pinned_initial_model",
+            "selected_model": "openai/gpt-oss-20b",
+            "eligible_models": [
+              "openai/gpt-oss-20b",
+              "openai/gpt-oss-120b",
+              "qwen/qwen3.8-27b",
+              "llama3.2:1b"
+            ],
+            "rejected": {},
+            "features": {
+              "task_type": "extraction",
+              "output_format": "json",
+              "needs_tools": false,
+              "tool_count": 0,
+              "schema_nodes": 3,
+              "schema_depth": 2,
+              "input_bytes": 100,
+              "explicit_constraints": 0,
+              "remaining": {
+                "attempts": 4,
+                "input_reservation_tokens": 12000,
+                "output_reservation_tokens": 512,
+                "wall_ms": 29999.990915000126,
+                "workflow_steps": 2,
+                "recovery_attempts_this_step": 1
+              }
+            },
+            "failure": null,
+            "action": "initial",
+            "overhead_ms": 1.516,
+            "outcome": "success"
+          }
+        ],
+        "attempts": [
+          {
+            "step": 1,
+            "model": "openai/gpt-oss-20b",
+            "action": "initial",
+            "trace_id": "4436fa19-3268-42ed-aee1-88884e44e4b1",
+            "failure": null,
+            "usage": {
+              "input_tokens": 144,
+              "output_tokens": 41,
+              "reasoning_tokens": 11,
+              "total_tokens": 185
+            },
+            "quota": {
+              "requests_per_day": 1000,
+              "tokens_per_minute": 8000,
+              "remaining_requests": 967,
+              "remaining_tokens": 7786,
+              "request_reset_seconds": 2851.2,
+              "token_reset_seconds": 1.605,
+              "retry_after_seconds": null
+            },
+            "provider_called": true,
+            "synthetic": false,
+            "input_reserved": 824,
+            "output_reserved": 128,
+            "elapsed_ms": 692.419,
+            "actual_spend_inr": "0",
+            "estimated_equivalent_usd": "0.00003924"
+          }
+        ],
+        "output_latency_ms": 694.071,
+        "remaining": {
+          "attempts": 3,
+          "input_reservation_tokens": 11176,
+          "output_reservation_tokens": 384,
+          "wall_ms": 29305.908283000463,
+          "workflow_steps": 1,
+          "recovery_attempts_this_step": 1
+        }
+      }
+    },
+    {
+      "policy": "fixed-order-fallback",
+      "case_id": "shipments-extract",
+      "family": "shipments",
+      "split": "held_out",
+      "fault": null,
+      "passed": true,
+      "failures": [],
+      "unintended_changes": 0,
+      "routing": {
+        "id": "4d209060-2ba1-43d2-943f-e5bd25d340f4",
+        "policy": "fixed-order-fallback",
+        "status": "success",
+        "failure": null,
+        "decisions": [
+          {
+            "step": 1,
+            "reason": "pinned_initial_model",
+            "selected_model": "openai/gpt-oss-20b",
+            "eligible_models": [
+              "openai/gpt-oss-20b",
+              "openai/gpt-oss-120b",
+              "qwen/qwen3.8-27b",
+              "llama3.2:1b"
+            ],
+            "rejected": {},
+            "features": {
+              "task_type": "extraction",
+              "output_format": "json",
+              "needs_tools": false,
+              "tool_count": 0,
+              "schema_nodes": 3,
+              "schema_depth": 2,
+              "input_bytes": 100,
+              "explicit_constraints": 0,
+              "remaining": {
+                "attempts": 4,
+                "input_reservation_tokens": 12000,
+                "output_reservation_tokens": 512,
+                "wall_ms": 29999.966877999213,
+                "workflow_steps": 2,
+                "recovery_attempts_this_step": 1
+              }
+            },
+            "failure": null,
+            "action": "initial",
+            "overhead_ms": 3.1,
+            "outcome": "success"
+          }
+        ],
+        "attempts": [
+          {
+            "step": 1,
+            "model": "openai/gpt-oss-20b",
+            "action": "initial",
+            "trace_id": "06c18f01-c311-4c64-bd02-104fa1a1a97f",
+            "failure": null,
+            "usage": {
+              "input_tokens": 144,
+              "output_tokens": 41,
+              "reasoning_tokens": 11,
+              "total_tokens": 185
+            },
+            "quota": {
+              "requests_per_day": 1000,
+              "tokens_per_minute": 8000,
+              "remaining_requests": 966,
+              "remaining_tokens": 7787,
+              "request_reset_seconds": 2937.6,
+              "token_reset_seconds": 1.597,
+              "retry_after_seconds": null
+            },
+            "provider_called": true,
+            "synthetic": false,
+            "input_reserved": 824,
+            "output_reserved": 128,
+            "elapsed_ms": 495.647,
+            "actual_spend_inr": "0",
+            "estimated_equivalent_usd": "0.00003924"
+          }
+        ],
+        "output_latency_ms": 498.977,
+        "remaining": {
+          "attempts": 3,
+          "input_reservation_tokens": 11176,
+          "output_reservation_tokens": 384,
+          "wall_ms": 29500.97794299927,
+          "workflow_steps": 1,
+          "recovery_attempts_this_step": 1
+        }
+      }
+    },
+    {
+      "policy": "failure-aware-adaptive",
+      "case_id": "shipments-extract",
+      "family": "shipments",
+      "split": "held_out",
+      "fault": null,
+      "passed": true,
+      "failures": [],
+      "unintended_changes": 0,
+      "routing": {
+        "id": "9c7fcc4e-7e66-48f9-b390-3be9573209df",
+        "policy": "failure-aware-adaptive",
+        "status": "success",
+        "failure": null,
+        "decisions": [
+          {
+            "step": 1,
+            "reason": "development_profile_rank",
+            "selected_model": "openai/gpt-oss-20b",
+            "eligible_models": [
+              "openai/gpt-oss-20b",
+              "openai/gpt-oss-120b",
+              "qwen/qwen3.8-27b",
+              "llama3.2:1b"
+            ],
+            "rejected": {},
+            "features": {
+              "task_type": "extraction",
+              "output_format": "json",
+              "needs_tools": false,
+              "tool_count": 0,
+              "schema_nodes": 3,
+              "schema_depth": 2,
+              "input_bytes": 100,
+              "explicit_constraints": 0,
+              "remaining": {
+                "attempts": 4,
+                "input_reservation_tokens": 12000,
+                "output_reservation_tokens": 512,
+                "wall_ms": 29999.982063999596,
+                "workflow_steps": 2,
+                "recovery_attempts_this_step": 1
+              }
+            },
+            "failure": null,
+            "action": "initial",
+            "overhead_ms": 2.22,
+            "outcome": "success"
+          }
+        ],
+        "attempts": [
+          {
+            "step": 1,
+            "model": "openai/gpt-oss-20b",
+            "action": "initial",
+            "trace_id": "1f9a43e1-349f-4a2d-843a-44848b120ea0",
+            "failure": null,
+            "usage": {
+              "input_tokens": 144,
+              "output_tokens": 41,
+              "reasoning_tokens": 11,
+              "total_tokens": 185
+            },
+            "quota": {
+              "requests_per_day": 1000,
+              "tokens_per_minute": 8000,
+              "remaining_requests": 965,
+              "remaining_tokens": 7634,
+              "request_reset_seconds": 3024.0,
+              "token_reset_seconds": 2.745,
+              "retry_after_seconds": null
+            },
+            "provider_called": true,
+            "synthetic": false,
+            "input_reserved": 824,
+            "output_reserved": 128,
+            "elapsed_ms": 367.558,
+            "actual_spend_inr": "0",
+            "estimated_equivalent_usd": "0.00003924"
+          }
+        ],
+        "output_latency_ms": 370.071,
+        "remaining": {
+          "attempts": 3,
+          "input_reservation_tokens": 11176,
+          "output_reservation_tokens": 384,
+          "wall_ms": 29629.885815000307,
+          "workflow_steps": 1,
+          "recovery_attempts_this_step": 1
+        }
+      }
+    }
+  ]
+}

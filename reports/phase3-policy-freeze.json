@@ -1,0 +1,20 @@
+{
+  "sha256": {
+    "src/agentguard/routing/contracts.py": "6191f5a41982d3b77a1434d3294c1939ec01d56f7fdaa16aacfc9c669ce96adc",
+    "src/agentguard/routing/executor.py": "6d95438b095ab69142b286574063b4eb7ce9705bbef3b1567f6b5beafbfb4a33",
+    "src/agentguard/routing/policies.py": "4baf508dd9c6c41fe2b6095114eb7d55fc9e6e0607944f87aa1afd216c7b849d",
+    "src/agentguard/routing/development_profile.json": "98c04016d33a4a0e9395ef813f63a4c5813d5c601f387424cd170d93b3606054",
+    "src/agentguard/benchmarks/routing_pilot.py": "69a9a3dfa8dff7b06ee341bcf36606e77f4627ecf765205cbb8b7a523bd1509a",
+    "src/agentguard/engine.py": "040146eb67351a3d6267297769f1a5ccf9c2943c92ab427090b90b4c9659b0d8",
+    "src/agentguard/registry.py": "7023b7e219f8b69b8260ba8a3c450ea9c10578eb5edd2d4f5e179962d51a95e4",
+    "src/agentguard/evaluation/failures.py": "7985a8a577c5ba03e100e64a1a645292d8a4d7c1e85f1151b529a0fb9bc9a622",
+    "src/agentguard/evaluation/validators.py": "019936fc98fd4691bf6051fe200c8ac9aa16966740cd6bc4f01ba9eea9846abc",
+    "src/agentguard/evaluation/simulator.py": "a0f00d41f82757c3340f68f8d5859825ae75ae54969fb935e502afc91c4c1a1c",
+    "src/agentguard/benchmarks/data/manifest.json": "177b09b48236ebf33376564a542a49c7c1b9fc3d81e121717c2ed2e8515acbd0"
+  },
+  "held_out_cases": [
+    "support-update-b",
+    "shipments-extract"
+  ],
+  "seed": 7
+}
